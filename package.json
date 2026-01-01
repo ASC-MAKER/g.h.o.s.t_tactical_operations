@@ -1,0 +1,17 @@
+{
+  "name": "ghost-tactical-operations",
+  "version": "1.0.0",
+  "description": "G.H.O.S.T. Tactical Operations - Static HTML website with Vercel Speed Insights integration",
+  "main": "index.html",
+  "scripts": {
+    "build": "echo \"No build needed for static HTML site\"",
+    "dev": "echo \"Serve this directory as static files\""
+  },
+  "keywords": [
+    "ghost",
+    "tactical",
+    "operations"
+  ],
+  "author": "",
+  "license": "ISC"
+}
