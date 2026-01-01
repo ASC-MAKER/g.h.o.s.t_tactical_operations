@@ -1,0 +1,311 @@
+/* ========================================
+   ABOUT.HTML - ABOUT PAGE STYLES
+   ======================================== */
+
+.about-hero {
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--color-black) 0%, var(--color-gray) 100%);
+    border-bottom: 2px solid var(--color-cyan);
+    padding: 8rem 2rem 4rem;
+    position: relative;
+}
+
+.about-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 200, 168, 0.03) 2px, rgba(0, 200, 168, 0.03) 4px);
+    pointer-events: none;
+}
+
+.about-hero-content {
+    max-width: 1200px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.about-hero h1 {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 6px;
+    margin-bottom: 1rem;
+}
+
+.about-hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--color-cyan);
+    letter-spacing: 3px;
+}
+
+.about-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+}
+
+.content-section {
+    margin-bottom: 5rem;
+    background: var(--color-gray);
+    border: 1px solid rgba(0, 200, 168, 0.3);
+    padding: 3rem;
+    position: relative;
+}
+
+.content-section::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 40px;
+    height: 40px;
+    border-top: 2px solid var(--color-cyan);
+    border-left: 2px solid var(--color-cyan);
+}
+
+.content-section::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 40px;
+    height: 40px;
+    border-bottom: 2px solid var(--color-cyan);
+    border-right: 2px solid var(--color-cyan);
+}
+
+.section-tag {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: rgba(0, 200, 168, 0.1);
+    border: 1px solid var(--color-cyan);
+    color: var(--color-cyan);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+}
+
+.content-section h2 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 3px;
+    margin-bottom: 2rem;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.content-section h2::before {
+    content: '▶';
+    position: absolute;
+    left: 0;
+    color: var(--color-cyan);
+}
+
+.content-section p {
+    color: var(--color-sand);
+    line-height: 2;
+    margin-bottom: 1.5rem;
+    font-size: 1.05rem;
+}
+
+.specialty-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.specialty-card {
+    background: rgba(13, 13, 13, 0.5);
+    border-left: 3px solid var(--color-cyan);
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+
+.specialty-card:hover {
+    border-left-color: var(--color-red);
+    transform: translateX(10px);
+}
+
+.specialty-icon {
+    font-size: 2.5rem;
+    color: var(--color-cyan);
+    margin-bottom: 1rem;
+}
+
+.specialty-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+.specialty-desc {
+    color: var(--color-sand);
+    line-height: 1.8;
+    font-size: 0.95rem;
+}
+
+.philosophy-list {
+    list-style: none;
+    margin-top: 2rem;
+}
+
+.philosophy-list li {
+    background: rgba(13, 13, 13, 0.5);
+    border: 1px solid rgba(0, 200, 168, 0.2);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    position: relative;
+    padding-left: 4rem;
+}
+
+.philosophy-list li::before {
+    content: attr(data-number);
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-cyan);
+    opacity: 0.3;
+}
+
+.conduct-rules {
+    margin-top: 2rem;
+}
+
+.rule-item {
+    background: rgba(13, 13, 13, 0.5);
+    border-left: 3px solid var(--color-cyan);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.rule-item .rule-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-cyan);
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.rule-desc {
+    color: var(--color-sand);
+    line-height: 1.8;
+}
+
+.hierarchy-structure {
+    margin-top: 2rem;
+}
+
+.rank-item {
+    background: var(--color-black);
+    border: 1px solid rgba(0, 200, 168, 0.3);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.rank-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(0, 200, 168, 0.3);
+}
+
+.rank-level {
+    font-size: 0.75rem;
+    color: var(--color-cyan);
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.rank-badge {
+    padding: 0.3rem 0.8rem;
+    background: rgba(0, 200, 168, 0.1);
+    border: 1px solid var(--color-cyan);
+    color: var(--color-cyan);
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+}
+
+.rank-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+.rank-desc {
+    color: var(--color-sand);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.rank-responsibilities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.responsibility-tag {
+    padding: 0.3rem 0.8rem;
+    background: rgba(63, 74, 60, 0.3);
+    border: 1px solid var(--color-green);
+    color: var(--color-sand);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+.classified-banner {
+    background: linear-gradient(90deg, transparent 0%, rgba(179, 0, 0, 0.2) 50%, transparent 100%);
+    border-top: 1px solid var(--color-red);
+    border-bottom: 1px solid var(--color-red);
+    padding: 1rem;
+    text-align: center;
+    margin: 3rem 0;
+}
+
+.classified-text {
+    font-family: var(--font-display);
+    color: var(--color-red);
+    font-weight: 700;
+    letter-spacing: 3px;
+    font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+    .about-hero h1 {
+        font-size: 2rem;
+        letter-spacing: 3px;
+    }
+
+    .content-section {
+        padding: 2rem;
+    }
+
+    .specialty-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,205 @@
+/* ========================================
+   INDEX.HTML - HOME PAGE STYLES
+   ======================================== */
+
+/* TACTICAL BANNER */
+.tactical-banner {
+    background: var(--color-gray);
+    border-top: 2px solid var(--color-cyan);
+    border-bottom: 2px solid var(--color-cyan);
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+    position: relative;
+}
+
+.banner-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        repeating-linear-gradient(0deg, transparent, transparent 19px, rgba(0, 200, 168, 0.05) 19px, rgba(0, 200, 168, 0.05) 20px),
+        repeating-linear-gradient(90deg, transparent, transparent 19px, rgba(0, 200, 168, 0.05) 19px, rgba(0, 200, 168, 0.05) 20px);
+    pointer-events: none;
+}
+
+.banner-content {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.banner-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.banner-icon {
+    font-size: 2rem;
+    color: var(--color-cyan);
+}
+
+.banner-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.banner-label {
+    font-size: 0.75rem;
+    color: var(--color-sand);
+    letter-spacing: 1px;
+}
+
+.banner-value {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 2px;
+}
+
+.banner-value.status-active {
+    color: var(--color-cyan);
+}
+
+.banner-divider {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(180deg, transparent 0%, var(--color-cyan) 50%, transparent 100%);
+}
+
+/* STATS SECTION */
+.stats-section {
+    padding: 4rem 2rem;
+    background: var(--color-gray);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.stat-card {
+    background: var(--color-black);
+    padding: 2rem;
+    border: 1px solid rgba(0, 200, 168, 0.3);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    border-color: var(--color-cyan);
+    box-shadow: 0 0 20px rgba(0, 200, 168, 0.2);
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-cyan), transparent);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover::before {
+    transform: scaleX(1);
+}
+
+.stat-value {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--color-cyan);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 1rem;
+    color: var(--color-sand);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* VALUES SECTION */
+.values-section {
+    padding: 5rem 2rem;
+    background: var(--color-black);
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.value-card {
+    background: var(--color-gray);
+    padding: 2rem;
+    border-left: 3px solid var(--color-cyan);
+    transition: all 0.3s ease;
+}
+
+.value-card:hover {
+    transform: translateX(10px);
+    border-left-width: 5px;
+}
+
+.value-icon {
+    font-size: 2rem;
+    color: var(--color-cyan);
+    margin-bottom: 1rem;
+}
+
+.value-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+.value-description {
+    color: var(--color-sand);
+    line-height: 1.8;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+    .banner-content {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .banner-divider {
+        width: 80%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent 0%, var(--color-cyan) 50%, transparent 100%);
+    }
+
+    .stats-grid,
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,445 @@
+/* ========================================
+   CONTACT.HTML - CONTACT PAGE STYLES
+   ======================================== */
+
+.contact-hero {
+    min-height: 50vh;
+    background: linear-gradient(135deg, var(--color-black) 0%, var(--color-gray) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-top: 80px;
+    border-bottom: 2px solid var(--color-cyan);
+}
+
+.contact-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 200, 168, 0.03) 2px, rgba(0, 200, 168, 0.03) 4px);
+    pointer-events: none;
+}
+
+.contact-hero-content {
+    text-align: center;
+    z-index: 1;
+    padding: 2rem;
+}
+
+.contact-hero h1 {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 5px;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 20px rgba(0, 200, 168, 0.5);
+}
+
+.contact-hero-subtitle {
+    font-size: 1rem;
+    color: var(--color-cyan);
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.contact-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+}
+
+.discord-section {
+    margin-bottom: 4rem;
+}
+
+.discord-card {
+    background: var(--color-gray);
+    border: 2px solid var(--color-cyan);
+    padding: 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.discord-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0, 200, 168, 0.02) 10px, rgba(0, 200, 168, 0.02) 20px);
+    pointer-events: none;
+}
+
+.discord-icon {
+    margin-bottom: 2rem;
+}
+
+.discord-title {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+}
+
+.discord-description {
+    color: var(--color-sand);
+    line-height: 1.8;
+    font-size: 1rem;
+    max-width: 700px;
+    margin: 0 auto 2.5rem auto;
+}
+
+.discord-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: linear-gradient(135deg, var(--color-cyan) 0%, #00a087 100%);
+    color: var(--color-black);
+    padding: 1.2rem 3rem;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    box-shadow: 0 5px 20px rgba(0, 200, 168, 0.3);
+}
+
+.discord-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0, 200, 168, 0.5);
+    background: linear-gradient(135deg, #00e5bf 0%, var(--color-cyan) 100%);
+}
+
+.discord-button .button-icon {
+    font-size: 1.3rem;
+}
+
+.discord-button .button-arrow {
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.discord-button:hover .button-arrow {
+    transform: translateX(5px);
+}
+
+.discord-note {
+    margin-top: 1.5rem;
+    color: rgba(194, 168, 120, 0.6);
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+.recruitment-info {
+    margin-bottom: 4rem;
+}
+
+.section-title-contact {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-cyan);
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: 3rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--color-green);
+}
+
+.recruitment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.recruitment-step {
+    background: var(--color-gray);
+    border: 1px solid var(--color-green);
+    padding: 2rem;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.recruitment-step::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-cyan) 0%, transparent 100%);
+}
+
+.recruitment-step:hover {
+    border-color: var(--color-cyan);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 200, 168, 0.2);
+}
+
+.step-number {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--color-cyan);
+    opacity: 0.3;
+    line-height: 1;
+    margin-bottom: 1rem;
+}
+
+.step-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+}
+
+.step-description {
+    color: var(--color-sand);
+    line-height: 1.7;
+    font-size: 0.9rem;
+}
+
+.legal-disclaimer {
+    margin-bottom: 4rem;
+    background: var(--color-gray);
+    border: 3px solid var(--color-red);
+    position: relative;
+}
+
+.legal-disclaimer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(179, 0, 0, 0.02) 20px, rgba(179, 0, 0, 0.02) 40px);
+    pointer-events: none;
+}
+
+.disclaimer-header {
+    background: rgba(179, 0, 0, 0.2);
+    border-bottom: 2px solid var(--color-red);
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.disclaimer-icon {
+    font-size: 3rem;
+    color: var(--color-red);
+    line-height: 1;
+}
+
+.disclaimer-title {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-red);
+    letter-spacing: 2px;
+}
+
+.disclaimer-content {
+    padding: 2rem;
+}
+
+.disclaimer-block {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(179, 0, 0, 0.2);
+}
+
+.disclaimer-block:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.disclaimer-subtitle {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-sand);
+    letter-spacing: 1px;
+    margin-bottom: 0.8rem;
+}
+
+.disclaimer-text {
+    color: rgba(194, 168, 120, 0.9);
+    line-height: 1.8;
+    font-size: 0.95rem;
+}
+
+.disclaimer-text strong {
+    color: var(--color-cyan);
+    font-weight: 600;
+}
+
+.fictional-notice {
+    margin-bottom: 4rem;
+}
+
+.fictional-card {
+    background: linear-gradient(135deg, var(--color-gray) 0%, var(--color-black) 100%);
+    border: 3px solid var(--color-cyan);
+    padding: 3rem;
+    text-align: center;
+    position: relative;
+}
+
+.fictional-card::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 1px solid rgba(0, 200, 168, 0.3);
+    pointer-events: none;
+}
+
+.fictional-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--color-cyan);
+    color: var(--color-black);
+    padding: 0.8rem 2rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 5px 20px rgba(0, 200, 168, 0.4);
+}
+
+.fictional-badge .badge-icon {
+    font-size: 1.2rem;
+}
+
+.fictional-title {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 3px;
+    margin-bottom: 2rem;
+}
+
+.fictional-text {
+    color: var(--color-sand);
+    line-height: 1.9;
+    font-size: 1rem;
+    max-width: 800px;
+    margin: 0 auto 1.5rem auto;
+}
+
+.fictional-footer {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--color-cyan);
+}
+
+.fictional-footer p {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-cyan);
+    letter-spacing: 3px;
+}
+
+.faq-section {
+    margin-bottom: 4rem;
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.faq-item {
+    background: var(--color-gray);
+    border-left: 4px solid var(--color-cyan);
+    padding: 1.5rem;
+}
+
+.faq-question {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-cyan);
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+}
+
+.faq-answer {
+    color: var(--color-sand);
+    line-height: 1.7;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .contact-hero h1 {
+        font-size: 2rem;
+        letter-spacing: 3px;
+    }
+
+    .discord-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .discord-button {
+        padding: 1rem 2rem;
+        font-size: 0.95rem;
+    }
+
+    .recruitment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .disclaimer-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .disclaimer-icon {
+        font-size: 2rem;
+    }
+
+    .disclaimer-title {
+        font-size: 1.3rem;
+    }
+
+    .fictional-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .fictional-title {
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+    }
+
+    .faq-grid {
+        grid-template-columns: 1fr;
+    }
+}

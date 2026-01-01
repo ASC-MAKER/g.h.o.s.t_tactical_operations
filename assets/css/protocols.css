@@ -1,0 +1,412 @@
+/* ========================================
+   PROTOCOLS.HTML - PROTOCOLS PAGE STYLES
+   ======================================== */
+
+.protocols-hero {
+    min-height: 50vh;
+    background: linear-gradient(135deg, var(--color-black) 0%, var(--color-gray) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-top: 80px;
+    border-bottom: 2px solid var(--color-cyan);
+}
+
+.protocols-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 200, 168, 0.03) 2px, rgba(0, 200, 168, 0.03) 4px);
+    pointer-events: none;
+}
+
+.protocols-hero-content {
+    text-align: center;
+    z-index: 1;
+    padding: 2rem;
+}
+
+.protocols-hero h1 {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 5px;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 20px rgba(0, 200, 168, 0.5);
+}
+
+.protocols-hero-subtitle {
+    font-size: 1rem;
+    color: var(--color-cyan);
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.protocols-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+}
+
+.protocol-section {
+    margin-bottom: 4rem;
+    background: var(--color-gray);
+    border: 1px solid var(--color-green);
+    position: relative;
+}
+
+.protocol-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--color-cyan) 0%, var(--color-green) 100%);
+}
+
+.protocol-header {
+    background: rgba(0, 200, 168, 0.1);
+    padding: 2rem;
+    border-bottom: 1px solid var(--color-cyan);
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.protocol-number {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--color-cyan);
+    line-height: 1;
+    opacity: 0.3;
+}
+
+.protocol-title-block {
+    flex: 1;
+}
+
+.protocol-title {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+.protocol-subtitle {
+    font-size: 0.9rem;
+    color: var(--color-sand);
+    letter-spacing: 2px;
+}
+
+.protocol-body {
+    padding: 2rem;
+}
+
+.protocol-rule {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(63, 74, 60, 0.3);
+}
+
+.protocol-rule:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.rule-number {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-cyan);
+    min-width: 60px;
+    padding-top: 0.3rem;
+}
+
+.rule-content {
+    flex: 1;
+}
+
+.rule-content .rule-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-sand);
+    letter-spacing: 1px;
+    margin-bottom: 0.8rem;
+}
+
+.rule-text {
+    color: rgba(194, 168, 120, 0.9);
+    line-height: 1.8;
+    font-size: 0.95rem;
+}
+
+.rule-text strong {
+    color: var(--color-cyan);
+    font-weight: 600;
+}
+
+/* ROE SPECIFIC STYLES */
+
+.roe-classification {
+    background: rgba(179, 0, 0, 0.1);
+    border: 2px solid var(--color-red);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.classification-badge {
+    background: var(--color-red);
+    color: #fff;
+    padding: 0.5rem 1.5rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    transform: rotate(-2deg);
+}
+
+.classification-text {
+    color: var(--color-sand);
+    line-height: 1.6;
+    font-size: 0.9rem;
+    flex: 1;
+}
+
+/* SIGNALS GRID */
+
+.signals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.signal-card {
+    background: rgba(46, 50, 54, 0.5);
+    border: 1px solid var(--color-green);
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.signal-card:hover {
+    border-color: var(--color-cyan);
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0, 200, 168, 0.2);
+}
+
+.signal-name {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-cyan);
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+}
+
+.signal-description {
+    color: var(--color-sand);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.signal-visual {
+    font-size: 2rem;
+    color: var(--color-cyan);
+    margin-top: 1rem;
+}
+
+.signal-note {
+    background: rgba(0, 200, 168, 0.1);
+    border-left: 4px solid var(--color-cyan);
+    padding: 1.5rem;
+    margin-top: 2rem;
+}
+
+.signal-note h4 {
+    font-family: var(--font-display);
+    color: var(--color-cyan);
+    font-size: 1rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.8rem;
+}
+
+.signal-note p {
+    color: var(--color-sand);
+    line-height: 1.7;
+    font-size: 0.9rem;
+}
+
+/* RADIO CODES */
+
+.codes-section {
+    margin-bottom: 3rem;
+}
+
+.codes-category {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-cyan);
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--color-green);
+}
+
+.codes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.code-item {
+    background: rgba(46, 50, 54, 0.5);
+    border-left: 3px solid var(--color-cyan);
+    padding: 1rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.code-term {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-cyan);
+    letter-spacing: 1px;
+}
+
+.code-meaning {
+    color: var(--color-sand);
+    font-size: 0.85rem;
+}
+
+/* PHONETIC ALPHABET */
+
+.phonetic-alphabet {
+    margin-top: 3rem;
+    padding: 2rem;
+    background: rgba(63, 74, 60, 0.2);
+    border: 1px solid var(--color-green);
+}
+
+.phonetic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.8rem;
+}
+
+.phonetic-item {
+    color: var(--color-sand);
+    font-size: 0.9rem;
+    padding: 0.5rem;
+    background: rgba(46, 50, 54, 0.5);
+    border-left: 2px solid var(--color-cyan);
+}
+
+.phonetic-item span {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--color-cyan);
+    margin-right: 0.5rem;
+}
+
+/* PROTOCOLS FOOTER NOTE */
+
+.protocols-footer-note {
+    max-width: 1200px;
+    margin: 0 auto 4rem auto;
+    padding: 0 2rem;
+}
+
+.protocols-footer-note > div {
+    background: var(--color-gray);
+    border: 2px solid var(--color-red);
+    padding: 2rem;
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.footer-note-icon {
+    font-size: 3rem;
+    color: var(--color-red);
+    line-height: 1;
+}
+
+.footer-note-content h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-red);
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+.footer-note-content p {
+    color: var(--color-sand);
+    line-height: 1.7;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .protocols-hero h1 {
+        font-size: 2rem;
+        letter-spacing: 3px;
+    }
+
+    .protocol-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .protocol-number {
+        font-size: 2.5rem;
+    }
+
+    .protocol-rule {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .signals-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .codes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .phonetic-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .protocols-footer-note > div {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .footer-note-icon {
+        font-size: 2rem;
+    }
+}
