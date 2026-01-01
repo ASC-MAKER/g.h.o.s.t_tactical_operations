@@ -12,14 +12,31 @@
     clickSound.volume = 0.3;
     hoverSound.volume = 0.2;
 
+    // Flag para saber si el audio está desbloqueado
+    let audioUnlocked = false;
+
+    // Función para desbloquear audio en el primer click
+    function unlockAudio() {
+        if (!audioUnlocked) {
+            // Intentar reproducir ambos sonidos brevemente para desbloquearlos
+            clickSound.play().then(() => clickSound.pause()).catch(() => {});
+            hoverSound.play().then(() => hoverSound.pause()).catch(() => {});
+            clickSound.currentTime = 0;
+            hoverSound.currentTime = 0;
+            audioUnlocked = true;
+        }
+    }
+
     // Función para reproducir sonido de click
     function playClickSound() {
+        unlockAudio();
         clickSound.currentTime = 0;
         clickSound.play().catch(e => console.log('Audio play prevented:', e));
     }
 
     // Función para reproducir sonido de hover
     function playHoverSound() {
+        if (!audioUnlocked) return; // No reproducir hover si el audio no está desbloqueado
         hoverSound.currentTime = 0;
         hoverSound.play().catch(e => console.log('Audio play prevented:', e));
     }
