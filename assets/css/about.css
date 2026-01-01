@@ -176,7 +176,7 @@
 .philosophy-list li::before {
     content: attr(data-number);
     position: absolute;
-    left: 1.5rem;
+    left: 0;
     top: 50%;
     transform: translateY(-50%);
     font-family: var(--font-display);
@@ -184,6 +184,11 @@
     font-weight: 700;
     color: var(--color-cyan);
     opacity: 0.3;
+    width: 4.5rem;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .conduct-rules {
