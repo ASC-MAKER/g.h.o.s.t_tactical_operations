@@ -291,6 +291,8 @@
         currentTrack = (currentTrack - 1 + playlist.length) % playlist.length;
         const wasPlaying = isPlaying;
         loadTrack(currentTrack);
+        // Limpiar el tiempo guardado ya que es una nueva canción
+        sessionStorage.setItem('currentTime', '0');
         if (wasPlaying) {
             setTimeout(() => {
                 audio.play().catch(() => {});
@@ -304,6 +306,8 @@
         currentTrack = (currentTrack + 1) % playlist.length;
         const wasPlaying = isPlaying;
         loadTrack(currentTrack);
+        // Limpiar el tiempo guardado ya que es una nueva canción
+        sessionStorage.setItem('currentTime', '0');
         if (wasPlaying) {
             setTimeout(() => {
                 audio.play().catch(() => {});
