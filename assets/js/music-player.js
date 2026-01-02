@@ -17,6 +17,31 @@
     let isPlaying = false;
     let musicPanel = null;
     let musicIcon = null;
+    let musicInitialized = false;
+
+    // Restaurar estado de la sesión anterior
+    function restoreState() {
+        const savedTrack = sessionStorage.getItem('currentTrack');
+        const savedTime = sessionStorage.getItem('currentTime');
+        const savedPlaying = sessionStorage.getItem('isPlaying');
+        
+        if (savedTrack !== null) currentTrack = parseInt(savedTrack);
+        
+        return {
+            track: currentTrack,
+            time: savedTime ? parseFloat(savedTime) : 0,
+            playing: savedPlaying === 'true'
+        };
+    }
+
+    // Guardar estado para persistencia entre páginas
+    function saveState() {
+        if (audio) {
+            sessionStorage.setItem('currentTrack', currentTrack);
+            sessionStorage.setItem('currentTime', audio.currentTime);
+            sessionStorage.setItem('isPlaying', isPlaying);
+        }
+    }
 
     // Crear icono de música en el header
     function createMusicIcon() {
@@ -135,29 +160,63 @@
 
     // Inicializar audio
     function initAudio() {
-        if (!audio) {
+        if (!audio && !musicInitialized) {
+            musicInitialized = true;
+            const state = restoreState();
+            
             audio = new Audio();
             audio.volume = 0.5;
             audio.addEventListener('ended', nextTrack);
             audio.addEventListener('timeupdate', updateProgress);
-            audio.addEventListener('loadedmetadata', updateDuration);
-            loadTrack(currentTrack);
+            audio.addEventListener('loadedmetadata', () => {
+                updateDuration();
+                // Restaurar posición si venimos de otra página
+                if (state.time > 0) {
+                    audio.currentTime = state.time;
+                }
+            });
             
-            // Auto-start: Reproducir automáticamente si el audio ya fue activado
+            loadTrack(state.track);
+            
+            // Auto-start: Reproducir si ya fue activado antes O si es la primera vez
             const musicStarted = sessionStorage.getItem('musicStarted');
-            if (!musicStarted) {
+            const audioActivated = sessionStorage.getItem('audioActivated');
+            
+            if (audioActivated === 'true' && !musicStarted) {
+                // Primera vez que se activa la música en esta sesión
                 sessionStorage.setItem('musicStarted', 'true');
-                // Pequeño delay para asegurar que todo está cargado
                 setTimeout(() => {
                     audio.play().then(() => {
                         isPlaying = true;
-                        if (musicPanel) {
-                            musicPanel.querySelector('.play-icon').style.display = 'none';
-                            musicPanel.querySelector('.pause-icon').style.display = 'block';
-                        }
+                        updatePlayButton();
                         musicIcon.classList.add('playing');
                     }).catch(() => {});
-                }, 500);
+                }, 300);
+            } else if (state.playing) {
+                // Continuar reproduciendo si estaba sonando antes
+                setTimeout(() => {
+                    audio.play().then(() => {
+                        isPlaying = true;
+                        updatePlayButton();
+                        musicIcon.classList.add('playing');
+                    }).catch(() => {});
+                }, 300);
+            }
+            
+            // Guardar estado periódicamente
+            setInterval(saveState, 2000);
+        }
+    }
+    
+    // Actualizar botones de play/pause
+    function updatePlayButton() {
+        if (musicPanel) {
+            if (isPlaying) {
+                musicPanel.querySelector('.play-icon').style.display = 'none';
+                musicPanel.querySelector('.pause-icon').style.display = 'block';
+            } else {
+                musicPanel.querySelector('.play-icon').style.display = 'block';
+                musicPanel.querySelector('.pause-icon').style.display = 'none';
             }
         }
     }
@@ -177,16 +236,15 @@
         if (isPlaying) {
             audio.pause();
             isPlaying = false;
-            musicPanel.querySelector('.play-icon').style.display = 'block';
-            musicPanel.querySelector('.pause-icon').style.display = 'none';
+            updatePlayButton();
             musicIcon.classList.remove('playing');
         } else {
             audio.play().catch(() => {});
             isPlaying = true;
-            musicPanel.querySelector('.play-icon').style.display = 'none';
-            musicPanel.querySelector('.pause-icon').style.display = 'block';
+            updatePlayButton();
             musicIcon.classList.add('playing');
         }
+        saveState();
     }
 
     // Pista anterior
@@ -196,6 +254,7 @@
         if (isPlaying) {
             audio.play().catch(() => {});
         }
+        saveState();
     }
 
     // Pista siguiente
@@ -205,6 +264,7 @@
         if (isPlaying) {
             audio.play().catch(() => {});
         }
+        saveState();
     }
 
     // Cambiar volumen
@@ -257,13 +317,23 @@
 
     function init() {
         createMusicIcon();
-        // Inicializar audio automáticamente después del primer click
+        
+        // Verificar si el audio ya fue activado previamente
+        const audioActivated = sessionStorage.getItem('audioActivated');
+        if (audioActivated === 'true') {
+            // El audio ya fue activado, inicializar inmediatamente
+            initAudio();
+        }
+        
         // Escuchar cuando el usuario activa el audio en el splash screen
         window.addEventListener('audioUnlocked', function() {
-            if (!audio) {
+            if (!musicInitialized) {
                 initAudio();
             }
         });
+        
+        // Guardar estado antes de salir de la página
+        window.addEventListener('beforeunload', saveState);
     }
 
 })();
