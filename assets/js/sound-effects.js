@@ -82,51 +82,29 @@
         document.head.appendChild(style);
 
         // Función para activar y cerrar
-        const activateAndClose = function() {
+        const activateAndClose = function(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
             unlockAudio();
             sessionStorage.setItem('ghost_audio_activated', 'true');
             overlay.style.animation = 'fadeOut 0.3s ease';
-            setTimeout(() => overlay.remove(), 300);
+            setTimeout(() => {
+                overlay.remove();
+            }, 300);
             // Remover listeners
             overlay.removeEventListener('click', activateAndClose);
             overlay.removeEventListener('wheel', activateAndClose);
             document.removeEventListener('wheel', activateAndClose);
+            overlay.removeEventListener('touchstart', activateAndClose);
         };
 
-        // Click en cualquier parte para activar
+        // Click, scroll y touch para activar
         overlay.addEventListener('click', activateAndClose);
-
-        // Scroll del ratón para activar (en overlay y documento)
-        overlay.addEventListener('wheel', activateAndClose, { passive: true });
-        document.addEventListener('wheel', activateAndClose, { passive: true });
-
-        // Intentar activación automática después de 100ms
-        setTimeout(() => {
-            // Simular click en un área sin botones (esquina inferior derecha invisible)
-            const hiddenTrigger = document.createElement('div');
-            hiddenTrigger.style.cssText = `
-                position: fixed;
-                bottom: 0;
-                right: 0;
-                width: 1px;
-                height: 1px;
-                opacity: 0;
-                pointer-events: none;
-            `;
-            document.body.appendChild(hiddenTrigger);
-            
-            // Intentar click programático
-            const clickEvent = new MouseEvent('click', {
-                bubbles: true,
-                cancelable: true,
-                view: window
-            });
-            
-            if (overlay.dispatchEvent(clickEvent)) {
-                // Si el click funcionó, limpiar
-                setTimeout(() => hiddenTrigger.remove(), 100);
-            }
-        }, 100);
+        overlay.addEventListener('wheel', activateAndClose);
+        document.addEventListener('wheel', activateAndClose);
+        overlay.addEventListener('touchstart', activateAndClose);
     }
 
     // Función para desbloquear audio
