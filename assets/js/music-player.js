@@ -99,7 +99,7 @@
                 </button>
             </div>
             <div class="music-track-info">
-                <div class="track-title">Selecciona una pista</div>
+                <div class="track-title">Track 1</div>
                 <div class="track-progress">
                     <div class="progress-bar">
                         <div class="progress-fill"></div>
