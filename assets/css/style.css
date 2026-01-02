@@ -146,6 +146,245 @@ ul {
 }
 
 /* ========================================
+   MUSIC PLAYER
+   ======================================== */
+
+.music-icon-container {
+    display: flex;
+    align-items: center;
+    margin-right: 1.5rem;
+    position: relative;
+}
+
+.music-toggle-btn {
+    background: rgba(0, 200, 168, 0.1);
+    border: 1px solid rgba(0, 200, 168, 0.3);
+    color: var(--color-cyan);
+    width: 36px;
+    height: 36px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.music-toggle-btn:hover {
+    background: rgba(0, 200, 168, 0.2);
+    border-color: var(--color-cyan);
+    box-shadow: 0 0 10px rgba(0, 200, 168, 0.3);
+}
+
+.music-toggle-btn.playing::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 8px;
+    height: 8px;
+    background: var(--color-cyan);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+.music-panel {
+    position: fixed;
+    top: 70px;
+    left: 20px;
+    background: linear-gradient(135deg, rgba(46, 50, 54, 0.98) 0%, rgba(13, 13, 13, 0.98) 100%);
+    border: 2px solid var(--color-cyan);
+    border-radius: 8px;
+    padding: 1.5rem;
+    width: 380px;
+    aspect-ratio: 19 / 9;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 200, 168, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+}
+
+.music-panel.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.music-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(0, 200, 168, 0.3);
+}
+
+.panel-title {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: var(--color-cyan);
+    letter-spacing: 2px;
+}
+
+.panel-close {
+    background: none;
+    border: none;
+    color: var(--color-sand);
+    font-size: 1.5rem;
+    cursor: pointer;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.3s ease;
+}
+
+.panel-close:hover {
+    color: var(--color-red);
+}
+
+.music-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.music-btn {
+    background: rgba(0, 200, 168, 0.1);
+    border: 1px solid rgba(0, 200, 168, 0.3);
+    color: var(--color-cyan);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.music-btn:hover {
+    background: rgba(0, 200, 168, 0.2);
+    border-color: var(--color-cyan);
+    transform: scale(1.1);
+}
+
+.music-play {
+    width: 50px;
+    height: 50px;
+    background: rgba(0, 200, 168, 0.2);
+}
+
+.music-track-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.track-title {
+    font-family: var(--font-primary);
+    font-size: 0.9rem;
+    color: var(--color-sand);
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.track-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(0, 200, 168, 0.2);
+    border-radius: 2px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--color-cyan);
+    width: 0%;
+    transition: width 0.1s linear;
+}
+
+.track-time {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: rgba(194, 168, 120, 0.7);
+    font-family: var(--font-primary);
+}
+
+.music-volume {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.music-volume svg {
+    color: var(--color-cyan);
+    flex-shrink: 0;
+}
+
+.volume-slider {
+    flex: 1;
+    height: 4px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: rgba(0, 200, 168, 0.2);
+    border-radius: 2px;
+    outline: none;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    background: var(--color-cyan);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.volume-slider::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    background: var(--color-cyan);
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s ease;
+}
+
+.volume-slider::-moz-range-thumb:hover {
+    transform: scale(1.2);
+}
+
+/* ========================================
    HERO SECTION
    ======================================== */
 

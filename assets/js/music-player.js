@@ -1,0 +1,241 @@
+// G.H.O.S.T. Background Music Player
+// Sistema de música de fondo táctica
+
+(function() {
+    'use strict';
+
+    // Lista de canciones
+    const playlist = [
+        { title: 'Misión Táctica I', file: 'assets/sounds/songs/1.mpga' },
+        { title: 'Operación Nocturna', file: 'assets/sounds/songs/2.mpga' },
+        { title: 'Infiltración Sigilosa', file: 'assets/sounds/songs/3.mpga' },
+        { title: 'Extracción Urgente', file: 'assets/sounds/songs/4.mpga' }
+    ];
+
+    let currentTrack = 0;
+    let audio = null;
+    let isPlaying = false;
+    let musicPanel = null;
+    let musicIcon = null;
+
+    // Crear icono de música en el header
+    function createMusicIcon() {
+        const navMenu = document.querySelector('.nav-menu');
+        if (!navMenu) return;
+
+        // Contenedor del icono
+        const iconContainer = document.createElement('div');
+        iconContainer.className = 'music-icon-container';
+        iconContainer.innerHTML = `
+            <button class="music-toggle-btn" aria-label="Control de música">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 18V5l12-2v13"></path>
+                    <circle cx="6" cy="18" r="3"></circle>
+                    <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+            </button>
+        `;
+
+        // Insertar antes del primer elemento del menú
+        navMenu.parentElement.insertBefore(iconContainer, navMenu);
+        musicIcon = iconContainer.querySelector('.music-toggle-btn');
+
+        // Toggle panel al hacer click
+        musicIcon.addEventListener('click', toggleMusicPanel);
+    }
+
+    // Crear panel de música
+    function createMusicPanel() {
+        musicPanel = document.createElement('div');
+        musicPanel.className = 'music-panel';
+        musicPanel.innerHTML = `
+            <div class="music-panel-header">
+                <span class="panel-title">◆ MÚSICA TÁCTICA</span>
+                <button class="panel-close" aria-label="Cerrar">×</button>
+            </div>
+            <div class="music-controls">
+                <button class="music-btn music-prev" aria-label="Anterior">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+                    </svg>
+                </button>
+                <button class="music-btn music-play" aria-label="Play/Pause">
+                    <svg class="play-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    <svg class="pause-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+                        <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+                    </svg>
+                </button>
+                <button class="music-btn music-next" aria-label="Siguiente">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="music-track-info">
+                <div class="track-title">Selecciona una pista</div>
+                <div class="track-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <div class="track-time">
+                        <span class="time-current">0:00</span>
+                        <span class="time-total">0:00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="music-volume">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+                </svg>
+                <input type="range" class="volume-slider" min="0" max="100" value="50">
+            </div>
+        `;
+
+        document.body.appendChild(musicPanel);
+
+        // Event listeners
+        musicPanel.querySelector('.panel-close').addEventListener('click', closeMusicPanel);
+        musicPanel.querySelector('.music-play').addEventListener('click', togglePlay);
+        musicPanel.querySelector('.music-prev').addEventListener('click', previousTrack);
+        musicPanel.querySelector('.music-next').addEventListener('click', nextTrack);
+        musicPanel.querySelector('.volume-slider').addEventListener('input', changeVolume);
+        musicPanel.querySelector('.progress-bar').addEventListener('click', seekTrack);
+
+        // Cerrar al hacer click fuera
+        document.addEventListener('click', handleOutsideClick);
+    }
+
+    // Toggle panel
+    function toggleMusicPanel(e) {
+        e.stopPropagation();
+        if (!musicPanel) {
+            createMusicPanel();
+            initAudio();
+        }
+        musicPanel.classList.toggle('active');
+    }
+
+    // Cerrar panel
+    function closeMusicPanel() {
+        if (musicPanel) {
+            musicPanel.classList.remove('active');
+        }
+    }
+
+    // Manejar clicks fuera del panel
+    function handleOutsideClick(e) {
+        if (musicPanel && musicPanel.classList.contains('active')) {
+            if (!musicPanel.contains(e.target) && !musicIcon.contains(e.target)) {
+                closeMusicPanel();
+            }
+        }
+    }
+
+    // Inicializar audio
+    function initAudio() {
+        if (!audio) {
+            audio = new Audio();
+            audio.volume = 0.5;
+            audio.addEventListener('ended', nextTrack);
+            audio.addEventListener('timeupdate', updateProgress);
+            audio.addEventListener('loadedmetadata', updateDuration);
+            loadTrack(currentTrack);
+        }
+    }
+
+    // Cargar pista
+    function loadTrack(index) {
+        const track = playlist[index];
+        audio.src = track.file;
+        musicPanel.querySelector('.track-title').textContent = track.title;
+        updateProgress();
+    }
+
+    // Play/Pause
+    function togglePlay() {
+        if (!audio) return;
+        
+        if (isPlaying) {
+            audio.pause();
+            isPlaying = false;
+            musicPanel.querySelector('.play-icon').style.display = 'block';
+            musicPanel.querySelector('.pause-icon').style.display = 'none';
+            musicIcon.classList.remove('playing');
+        } else {
+            audio.play().catch(() => {});
+            isPlaying = true;
+            musicPanel.querySelector('.play-icon').style.display = 'none';
+            musicPanel.querySelector('.pause-icon').style.display = 'block';
+            musicIcon.classList.add('playing');
+        }
+    }
+
+    // Pista anterior
+    function previousTrack() {
+        currentTrack = (currentTrack - 1 + playlist.length) % playlist.length;
+        loadTrack(currentTrack);
+        if (isPlaying) {
+            audio.play().catch(() => {});
+        }
+    }
+
+    // Pista siguiente
+    function nextTrack() {
+        currentTrack = (currentTrack + 1) % playlist.length;
+        loadTrack(currentTrack);
+        if (isPlaying) {
+            audio.play().catch(() => {});
+        }
+    }
+
+    // Cambiar volumen
+    function changeVolume(e) {
+        if (audio) {
+            audio.volume = e.target.value / 100;
+        }
+    }
+
+    // Actualizar progreso
+    function updateProgress() {
+        if (!audio || !musicPanel) return;
+        
+        const current = audio.currentTime;
+        const duration = audio.duration || 0;
+        const percent = duration > 0 ? (current / duration) * 100 : 0;
+
+        musicPanel.querySelector('.progress-fill').style.width = percent + '%';
+        musicPanel.querySelector('.time-current').textContent = formatTime(current);
+    }
+
+    // Actualizar duración
+    function updateDuration() {
+        if (!audio || !musicPanel) return;
+        musicPanel.querySelector('.time-total').textContent = formatTime(audio.duration);
+    }
+
+    // Buscar en la pista
+    function seekTrack(e) {
+        if (!audio) return;
+        const bar = e.currentTarget;
+        const percent = e.offsetX / bar.offsetWidth;
+        audio.currentTime = percent * audio.duration;
+    }
+
+    // Formatear tiempo
+    function formatTime(seconds) {
+        if (isNaN(seconds)) return '0:00';
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return mins + ':' + (secs < 10 ? '0' : '') + secs;
+    }
+
+    // Iniciar cuando el DOM esté listo
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', createMusicIcon);
+    } else {
+        createMusicIcon();
+    }
+
+})();
