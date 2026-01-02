@@ -17,13 +17,8 @@
 
     // Crear overlay para activar audio
     function createAudioPrompt() {
-        // Verificar si ya se mostró en esta sesión
-        if (sessionStorage.getItem('ghost_audio_activated') === 'true') {
-            // Intentar activar audio silenciosamente
-            audioUnlocked = true;
-            return;
-        }
-
+        // Siempre mostrar al cargar (no usar sessionStorage)
+        
         const overlay = document.createElement('div');
         overlay.id = 'audio-unlock-overlay';
         overlay.style.cssText = `
@@ -83,28 +78,30 @@
 
         // Función para activar y cerrar
         const activateAndClose = function(e) {
-            if (e) {
-                e.preventDefault();
-                e.stopPropagation();
-            }
             unlockAudio();
-            sessionStorage.setItem('ghost_audio_activated', 'true');
             overlay.style.animation = 'fadeOut 0.3s ease';
             setTimeout(() => {
                 overlay.remove();
             }, 300);
             // Remover listeners
             overlay.removeEventListener('click', activateAndClose);
-            overlay.removeEventListener('wheel', activateAndClose);
-            document.removeEventListener('wheel', activateAndClose);
+            overlay.removeEventListener('wheel', handleWheel);
+            document.removeEventListener('wheel', handleWheel);
             overlay.removeEventListener('touchstart', activateAndClose);
         };
 
-        // Click, scroll y touch para activar
+        // Handler especial para wheel que no previene el default
+        const handleWheel = function(e) {
+            activateAndClose(e);
+        };
+
+        // Click y touch para activar
         overlay.addEventListener('click', activateAndClose);
-        overlay.addEventListener('wheel', activateAndClose);
-        document.addEventListener('wheel', activateAndClose);
         overlay.addEventListener('touchstart', activateAndClose);
+        
+        // Scroll del ratón para activar
+        overlay.addEventListener('wheel', handleWheel);
+        document.addEventListener('wheel', handleWheel);
     }
 
     // Función para desbloquear audio
