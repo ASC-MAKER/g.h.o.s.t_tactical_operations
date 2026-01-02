@@ -17,6 +17,13 @@
 
     // Crear overlay para activar audio
     function createAudioPrompt() {
+        // Verificar si ya se mostró en esta sesión
+        if (sessionStorage.getItem('ghost_audio_activated') === 'true') {
+            // Intentar activar audio silenciosamente
+            audioUnlocked = true;
+            return;
+        }
+
         const overlay = document.createElement('div');
         overlay.id = 'audio-unlock-overlay';
         overlay.style.cssText = `
@@ -77,9 +84,38 @@
         // Click en cualquier parte para activar
         overlay.addEventListener('click', function() {
             unlockAudio();
+            sessionStorage.setItem('ghost_audio_activated', 'true');
             overlay.style.animation = 'fadeOut 0.3s ease';
             setTimeout(() => overlay.remove(), 300);
         });
+
+        // Intentar activación automática después de 100ms
+        setTimeout(() => {
+            // Simular click en un área sin botones (esquina inferior derecha invisible)
+            const hiddenTrigger = document.createElement('div');
+            hiddenTrigger.style.cssText = `
+                position: fixed;
+                bottom: 0;
+                right: 0;
+                width: 1px;
+                height: 1px;
+                opacity: 0;
+                pointer-events: none;
+            `;
+            document.body.appendChild(hiddenTrigger);
+            
+            // Intentar click programático
+            const clickEvent = new MouseEvent('click', {
+                bubbles: true,
+                cancelable: true,
+                view: window
+            });
+            
+            if (overlay.dispatchEvent(clickEvent)) {
+                // Si el click funcionó, limpiar
+                setTimeout(() => hiddenTrigger.remove(), 100);
+            }
+        }, 100);
     }
 
     // Función para desbloquear audio
@@ -110,7 +146,7 @@
     // Esperar a que el DOM esté listo
     document.addEventListener('DOMContentLoaded', function() {
         
-        // Mostrar prompt de audio al cargar
+        // Mostrar prompt de audio solo si no se ha activado en esta sesión
         createAudioPrompt();
 
         // Click izquierdo y derecho en toda la página
