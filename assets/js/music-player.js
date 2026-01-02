@@ -36,10 +36,14 @@
 
     // Guardar estado para persistencia entre páginas
     function saveState() {
-        if (audio) {
+        if (audio && !isNaN(audio.currentTime)) {
             sessionStorage.setItem('currentTrack', currentTrack);
             sessionStorage.setItem('currentTime', audio.currentTime);
             sessionStorage.setItem('isPlaying', isPlaying);
+            // Guardar también la duración de la canción actual
+            if (audio.duration && !isNaN(audio.duration)) {
+                sessionStorage.setItem('currentDuration', audio.duration);
+            }
         }
     }
 
@@ -138,6 +142,8 @@
         if (!musicPanel) {
             createMusicPanel();
             initAudio();
+            // Sincronizar el botón con el estado actual
+            updatePlayButton();
         }
         musicPanel.classList.toggle('active');
     }
@@ -170,12 +176,13 @@
             audio.addEventListener('timeupdate', updateProgress);
             audio.addEventListener('loadedmetadata', () => {
                 updateDuration();
-                // Restaurar posición si venimos de otra página
-                if (state.time > 0) {
+                // Restaurar posición si venimos de otra página Y estaba reproduciendo
+                if (state.time > 0 && state.playing) {
                     audio.currentTime = state.time;
                 }
             });
             
+            // Cargar la pista
             loadTrack(state.track);
             
             // Auto-start: Reproducir si es la primera vez O si estaba sonando antes
@@ -188,10 +195,12 @@
                     audio.play().then(() => {
                         isPlaying = true;
                         updatePlayButton();
-                        musicIcon.classList.add('playing');
+                        if (musicIcon) musicIcon.classList.add('playing');
                         saveState();
                     }).catch(err => {
                         console.log('Error iniciando música:', err);
+                        isPlaying = false;
+                        updatePlayButton();
                     });
                 }, 500);
             } else if (state.playing) {
@@ -200,26 +209,41 @@
                     audio.play().then(() => {
                         isPlaying = true;
                         updatePlayButton();
-                        musicIcon.classList.add('playing');
-                    }).catch(() => {});
+                        if (musicIcon) musicIcon.classList.add('playing');
+                    }).catch(() => {
+                        isPlaying = false;
+                        updatePlayButton();
+                    });
                 }, 300);
+            } else {
+                // No estaba reproduciendo, asegurar que el estado sea correcto
+                isPlaying = false;
+                updatePlayButton();
             }
             
             // Guardar estado periódicamente
             setInterval(saveState, 2000);
+        } else if (audio) {
+            // Si el audio ya existe, solo actualizar el botón
+            updatePlayButton();
         }
     }
     
     // Actualizar botones de play/pause
     function updatePlayButton() {
-        if (musicPanel) {
-            if (isPlaying) {
-                musicPanel.querySelector('.play-icon').style.display = 'none';
-                musicPanel.querySelector('.pause-icon').style.display = 'block';
-            } else {
-                musicPanel.querySelector('.play-icon').style.display = 'block';
-                musicPanel.querySelector('.pause-icon').style.display = 'none';
-            }
+        if (!musicPanel) return;
+        
+        const playIcon = musicPanel.querySelector('.play-icon');
+        const pauseIcon = musicPanel.querySelector('.pause-icon');
+        
+        if (!playIcon || !pauseIcon) return;
+        
+        if (isPlaying) {
+            playIcon.style.display = 'none';
+            pauseIcon.style.display = 'block';
+        } else {
+            playIcon.style.display = 'block';
+            pauseIcon.style.display = 'none';
         }
     }
 
@@ -227,7 +251,12 @@
     function loadTrack(index) {
         const track = playlist[index];
         if (audio) {
+            // Pausar antes de cambiar la fuente
+            const wasPlaying = !audio.paused;
+            audio.pause();
+            audio.currentTime = 0; // Resetear a 0
             audio.src = track.file;
+            audio.load(); // Forzar carga de la nueva pista
         }
         // Solo actualizar UI si el panel existe y tiene el elemento
         if (musicPanel) {
@@ -260,9 +289,12 @@
     // Pista anterior
     function previousTrack() {
         currentTrack = (currentTrack - 1 + playlist.length) % playlist.length;
+        const wasPlaying = isPlaying;
         loadTrack(currentTrack);
-        if (isPlaying) {
-            audio.play().catch(() => {});
+        if (wasPlaying) {
+            setTimeout(() => {
+                audio.play().catch(() => {});
+            }, 100);
         }
         saveState();
     }
@@ -270,9 +302,12 @@
     // Pista siguiente
     function nextTrack() {
         currentTrack = (currentTrack + 1) % playlist.length;
+        const wasPlaying = isPlaying;
         loadTrack(currentTrack);
-        if (isPlaying) {
-            audio.play().catch(() => {});
+        if (wasPlaying) {
+            setTimeout(() => {
+                audio.play().catch(() => {});
+            }, 100);
         }
         saveState();
     }
@@ -297,14 +332,33 @@
         
         if (progressFill) progressFill.style.width = percent + '%';
         if (currentTime) currentTime.textContent = formatTime(current);
+        
+        // Actualizar duración si está disponible y no se ha mostrado
+        if (duration > 0) {
+            const totalTime = musicPanel.querySelector('.time-total');
+            if (totalTime && totalTime.textContent === '0:00') {
+                totalTime.textContent = formatTime(duration);
+            }
+        }
     }
 
     // Actualizar duración
     function updateDuration() {
         if (!audio || !musicPanel) return;
         const totalTime = musicPanel.querySelector('.time-total');
-        if (totalTime && audio.duration) {
-            totalTime.textContent = formatTime(audio.duration);
+        if (!totalTime) return;
+        
+        // Intentar usar la duración del audio, si no está disponible usar la guardada
+        let duration = audio.duration;
+        if (!duration || isNaN(duration)) {
+            const savedDuration = sessionStorage.getItem('currentDuration');
+            if (savedDuration) {
+                duration = parseFloat(savedDuration);
+            }
+        }
+        
+        if (duration && !isNaN(duration)) {
+            totalTime.textContent = formatTime(duration);
         }
     }
 
