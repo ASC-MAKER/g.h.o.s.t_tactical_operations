@@ -178,11 +178,10 @@
             
             loadTrack(state.track);
             
-            // Auto-start: Reproducir si ya fue activado antes O si es la primera vez
+            // Auto-start: Reproducir si es la primera vez O si estaba sonando antes
             const musicStarted = sessionStorage.getItem('musicStarted');
-            const audioActivated = sessionStorage.getItem('audioActivated');
             
-            if (audioActivated === 'true' && !musicStarted) {
+            if (!musicStarted) {
                 // Primera vez que se activa la música en esta sesión
                 sessionStorage.setItem('musicStarted', 'true');
                 setTimeout(() => {
@@ -190,8 +189,11 @@
                         isPlaying = true;
                         updatePlayButton();
                         musicIcon.classList.add('playing');
-                    }).catch(() => {});
-                }, 300);
+                        saveState();
+                    }).catch(err => {
+                        console.log('Error iniciando música:', err);
+                    });
+                }, 500);
             } else if (state.playing) {
                 // Continuar reproduciendo si estaba sonando antes
                 setTimeout(() => {
