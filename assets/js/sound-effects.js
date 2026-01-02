@@ -57,10 +57,10 @@
             </div>
             <div style="font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; color: #C2A878; margin-bottom: 2rem; line-height: 1.6;">
                 ESTA PÁGINA INCLUYE EFECTOS DE SONIDO TÁCTICOS<br>
-                <span style="font-size: 0.9rem; opacity: 0.8;">Click en cualquier parte para activar el audio</span>
+                <span style="font-size: 0.9rem; opacity: 0.8;">Click o scroll para activar el audio</span>
             </div>
             <div style="font-family: 'Rajdhani', sans-serif; font-size: 0.85rem; color: #3F4A3C; letter-spacing: 2px;">
-                CLICK PARA CONTINUAR
+                CLICK O SCROLL PARA CONTINUAR
             </div>
         `;
 
@@ -88,6 +88,20 @@
             overlay.style.animation = 'fadeOut 0.3s ease';
             setTimeout(() => overlay.remove(), 300);
         });
+
+        // Scroll del ratón para activar
+        const handleScroll = function(e) {
+            unlockAudio();
+            sessionStorage.setItem('ghost_audio_activated', 'true');
+            overlay.style.animation = 'fadeOut 0.3s ease';
+            setTimeout(() => overlay.remove(), 300);
+            // Remover listener después de activar
+            window.removeEventListener('wheel', handleScroll);
+            window.removeEventListener('scroll', handleScroll);
+        };
+        
+        window.addEventListener('wheel', handleScroll, { passive: true });
+        window.addEventListener('scroll', handleScroll, { passive: true });
 
         // Intentar activación automática después de 100ms
         setTimeout(() => {
