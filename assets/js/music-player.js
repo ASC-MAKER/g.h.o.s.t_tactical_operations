@@ -226,8 +226,16 @@
     // Cargar pista
     function loadTrack(index) {
         const track = playlist[index];
-        audio.src = track.file;
-        musicPanel.querySelector('.track-title').textContent = track.title;
+        if (audio) {
+            audio.src = track.file;
+        }
+        // Solo actualizar UI si el panel existe y tiene el elemento
+        if (musicPanel) {
+            const trackTitle = musicPanel.querySelector('.track-title');
+            if (trackTitle) {
+                trackTitle.textContent = track.title;
+            }
+        }
         updateProgress();
     }
 
@@ -284,14 +292,20 @@
         const duration = audio.duration || 0;
         const percent = duration > 0 ? (current / duration) * 100 : 0;
 
-        musicPanel.querySelector('.progress-fill').style.width = percent + '%';
-        musicPanel.querySelector('.time-current').textContent = formatTime(current);
+        const progressFill = musicPanel.querySelector('.progress-fill');
+        const currentTime = musicPanel.querySelector('.time-current');
+        
+        if (progressFill) progressFill.style.width = percent + '%';
+        if (currentTime) currentTime.textContent = formatTime(current);
     }
 
     // Actualizar duración
     function updateDuration() {
         if (!audio || !musicPanel) return;
-        musicPanel.querySelector('.time-total').textContent = formatTime(audio.duration);
+        const totalTime = musicPanel.querySelector('.time-total');
+        if (totalTime && audio.duration) {
+            totalTime.textContent = formatTime(audio.duration);
+        }
     }
 
     // Buscar en la pista

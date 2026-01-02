@@ -132,15 +132,26 @@
 
     // Función para reproducir sonido de click
     function playClickSound() {
+        if (!audioUnlocked) return;
         clickSound.currentTime = 0;
-        clickSound.play().catch(e => console.log('Audio play prevented:', e));
+        clickSound.play().catch(e => {
+            // Silenciar errores comunes de audio que son normales
+            if (!e.message.includes('interrupted') && !e.message.includes('pause')) {
+                console.log('Audio play prevented:', e);
+            }
+        });
     }
 
     // Función para reproducir sonido de hover
     function playHoverSound() {
         if (!audioUnlocked) return;
         hoverSound.currentTime = 0;
-        hoverSound.play().catch(e => console.log('Audio play prevented:', e));
+        hoverSound.play().catch(e => {
+            // Silenciar errores comunes de audio que son normales
+            if (!e.message.includes('interrupted') && !e.message.includes('pause')) {
+                console.log('Audio play prevented:', e);
+            }
+        });
     }
 
     // Esperar a que el DOM esté listo
