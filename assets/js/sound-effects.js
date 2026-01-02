@@ -17,7 +17,16 @@
 
     // Crear overlay para activar audio
     function createAudioPrompt() {
-        // Siempre mostrar al cargar (no usar sessionStorage)
+        // Detectar si es una recarga (Ctrl+R/F5) o navegación
+        const navigation = performance.getEntriesByType('navigation')[0];
+        const isReload = navigation?.type === 'reload';
+        const audioActivated = sessionStorage.getItem('audioActivated');
+        
+        // Mostrar solo si: es recarga O no está activado en esta sesión
+        if (!isReload && audioActivated === 'true') {
+            audioUnlocked = true;
+            return; // No mostrar splash
+        }
         
         const overlay = document.createElement('div');
         overlay.id = 'audio-unlock-overlay';
@@ -79,6 +88,7 @@
         // Función para activar y cerrar
         const activateAndClose = function(e) {
             unlockAudio();
+            sessionStorage.setItem('audioActivated', 'true');
             overlay.style.animation = 'fadeOut 0.3s ease';
             setTimeout(() => {
                 overlay.remove();
