@@ -6,10 +6,10 @@
 
     // Lista de canciones
     const playlist = [
-        { title: 'Misión Táctica I', file: 'assets/sounds/songs/1.mpga' },
-        { title: 'Operación Nocturna', file: 'assets/sounds/songs/2.mpga' },
-        { title: 'Infiltración Sigilosa', file: 'assets/sounds/songs/3.mpga' },
-        { title: 'Extracción Urgente', file: 'assets/sounds/songs/4.mpga' }
+        { title: 'Track 1', file: 'assets/sounds/songs/1.mpga' },
+        { title: 'Track 2', file: 'assets/sounds/songs/2.mpga' },
+        { title: 'Track 3', file: 'assets/sounds/songs/3.mpga' },
+        { title: 'Track 4', file: 'assets/sounds/songs/4.mpga' }
     ];
 
     let currentTrack = 0;
@@ -50,7 +50,7 @@
         musicPanel.className = 'music-panel';
         musicPanel.innerHTML = `
             <div class="music-panel-header">
-                <span class="panel-title">◆ MÚSICA TÁCTICA</span>
+                <span class="panel-title">◆ MÚSICA</span>
                 <button class="panel-close" aria-label="Cerrar">×</button>
             </div>
             <div class="music-controls">
@@ -142,6 +142,23 @@
             audio.addEventListener('timeupdate', updateProgress);
             audio.addEventListener('loadedmetadata', updateDuration);
             loadTrack(currentTrack);
+            
+            // Auto-start: Reproducir automáticamente si el audio ya fue activado
+            const musicStarted = sessionStorage.getItem('musicStarted');
+            if (!musicStarted) {
+                sessionStorage.setItem('musicStarted', 'true');
+                // Pequeño delay para asegurar que todo está cargado
+                setTimeout(() => {
+                    audio.play().then(() => {
+                        isPlaying = true;
+                        if (musicPanel) {
+                            musicPanel.querySelector('.play-icon').style.display = 'none';
+                            musicPanel.querySelector('.pause-icon').style.display = 'block';
+                        }
+                        musicIcon.classList.add('playing');
+                    }).catch(() => {});
+                }, 500);
+            }
         }
     }
 
@@ -233,9 +250,20 @@
 
     // Iniciar cuando el DOM esté listo
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', createMusicIcon);
+        document.addEventListener('DOMContentLoaded', init);
     } else {
+        init();
+    }
+
+    function init() {
         createMusicIcon();
+        // Inicializar audio automáticamente después del primer click
+        // Escuchar cuando el usuario activa el audio en el splash screen
+        window.addEventListener('audioUnlocked', function() {
+            if (!audio) {
+                initAudio();
+            }
+        });
     }
 
 })();

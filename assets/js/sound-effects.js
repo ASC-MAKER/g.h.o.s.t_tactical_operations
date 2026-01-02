@@ -89,6 +89,10 @@
         const activateAndClose = function(e) {
             unlockAudio();
             sessionStorage.setItem('audioActivated', 'true');
+            
+            // Disparar evento personalizado para que la música se active
+            window.dispatchEvent(new Event('audioUnlocked'));
+            
             overlay.style.animation = 'fadeOut 0.3s ease';
             setTimeout(() => {
                 overlay.remove();
