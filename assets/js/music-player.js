@@ -185,11 +185,11 @@
             // Cargar la pista
             loadTrack(state.track);
             
-            // Auto-start: Reproducir si es la primera vez O si estaba sonando antes
+            // Auto-start: Reproducir si es la primera vez
             const musicStarted = sessionStorage.getItem('musicStarted');
             
             if (!musicStarted) {
-                // Primera vez que se activa la música en esta sesión
+                // Primera vez que se activa la música (incluyendo recargas)
                 sessionStorage.setItem('musicStarted', 'true');
                 setTimeout(() => {
                     audio.play().then(() => {
@@ -392,19 +392,31 @@
     function init() {
         createMusicIcon();
         
+        // Detectar si es una recarga
+        const navigation = performance.getEntriesByType('navigation')[0];
+        const isReload = navigation?.type === 'reload';
+        
         // Verificar si el audio ya fue activado previamente
         const audioActivated = sessionStorage.getItem('audioActivated');
-        if (audioActivated === 'true') {
-            // El audio ya fue activado, inicializar inmediatamente
-            initAudio();
-        }
         
-        // Escuchar cuando el usuario activa el audio en el splash screen
-        window.addEventListener('audioUnlocked', function() {
-            if (!musicInitialized) {
-                initAudio();
-            }
-        });
+        // Si es recarga, esperar al evento audioUnlocked
+        if (isReload) {
+            window.addEventListener('audioUnlocked', function() {
+                if (!musicInitialized) {
+                    initAudio();
+                }
+            });
+        } else if (audioActivated === 'true') {
+            // No es recarga y el audio ya fue activado, inicializar inmediatamente
+            initAudio();
+        } else {
+            // Primera visita, esperar al evento audioUnlocked
+            window.addEventListener('audioUnlocked', function() {
+                if (!musicInitialized) {
+                    initAudio();
+                }
+            });
+        }
         
         // Guardar estado antes de salir de la página
         window.addEventListener('beforeunload', saveState);
