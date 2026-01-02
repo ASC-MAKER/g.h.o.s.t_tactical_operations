@@ -81,27 +81,24 @@
         `;
         document.head.appendChild(style);
 
-        // Click en cualquier parte para activar
-        overlay.addEventListener('click', function() {
+        // Función para activar y cerrar
+        const activateAndClose = function() {
             unlockAudio();
             sessionStorage.setItem('ghost_audio_activated', 'true');
             overlay.style.animation = 'fadeOut 0.3s ease';
             setTimeout(() => overlay.remove(), 300);
-        });
-
-        // Scroll del ratón para activar
-        const handleScroll = function(e) {
-            unlockAudio();
-            sessionStorage.setItem('ghost_audio_activated', 'true');
-            overlay.style.animation = 'fadeOut 0.3s ease';
-            setTimeout(() => overlay.remove(), 300);
-            // Remover listener después de activar
-            window.removeEventListener('wheel', handleScroll);
-            window.removeEventListener('scroll', handleScroll);
+            // Remover listeners
+            overlay.removeEventListener('click', activateAndClose);
+            overlay.removeEventListener('wheel', activateAndClose);
+            document.removeEventListener('wheel', activateAndClose);
         };
-        
-        window.addEventListener('wheel', handleScroll, { passive: true });
-        window.addEventListener('scroll', handleScroll, { passive: true });
+
+        // Click en cualquier parte para activar
+        overlay.addEventListener('click', activateAndClose);
+
+        // Scroll del ratón para activar (en overlay y documento)
+        overlay.addEventListener('wheel', activateAndClose, { passive: true });
+        document.addEventListener('wheel', activateAndClose, { passive: true });
 
         // Intentar activación automática después de 100ms
         setTimeout(() => {
