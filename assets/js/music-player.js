@@ -144,6 +144,16 @@
             initAudio();
             // Sincronizar el botón con el estado actual
             updatePlayButton();
+            // Actualizar información de la pista actual
+            if (audio) {
+                const state = restoreState();
+                const trackTitle = musicPanel.querySelector('.track-title');
+                if (trackTitle) {
+                    trackTitle.textContent = playlist[state.track].title;
+                }
+                updateProgress();
+                updateDuration();
+            }
         }
         musicPanel.classList.toggle('active');
     }
@@ -295,10 +305,13 @@
         sessionStorage.setItem('currentTime', '0');
         if (wasPlaying) {
             setTimeout(() => {
-                audio.play().catch(() => {});
+                audio.play().then(() => {
+                    saveState();
+                }).catch(() => {});
             }, 100);
+        } else {
+            saveState();
         }
-        saveState();
     }
 
     // Pista siguiente
@@ -310,10 +323,13 @@
         sessionStorage.setItem('currentTime', '0');
         if (wasPlaying) {
             setTimeout(() => {
-                audio.play().catch(() => {});
+                audio.play().then(() => {
+                    saveState();
+                }).catch(() => {});
             }, 100);
+        } else {
+            saveState();
         }
-        saveState();
     }
 
     // Cambiar volumen
