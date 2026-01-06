@@ -22,6 +22,11 @@
         const isReload = navigation?.type === 'reload';
         const audioActivated = sessionStorage.getItem('audioActivated');
         
+        // Si es una recarga, resetear el estado de la música para que se reinicie
+        if (isReload) {
+            sessionStorage.removeItem('musicStarted');
+        }
+        
         // Mostrar solo si: es recarga O no está activado en esta sesión
         if (!isReload && audioActivated === 'true') {
             audioUnlocked = true;
