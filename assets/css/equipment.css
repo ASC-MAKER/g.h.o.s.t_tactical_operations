@@ -105,26 +105,32 @@
 .equipment-card::after {
     content: '▼';
     position: absolute;
-    bottom: 12px;
-    right: 12px;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    padding: 8px 0;
     color: var(--color-sand);
-    font-size: 0.9rem;
+    font-size: 1.1rem;
+    background: linear-gradient(to top, rgba(13, 13, 13, 0.9) 0%, transparent 100%);
     animation: expandArrowBounce 1.5s ease-in-out infinite;
-    transition: transform 0.3s ease;
-    opacity: 0.9;
+    pointer-events: none;
 }
 
 .equipment-card.active::after {
-    transform: rotate(180deg);
+    content: '▲';
     animation: none;
 }
 
 @keyframes expandArrowBounce {
-    0%, 100% { 
-        transform: translateY(0); 
+
+    0%,
+    100% {
+        transform: translateY(0);
     }
-    50% { 
-        transform: translateY(-4px); 
+
+    50% {
+        transform: translateY(-3px);
     }
 }
 
@@ -137,7 +143,7 @@
     align-items: center;
     justify-content: center;
     position: relative;
-    background-image: 
+    background-image:
         repeating-linear-gradient(0deg, transparent, transparent 9px, rgba(0, 200, 168, 0.05) 9px, rgba(0, 200, 168, 0.05) 10px),
         repeating-linear-gradient(90deg, transparent, transparent 9px, rgba(0, 200, 168, 0.05) 9px, rgba(0, 200, 168, 0.05) 10px);
 }
