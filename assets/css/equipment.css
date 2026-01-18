@@ -123,6 +123,11 @@
     animation: none;
 }
 
+.equipment-card.active {
+    z-index: 20;
+    overflow: visible;
+}
+
 @keyframes expandArrowBounce {
 
     0%,
