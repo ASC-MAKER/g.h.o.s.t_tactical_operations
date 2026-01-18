@@ -123,10 +123,6 @@
     animation: none;
 }
 
-.equipment-card.active {
-    align-self: start;
-}
-
 @keyframes expandArrowBounce {
 
     0%,
@@ -214,14 +210,24 @@
 }
 
 .equipment-specs {
-    background: rgba(13, 13, 13, 0.5);
+    background: rgba(13, 13, 13, 0.95);
     padding: 0.8rem;
-    margin-bottom: 0.8rem;
     display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    border: 1px solid rgba(0, 200, 168, 0.3);
+    border-top: none;
+    z-index: 10;
 }
 
 .equipment-card.active .equipment-specs {
     display: block;
+}
+
+.equipment-card.active {
+    z-index: 20;
 }
 
 .specs-title {
