@@ -208,7 +208,7 @@
 }
 
 .equipment-description {
-    color: var(--color-sand);
+    color: var(--color-sand-bright);
     line-height: 1.6;
     margin-bottom: 1.2rem;
     font-size: 0.85rem;
