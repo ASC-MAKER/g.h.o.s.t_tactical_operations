@@ -1,13 +1,13 @@
 // G.H.O.S.T. Sound Effects System
 // Efectos de sonido UI para toda la web
 
-(function() {
+(function () {
     'use strict';
 
     // Precargar sonidos
-    const clickSound = new Audio('assets/sounds/basic-mouse-click-ui-sound.flac');
-    const hoverSound = new Audio('assets/sounds/select_btn.wav');
-    
+    const clickSound = new Audio('/assets/sounds/basic-mouse-click-ui-sound.flac');
+    const hoverSound = new Audio('/assets/sounds/select_btn.wav');
+
     // Configurar volumen
     clickSound.volume = 0.3;
     hoverSound.volume = 0.2;
@@ -21,18 +21,18 @@
         const navigation = performance.getEntriesByType('navigation')[0];
         const isReload = navigation?.type === 'reload';
         const audioActivated = sessionStorage.getItem('audioActivated');
-        
+
         // Si es una recarga, resetear el estado de la música para que se reinicie
         if (isReload) {
             sessionStorage.removeItem('musicStarted');
         }
-        
+
         // Mostrar solo si: es recarga O no está activado en esta sesión
         if (!isReload && audioActivated === 'true') {
             audioUnlocked = true;
             return; // No mostrar splash
         }
-        
+
         const overlay = document.createElement('div');
         overlay.id = 'audio-unlock-overlay';
         overlay.style.cssText = `
@@ -91,13 +91,13 @@
         document.head.appendChild(style);
 
         // Función para activar y cerrar
-        const activateAndClose = function(e) {
+        const activateAndClose = function (e) {
             unlockAudio();
             sessionStorage.setItem('audioActivated', 'true');
-            
+
             // Disparar evento personalizado para que la música se active
             window.dispatchEvent(new Event('audioUnlocked'));
-            
+
             overlay.style.animation = 'fadeOut 0.3s ease';
             setTimeout(() => {
                 overlay.remove();
@@ -110,14 +110,14 @@
         };
 
         // Handler especial para wheel que no previene el default
-        const handleWheel = function(e) {
+        const handleWheel = function (e) {
             activateAndClose(e);
         };
 
         // Click y touch para activar
         overlay.addEventListener('click', activateAndClose);
         overlay.addEventListener('touchstart', activateAndClose);
-        
+
         // Scroll del ratón para activar
         overlay.addEventListener('wheel', handleWheel);
         document.addEventListener('wheel', handleWheel);
@@ -127,8 +127,8 @@
     function unlockAudio() {
         if (!audioUnlocked) {
             // Reproducir ambos sonidos brevemente para desbloquearlos
-            clickSound.play().then(() => clickSound.pause()).catch(() => {});
-            hoverSound.play().then(() => hoverSound.pause()).catch(() => {});
+            clickSound.play().then(() => clickSound.pause()).catch(() => { });
+            hoverSound.play().then(() => hoverSound.pause()).catch(() => { });
             clickSound.currentTime = 0;
             hoverSound.currentTime = 0;
             audioUnlocked = true;
@@ -160,8 +160,8 @@
     }
 
     // Esperar a que el DOM esté listo
-    document.addEventListener('DOMContentLoaded', function() {
-        
+    document.addEventListener('DOMContentLoaded', function () {
+
         // Mostrar prompt de audio solo si no se ha activado en esta sesión
         createAudioPrompt();
 
@@ -171,7 +171,7 @@
 
         // Verificar si estamos en protocols.html
         const isProtocolsPage = window.location.pathname.includes('protocols.html');
-        
+
         // Hover en tarjetas (excepto en protocols.html)
         if (!isProtocolsPage) {
             const cardSelectors = [
@@ -196,15 +196,15 @@
                 cards.forEach(card => {
                     // Usar flag para evitar múltiples reproducciones
                     let hasPlayed = false;
-                    
-                    card.addEventListener('mouseenter', function() {
+
+                    card.addEventListener('mouseenter', function () {
                         if (!hasPlayed) {
                             playHoverSound();
                             hasPlayed = true;
                         }
                     });
-                    
-                    card.addEventListener('mouseleave', function() {
+
+                    card.addEventListener('mouseleave', function () {
                         hasPlayed = false;
                     });
                 });

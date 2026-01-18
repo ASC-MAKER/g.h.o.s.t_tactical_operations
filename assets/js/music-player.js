@@ -6,10 +6,10 @@
 
     // Lista de canciones
     const playlist = [
-        { title: 'Track 1', file: 'assets/sounds/songs/1.mpga' },
-        { title: 'Track 2', file: 'assets/sounds/songs/2.mpga' },
-        { title: 'Track 3', file: 'assets/sounds/songs/3.mpga' },
-        { title: 'Track 4', file: 'assets/sounds/songs/4.mpga' }
+        { title: 'Track 1', file: '/assets/sounds/songs/1.mpga' },
+        { title: 'Track 2', file: '/assets/sounds/songs/2.mpga' },
+        { title: 'Track 3', file: '/assets/sounds/songs/3.mpga' },
+        { title: 'Track 4', file: '/assets/sounds/songs/4.mpga' }
     ];
 
     let currentTrack = 0;
