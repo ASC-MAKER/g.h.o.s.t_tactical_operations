@@ -1,7 +1,7 @@
 // G.H.O.S.T. Background Music Player
 // Sistema de música de fondo táctica
 
-(function() {
+(function () {
     'use strict';
 
     // Lista de canciones
@@ -24,9 +24,9 @@
         const savedTrack = sessionStorage.getItem('currentTrack');
         const savedTime = sessionStorage.getItem('currentTime');
         const savedPlaying = sessionStorage.getItem('isPlaying');
-        
+
         if (savedTrack !== null) currentTrack = parseInt(savedTrack);
-        
+
         return {
             track: currentTrack,
             time: savedTime ? parseFloat(savedTime) : 0,
@@ -39,6 +39,7 @@
         if (audio && !isNaN(audio.currentTime)) {
             sessionStorage.setItem('currentTrack', currentTrack);
             sessionStorage.setItem('currentTime', audio.currentTime);
+            sessionStorage.setItem('savedTrackForTime', currentTrack); // Track associated with currentTime
             sessionStorage.setItem('isPlaying', isPlaying);
             // Guardar también la duración de la canción actual
             if (audio.duration && !isNaN(audio.duration)) {
@@ -179,25 +180,27 @@
         if (!audio && !musicInitialized) {
             musicInitialized = true;
             const state = restoreState();
-            
+
             audio = new Audio();
             audio.volume = 0.5;
             audio.addEventListener('ended', nextTrack);
             audio.addEventListener('timeupdate', updateProgress);
             audio.addEventListener('loadedmetadata', () => {
                 updateDuration();
-                // Restaurar posición si venimos de otra página Y estaba reproduciendo
-                if (state.time > 0 && state.playing) {
+                // Restaurar posición SOLO si el track es el mismo que cuando se guardó el tiempo
+                const savedTrackForTime = sessionStorage.getItem('savedTrackForTime');
+                const trackMatches = savedTrackForTime !== null && parseInt(savedTrackForTime) === currentTrack;
+                if (state.time > 0 && state.playing && trackMatches) {
                     audio.currentTime = state.time;
                 }
             });
-            
+
             // Cargar la pista
             loadTrack(state.track);
-            
+
             // Auto-start: Reproducir si es la primera vez
             const musicStarted = sessionStorage.getItem('musicStarted');
-            
+
             if (!musicStarted) {
                 // Primera vez que se activa la música (incluyendo recargas)
                 sessionStorage.setItem('musicStarted', 'true');
@@ -230,7 +233,7 @@
                 isPlaying = false;
                 updatePlayButton();
             }
-            
+
             // Guardar estado periódicamente
             setInterval(saveState, 2000);
         } else if (audio) {
@@ -238,16 +241,16 @@
             updatePlayButton();
         }
     }
-    
+
     // Actualizar botones de play/pause
     function updatePlayButton() {
         if (!musicPanel) return;
-        
+
         const playIcon = musicPanel.querySelector('.play-icon');
         const pauseIcon = musicPanel.querySelector('.pause-icon');
-        
+
         if (!playIcon || !pauseIcon) return;
-        
+
         if (isPlaying) {
             playIcon.style.display = 'none';
             pauseIcon.style.display = 'block';
@@ -281,14 +284,14 @@
     // Play/Pause
     function togglePlay() {
         if (!audio) return;
-        
+
         if (isPlaying) {
             audio.pause();
             isPlaying = false;
             updatePlayButton();
             musicIcon.classList.remove('playing');
         } else {
-            audio.play().catch(() => {});
+            audio.play().catch(() => { });
             isPlaying = true;
             updatePlayButton();
             musicIcon.classList.add('playing');
@@ -307,7 +310,7 @@
             setTimeout(() => {
                 audio.play().then(() => {
                     saveState();
-                }).catch(() => {});
+                }).catch(() => { });
             }, 100);
         } else {
             saveState();
@@ -325,7 +328,7 @@
             setTimeout(() => {
                 audio.play().then(() => {
                     saveState();
-                }).catch(() => {});
+                }).catch(() => { });
             }, 100);
         } else {
             saveState();
@@ -342,17 +345,17 @@
     // Actualizar progreso
     function updateProgress() {
         if (!audio || !musicPanel) return;
-        
+
         const current = audio.currentTime;
         const duration = audio.duration || 0;
         const percent = duration > 0 ? (current / duration) * 100 : 0;
 
         const progressFill = musicPanel.querySelector('.progress-fill');
         const currentTime = musicPanel.querySelector('.time-current');
-        
+
         if (progressFill) progressFill.style.width = percent + '%';
         if (currentTime) currentTime.textContent = formatTime(current);
-        
+
         // Actualizar duración si está disponible y no se ha mostrado
         if (duration > 0) {
             const totalTime = musicPanel.querySelector('.time-total');
@@ -367,7 +370,7 @@
         if (!audio || !musicPanel) return;
         const totalTime = musicPanel.querySelector('.time-total');
         if (!totalTime) return;
-        
+
         // Intentar usar la duración del audio, si no está disponible usar la guardada
         let duration = audio.duration;
         if (!duration || isNaN(duration)) {
@@ -376,7 +379,7 @@
                 duration = parseFloat(savedDuration);
             }
         }
-        
+
         if (duration && !isNaN(duration)) {
             totalTime.textContent = formatTime(duration);
         }
@@ -407,17 +410,17 @@
 
     function init() {
         createMusicIcon();
-        
+
         // Detectar si es una recarga
         const navigation = performance.getEntriesByType('navigation')[0];
         const isReload = navigation?.type === 'reload';
-        
+
         // Verificar si el audio ya fue activado previamente
         const audioActivated = sessionStorage.getItem('audioActivated');
-        
+
         // Si es recarga, esperar al evento audioUnlocked
         if (isReload) {
-            window.addEventListener('audioUnlocked', function() {
+            window.addEventListener('audioUnlocked', function () {
                 if (!musicInitialized) {
                     initAudio();
                 }
@@ -427,13 +430,13 @@
             initAudio();
         } else {
             // Primera visita, esperar al evento audioUnlocked
-            window.addEventListener('audioUnlocked', function() {
+            window.addEventListener('audioUnlocked', function () {
                 if (!musicInitialized) {
                     initAudio();
                 }
             });
         }
-        
+
         // Guardar estado antes de salir de la página
         window.addEventListener('beforeunload', saveState);
     }
