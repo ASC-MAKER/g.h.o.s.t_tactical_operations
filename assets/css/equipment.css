@@ -101,6 +101,33 @@
     transform: scaleY(1);
 }
 
+/* Expand Arrow Indicator */
+.equipment-card::after {
+    content: '▼';
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    color: var(--color-sand);
+    font-size: 0.9rem;
+    animation: expandArrowBounce 1.5s ease-in-out infinite;
+    transition: transform 0.3s ease;
+    opacity: 0.9;
+}
+
+.equipment-card.active::after {
+    transform: rotate(180deg);
+    animation: none;
+}
+
+@keyframes expandArrowBounce {
+    0%, 100% { 
+        transform: translateY(0); 
+    }
+    50% { 
+        transform: translateY(-4px); 
+    }
+}
+
 .equipment-image {
     width: 100%;
     height: 170px;
