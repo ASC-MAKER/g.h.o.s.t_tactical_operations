@@ -44,10 +44,9 @@ body {
     overflow-x: hidden;
 }
 
-/* GLOBAL CONTENT REDUCTION - 10% SMALLER */
+/* GLOBAL CONTENT REDUCTION - 0% SMALLER */
 body>*:not(nav):not(footer):not(script):not(.hud-overlay):not(#ghost-cursor-container) {
-    zoom: 0.95;
-    /* Reduces size by 10% */
+    zoom: 1.0;
 }
 
 /* Ensure full width on zoomed elements to avoid alignment issues */
