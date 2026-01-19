@@ -46,7 +46,7 @@ body {
 
 /* GLOBAL CONTENT REDUCTION - 10% SMALLER */
 body>*:not(nav):not(footer):not(script):not(.hud-overlay):not(#ghost-cursor-container) {
-    zoom: 0.9;
+    zoom: 0.95;
     /* Reduces size by 10% */
 }
 
