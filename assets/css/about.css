@@ -88,7 +88,7 @@
     background: rgba(0, 200, 168, 0.1);
     border: 1px solid var(--color-cyan);
     color: var(--color-cyan);
-    font-size: 0.75rem;
+    font-size: 0.85rem;
     font-weight: 700;
     letter-spacing: 2px;
     margin-bottom: 1.5rem;
@@ -116,7 +116,7 @@
     color: var(--color-sand);
     line-height: 2;
     margin-bottom: 1.5rem;
-    font-size: 1.05rem;
+    font-size: 1.15rem;
 }
 
 .specialty-grid {
@@ -156,7 +156,7 @@
 .specialty-desc {
     color: var(--color-sand);
     line-height: 1.8;
-    font-size: 0.95rem;
+    font-size: 1.05rem;
 }
 
 .philosophy-list {
@@ -214,6 +214,7 @@
 .rule-desc {
     color: var(--color-sand);
     line-height: 1.8;
+    font-size: 1.05rem;
 }
 
 .hierarchy-structure {
@@ -238,7 +239,7 @@
 }
 
 .rank-level {
-    font-size: 0.75rem;
+    font-size: 0.85rem;
     color: var(--color-cyan);
     letter-spacing: 2px;
     font-weight: 700;
@@ -266,6 +267,7 @@
     color: var(--color-sand);
     line-height: 1.8;
     margin-bottom: 1rem;
+    font-size: 1.05rem;
 }
 
 .rank-responsibilities {
@@ -279,7 +281,7 @@
     background: rgba(63, 74, 60, 0.3);
     border: 1px solid var(--color-green);
     color: var(--color-sand);
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     letter-spacing: 1px;
 }
 

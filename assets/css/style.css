@@ -574,7 +574,7 @@ ul {
 }
 
 .statement-label {
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     color: var(--color-cyan);
     letter-spacing: 2px;
     margin-bottom: 0.5rem;
@@ -634,6 +634,7 @@ ul {
     color: var(--color-sand);
     line-height: 1.8;
     text-align: left;
+    font-size: 1.1rem;
 }
 
 /* BUTTONS */

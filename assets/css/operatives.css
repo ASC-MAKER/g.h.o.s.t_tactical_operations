@@ -275,7 +275,7 @@
     background: rgba(0, 200, 168, 0.1);
     border: 1px solid var(--color-cyan);
     color: var(--color-cyan);
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 2px;
     margin-bottom: 1rem;
@@ -285,7 +285,8 @@
     color: var(--color-sand);
     line-height: 1.6;
     margin-bottom: 1rem;
-    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
 }
 
 .role-skills {
@@ -295,7 +296,7 @@
 }
 
 .skills-label {
-    font-size: 0.75rem;
+    font-size: 0.85rem;
     color: var(--color-cyan);
     letter-spacing: 1px;
     margin-bottom: 0.8rem;
@@ -313,7 +314,7 @@
     background: rgba(63, 74, 60, 0.4);
     border: 1px solid var(--color-green);
     color: var(--color-sand);
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     letter-spacing: 1px;
     transition: all 0.3s ease;
 }
@@ -332,7 +333,7 @@
 }
 
 .requirements-title {
-    font-size: 0.75rem;
+    font-size: 0.85rem;
     color: var(--color-cyan);
     letter-spacing: 1px;
     margin-bottom: 0.4rem;
@@ -340,7 +341,7 @@
 }
 
 .requirements-text {
-    font-size: 0.8rem;
+    font-size: 0.95rem;
     color: var(--color-sand);
     line-height: 1.5;
 }
