@@ -8,8 +8,9 @@
 
     <!-- SEO & Metatags -->
     <meta name="description"
-        content="Descubre los roles y especialidades operativas de G.H.O.S.T. - Comandante, Inteligencia, Sabotaje, Reconocimiento, Tirador y más.">
-    <meta name="keywords" content="ghost, operatives, classes, roles, sabotage, sniper, recon, tactical">
+        content="Estructura de rangos y roles operativos de G.H.O.S.T. - Sistema de progresión realista para Milsim y Roleplay táctico.">
+    <meta name="keywords"
+        content="ghost, operatives, ranks, milsim, roleplay, tactical unit, squad leader, sniper, medic">
     <meta name="author" content="G.H.O.S.T. Tactical Operations">
     <meta name="theme-color" content="#0a0a0a">
     <link rel="canonical" href="https://ghost-tactical.vercel.app/operatives.html">
@@ -17,15 +18,15 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ghost-tactical.vercel.app/operatives.html">
-    <meta property="og:title" content="G.H.O.S.T. | Operativos">
-    <meta property="og:description" content="Roles y especialidades tácticas de la unidad G.H.O.S.T.">
+    <meta property="og:title" content="G.H.O.S.T. | Carrera Operativa">
+    <meta property="og:description" content="Sistema de ascenso y especialización táctica.">
     <meta property="og:image" content="https://ghost-tactical.vercel.app/GHOST_Logo_v4.png">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://ghost-tactical.vercel.app/operatives.html">
-    <meta property="twitter:title" content="G.H.O.S.T. | Operativos">
-    <meta property="twitter:description" content="Roles y especialidades tácticas de la unidad G.H.O.S.T.">
+    <meta property="twitter:title" content="G.H.O.S.T. | Carrera Operativa">
+    <meta property="twitter:description" content="Sistema de ascenso y especialización táctica.">
     <meta property="twitter:image" content="https://ghost-tactical.vercel.app/GHOST_Logo_v4.png">
 
     <link rel="icon" type="image/png" href="/GHOST_Logo_v4.png">
@@ -36,6 +37,44 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;900&display=swap"
         rel="stylesheet">
+
+    <!-- Inline styles for section separators -->
+    <style>
+        .tier-header {
+            width: 100%;
+            margin: 4rem 0 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--color-cyan);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .tier-header h2 {
+            font-family: var(--font-display);
+            color: var(--color-cyan);
+            font-size: 1.8rem;
+            letter-spacing: 4px;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .tier-badge {
+            background: rgba(0, 200, 168, 0.1);
+            color: var(--color-cyan);
+            padding: 0.2rem 0.8rem;
+            border: 1px solid var(--color-cyan);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .xp-note {
+            font-size: 0.8rem;
+            color: var(--color-sand);
+            margin-left: auto;
+            opacity: 0.8;
+        }
+    </style>
 </head>
 
 <body class="compact-layout">
@@ -62,8 +101,8 @@
     <!-- HERO SECTION -->
     <section class="operatives-hero">
         <div class="operatives-hero-content">
-            <h1>ROLES OPERATIVOS</h1>
-            <p class="operatives-hero-subtitle">// ESPECIALIDADES TÁCTICAS DISPONIBLES</p>
+            <h1>CARRERA OPERATIVA</h1>
+            <p class="operatives-hero-subtitle">// ESTRUCTURA DE RANGOS Y ESPECIALIZACIÓN</p>
         </div>
     </section>
 
@@ -73,176 +112,190 @@
         <!-- INTRO -->
         <div class="intro-section">
             <p>
-                Cada operativo de G.H.O.S.T. cumple una función específica dentro de la cadena táctica.
-                No hay roles secundarios: cada posición es crucial para el éxito de la misión.
-                Selecciona tu especialización basándote en tu experiencia, habilidades y estilo de juego.
+                G.H.O.S.T. opera bajo una estricta meritocracia. Todos comienzan desde abajo.
+                Para acceder a roles especializados y equipamiento avanzado, debes demostrar tu valía en el campo.
+                Este sistema asegura que cada especialista tenga la experiencia necesaria para no poner en riesgo al
+                equipo.
             </p>
         </div>
 
-        <!-- ROLES GRID -->
+        <!-- TIER 1 -->
+        <div class="tier-header">
+            <span class="tier-badge">TIER I</span>
+            <h2>INICIACIÓN</h2>
+            <span class="xp-note">ACCESO INMEDIATO</span>
+        </div>
+
         <div class="roles-grid">
-
-            <!-- COMANDANTE OPERATIVO -->
+            <!-- FUSILERO -->
             <div class="role-card">
                 <div class="role-header">
                     <div class="role-icon-container">
                         <div class="role-icon-bg">
-                            <div class="role-icon">★</div>
+                            <div class="role-icon">■</div>
                         </div>
                     </div>
-                    <div class="role-rank">NIVEL 1 - COMANDO SUPERIOR</div>
-                    <h3 class="role-title">COMANDANTE OPERATIVO</h3>
-                    <div class="role-callsign">"PHANTOM ACTUAL"</div>
+                    <div class="role-rank">RANGO: RECLUTA / OPERADOR</div>
+                    <h3 class="role-title">FUSILERO TÁCTICO</h3>
+                    <div class="role-callsign">"RIFLEMAN"</div>
                 </div>
                 <div class="role-body">
-                    <span class="role-classification">[CLASIFICACIÓN ALTA]</span>
+                    <span class="role-classification">[ROBOSTUS - VERSÁTIL]</span>
                     <p class="role-description">
-                        El Comandante Operativo es la autoridad máxima sobre el terreno. Toma decisiones
-                        estratégicas en tiempo real, coordina equipos, ajusta planes según la situación
-                        y asume la responsabilidad total del éxito o fracaso de la misión. Requiere
-                        experiencia extensa en combate, liderazgo natural y capacidad para mantener la
-                        calma bajo presión extrema.
+                        La columna vertebral de la unidad. El Fusilero es experto en combate de infantería,
+                        maniobras de escuadra y fuego de supresión. Antes de especializarte, debes dominar
+                        lo básico: cobertura, movimiento y comunicación. Sin buenos fusileros, la misión falla.
                     </p>
                     <div class="role-skills">
-                        <div class="skills-label">◆ HABILIDADES REQUERIDAS</div>
+                        <div class="skills-label">◆ COMPETENCIAS</div>
                         <div class="skills-list">
-                            <span class="skill-tag">LIDERAZGO TÁCTICO</span>
-                            <span class="skill-tag">TOMA DE DECISIONES</span>
-                            <span class="skill-tag">COORDINACIÓN DE EQUIPOS</span>
-                            <span class="skill-tag">ESTRATEGIA DE COMBATE</span>
-                            <span class="skill-tag">GESTIÓN DE CRISIS</span>
+                            <span class="skill-tag">COMBATE MEDIA DISTANCIA</span>
+                            <span class="skill-tag">CQB BÁSICO</span>
+                            <span class="skill-tag">FORMACIONES</span>
+                            <span class="skill-tag">GRANADAS</span>
                         </div>
                     </div>
                     <div class="role-requirements">
-                        <div class="requirements-title">REQUISITOS RP:</div>
+                        <div class="requirements-title">REQUISITOS DE ASCENSO:</div>
                         <p class="requirements-text">
-                            Experiencia previa en roleplay militar, capacidad para dirigir operaciones
-                            complejas, comunicación clara y efectiva, disponibilidad para coordinación.
+                            Completar entrenamiento básico (Bootcamp). Demostrar disciplina de radio y obediencia a
+                            órdenes directas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TIER 2 -->
+        <div class="tier-header">
+            <span class="tier-badge">TIER II</span>
+            <h2>SOPORTE DE COMBATE</h2>
+            <span class="xp-note">REQ: 10 MISIONES + CURSO BÁSICO</span>
+        </div>
+
+        <div class="roles-grid">
+            <!-- MEDICO -->
+            <div class="role-card">
+                <div class="role-header">
+                    <div class="role-icon-container">
+                        <div class="role-icon-bg">
+                            <div class="role-icon">✚</div>
+                        </div>
+                    </div>
+                    <div class="role-rank">RANGO: ESPECIALISTA</div>
+                    <h3 class="role-title">SANITARIO DE COMBATE</h3>
+                    <div class="role-callsign">"DOC"</div>
+                </div>
+                <div class="role-body">
+                    <span class="role-classification">[SOPORTE VITAL]</span>
+                    <p class="role-description">
+                        Cuando las balas vuelan y alguien cae, el Doc es la única esperanza. Responsable de
+                        mantener al equipo en la lucha. Prioriza la vida de los compañeros sobre el combate.
+                        Debe mantener la calma mientras trata hemorragias bajo fuego enemigo.
+                    </p>
+                    <div class="role-skills">
+                        <div class="skills-label">◆ COMPETENCIAS</div>
+                        <div class="skills-list">
+                            <span class="skill-tag">PRIMEROS AUXILIOS TÁCTICOS</span>
+                            <span class="skill-tag">TRIAJE</span>
+                            <span class="skill-tag">EXTRACCIÓN DE HERIDOS</span>
+                            <span class="skill-tag">ESTABILIZACIÓN</span>
+                        </div>
+                    </div>
+                    <div class="role-requirements">
+                        <div class="requirements-title">REQUISITOS DE ACCESO:</div>
+                        <p class="requirements-text">
+                            Aprobar curso médico ACE/Avazado. Conocimiento de torniquetes, morfina y RCP. Prioridad
+                            absoluta en supervivencia.
                         </p>
                     </div>
                 </div>
             </div>
 
-            <!-- JEFE DE INTELIGENCIA -->
+            <!-- BREACHER -->
             <div class="role-card">
                 <div class="role-header">
                     <div class="role-icon-container">
                         <div class="role-icon-bg">
-                            <div class="role-icon">◉</div>
+                            <div class="role-icon">◬</div>
                         </div>
                     </div>
-                    <div class="role-rank">NIVEL 2 - JEFATURA TÁCTICA</div>
-                    <h3 class="role-title">JEFE DE INTELIGENCIA</h3>
-                    <div class="role-callsign">"OVERWATCH"</div>
+                    <div class="role-rank">RANGO: ESPECIALISTA</div>
+                    <h3 class="role-title">BREACHER / DEMOLICIONES</h3>
+                    <div class="role-callsign">"SLEDGE"</div>
                 </div>
                 <div class="role-body">
-                    <span class="role-classification">[CLASIFICACIÓN ALTA]</span>
+                    <span class="role-classification">[ACCESO Y NEGACIÓN]</span>
                     <p class="role-description">
-                        El cerebro detrás de cada operación. Recopila, analiza y distribuye inteligencia
-                        crítica. Coordina reconocimiento, identifica amenazas, planifica infiltraciones
-                        y mantiene la conciencia situacional completa. Su información determina si la
-                        misión avanza o se aborta.
+                        Experto en entrada forzada. Ya sea con escopeta, explosivos o herramientas mecánicas,
+                        tú abres el camino. También responsable de destruir objetivos estratégicos y limpiar
+                        trampas explosivas enemigas (EOD).
                     </p>
                     <div class="role-skills">
-                        <div class="skills-label">◆ HABILIDADES REQUERIDAS</div>
+                        <div class="skills-label">◆ COMPETENCIAS</div>
                         <div class="skills-list">
-                            <span class="skill-tag">ANÁLISIS DE INTELIGENCIA</span>
-                            <span class="skill-tag">RECONOCIMIENTO</span>
-                            <span class="skill-tag">EVALUACIÓN DE AMENAZAS</span>
-                            <span class="skill-tag">PLANIFICACIÓN OPERATIVA</span>
-                            <span class="skill-tag">PENSAMIENTO CRÍTICO</span>
+                            <span class="skill-tag">CARGAS C4/DETONADORES</span>
+                            <span class="skill-tag">ENTRY TOOLS</span>
+                            <span class="skill-tag">DESACTIVACIÓN</span>
+                            <span class="skill-tag">CQB AVANZADO</span>
                         </div>
                     </div>
                     <div class="role-requirements">
-                        <div class="requirements-title">REQUISITOS RP:</div>
+                        <div class="requirements-title">REQUISITOS DE ACCESO:</div>
                         <p class="requirements-text">
-                            Atención al detalle, capacidad analítica, conocimiento de tácticas militares,
-                            habilidad para procesar información bajo presión.
+                            Curso de demoliciones. Responsabilidad extrema (fuego amigo con explosivos es inaceptable).
                         </p>
                     </div>
                 </div>
             </div>
 
-            <!-- ESPECIALISTA EN SABOTAJE -->
+            <!-- RTO -->
             <div class="role-card">
                 <div class="role-header">
                     <div class="role-icon-container">
                         <div class="role-icon-bg">
-                            <div class="role-icon">⚡</div>
+                            <div class="role-icon">📡</div>
                         </div>
                     </div>
-                    <div class="role-rank">NIVEL 3 - OPERADOR ESPECIALIZADO</div>
-                    <h3 class="role-title">ESPECIALISTA EN SABOTAJE</h3>
-                    <div class="role-callsign">"BLACKOUT"</div>
+                    <div class="role-rank">RANGO: TECNICO</div>
+                    <h3 class="role-title">OPERADOR DE RADIO (RTO)</h3>
+                    <div class="role-callsign">"SIGNAL"</div>
                 </div>
                 <div class="role-body">
-                    <span class="role-classification">[CLASIFICACIÓN MEDIA]</span>
+                    <span class="role-classification">[ENLACE DE MANDO]</span>
                     <p class="role-description">
-                        Maestro de la destrucción silenciosa. Neutraliza infraestructura enemiga sin
-                        explosiones llamativas: sistemas eléctricos, comunicaciones, suministros logísticos.
-                        Convierte fortalezas enemigas en trampas mortales. Su trabajo pasa desapercibido
-                        hasta que es demasiado tarde.
+                        Gestiona las comunicaciones de largo alcance y el enlace con el HQ.
+                        Solicita soporte aéreo, artillería y evacuaciones. Carga con la radio pesada
+                        para que el Líder de Escuadra pueda concentrarse en dirigir.
                     </p>
                     <div class="role-skills">
-                        <div class="skills-label">◆ HABILIDADES REQUERIDAS</div>
+                        <div class="skills-label">◆ COMPETENCIAS</div>
                         <div class="skills-list">
-                            <span class="skill-tag">MANEJO DE EXPLOSIVOS</span>
-                            <span class="skill-tag">SABOTAJE ELECTRÓNICO</span>
-                            <span class="skill-tag">INGENIERÍA TÁCTICA</span>
-                            <span class="skill-tag">INFILTRACIÓN</span>
-                            <span class="skill-tag">TRABAJO BAJO PRESIÓN</span>
+                            <span class="skill-tag">PROTOCOLOS OTAN</span>
+                            <span class="skill-tag">COORDENADAS MAPA</span>
+                            <span class="skill-tag">CAS (CLOSE AIR SUPPORT)</span>
+                            <span class="skill-tag">MULTITASKING</span>
                         </div>
                     </div>
                     <div class="role-requirements">
-                        <div class="requirements-title">REQUISITOS RP:</div>
+                        <div class="requirements-title">REQUISITOS DE ACCESO:</div>
                         <p class="requirements-text">
-                            Conocimiento técnico básico, creatividad táctica, paciencia, precisión en
-                            acciones críticas.
+                            Fluidez en comunicaciones, brevedad, claridad. Capacidad de interpretar mapas bajo presión.
                         </p>
                     </div>
                 </div>
             </div>
+        </div>
 
-            <!--RECONOCIMIENTO -->
-            <div class="role-card">
-                <div class="role-header">
-                    <div class="role-icon-container">
-                        <div class="role-icon-bg">
-                            <div class="role-icon">◈</div>
-                        </div>
-                    </div>
-                    <div class="role-rank">NIVEL 4 - OPERADOR DE CAMPO</div>
-                    <h3 class="role-title">RECONOCIMIENTO</h3>
-                    <div class="role-callsign">"REAPER"</div>
-                </div>
-                <div class="role-body">
-                    <span class="role-classification">[CLASIFICACIÓN ESTÁNDAR]</span>
-                    <p class="role-description">
-                        El fantasma que nadie ve venir. Realiza exploración profunda en territorio hostil,
-                        identifica rutas de infiltración, mapea posiciones enemigas y localiza puntos
-                        ciegos. Primera línea de inteligencia sobre el terreno. Si te detectan, la misión
-                        está comprometida.
-                    </p>
-                    <div class="role-skills">
-                        <div class="skills-label">◆ HABILIDADES REQUERIDAS</div>
-                        <div class="skills-list">
-                            <span class="skill-tag">INFILTRACIÓN SILENCIOSA</span>
-                            <span class="skill-tag">NAVEGACIÓN TÁCTICA</span>
-                            <span class="skill-tag">OBSERVACIÓN</span>
-                            <span class="skill-tag">CAMUFLAJE</span>
-                            <span class="skill-tag">SUPERVIVENCIA</span>
-                        </div>
-                    </div>
-                    <div class="role-requirements">
-                        <div class="requirements-title">REQUISITOS RP:</div>
-                        <p class="requirements-text">
-                            Paciencia extrema, capacidad para operar solo, discreción total, resistencia
-                            física y mental.
-                        </p>
-                    </div>
-                </div>
-            </div>
 
+        <!-- TIER 3 -->
+        <div class="tier-header">
+            <span class="tier-badge">TIER III</span>
+            <h2>ÉLITE TÉCNICA</h2>
+            <span class="xp-note">REQ: VETERANO + PRUEBA DE SELECCIÓN</span>
+        </div>
+
+        <div class="roles-grid">
             <!-- TIRADOR -->
             <div class="role-card">
                 <div class="role-header">
@@ -251,38 +304,37 @@
                             <div class="role-icon">✛</div>
                         </div>
                     </div>
-                    <div class="role-rank">NIVEL 3 - OPERADOR ESPECIALIZADO</div>
-                    <h3 class="role-title">TIRADOR</h3>
-                    <div class="role-callsign">"LONGSHOT"</div>
+                    <div class="role-rank">RANGO: VETERANO</div>
+                    <h3 class="role-title">TIRADOR SELECTO</h3>
+                    <div class="role-callsign">"MARKSMAN"</div>
                 </div>
                 <div class="role-body">
-                    <span class="role-classification">[CLASIFICACIÓN MEDIA]</span>
+                    <span class="role-classification">[ALTO VALOR]</span>
                     <p class="role-description">
-                        Muerte silenciosa desde la distancia. Elimina objetivos de alto valor sin alerta
-                        enemiga, proporciona soporte de fuego de precisión durante asaltos, controla áreas
-                        extensas desde posiciones elevadas. Un disparo, un objetivo, cero margen de error.
+                        No es un "lobo solitario", sino los ojos lejanos del equipo. Proporciona vigilancia
+                        y elimina amenazas prioritarias antes de que detecten al equipo principal.
+                        Requiere una disciplina de tiro perfecta y paciencia infinita.
                     </p>
                     <div class="role-skills">
-                        <div class="skills-label">◆ HABILIDADES REQUERIDAS</div>
+                        <div class="skills-label">◆ COMPETENCIAS</div>
                         <div class="skills-list">
-                            <span class="skill-tag">PUNTERÍA DE PRECISIÓN</span>
-                            <span class="skill-tag">CÁLCULO BALÍSTICO</span>
-                            <span class="skill-tag">CAMUFLAJE AVANZADO</span>
-                            <span class="skill-tag">PACIENCIA TÁCTICA</span>
-                            <span class="skill-tag">CONCIENCIA SITUACIONAL</span>
+                            <span class="skill-tag">BALÍSTICA AVANZADA</span>
+                            <span class="skill-tag">CAMUFLAJE / GHILLIE</span>
+                            <span class="skill-tag">OBSERVACIÓN</span>
+                            <span class="skill-tag">INFORMES DE INTEL</span>
                         </div>
                     </div>
                     <div class="role-requirements">
-                        <div class="requirements-title">REQUISITOS RP:</div>
+                        <div class="requirements-title">REQUISITOS DE ACCESO:</div>
                         <p class="requirements-text">
-                            Enfoque total, capacidad para permanecer inmóvil durante horas, toma de
-                            decisiones instantánea bajo presión.
+                            Prueba de tiro extremo aprobada. Disciplina de "no disparar" hasta recibir orden. Prohibido
+                            actuar por libre.
                         </p>
                     </div>
                 </div>
             </div>
 
-            <!-- PILOTO DE DRON -->
+            <!-- DRON -->
             <div class="role-card">
                 <div class="role-header">
                     <div class="role-icon-container">
@@ -290,126 +342,129 @@
                             <div class="role-icon">▣</div>
                         </div>
                     </div>
-                    <div class="role-rank">NIVEL 3 - OPERADOR ESPECIALIZADO</div>
-                    <h3 class="role-title">PILOTO DE DRON</h3>
-                    <div class="role-callsign">"SKYEYE"</div>
+                    <div class="role-rank">RANGO: VETERANO</div>
+                    <h3 class="role-title">OPERADOR UAV</h3>
+                    <div class="role-callsign">"EYE"</div>
                 </div>
                 <div class="role-body">
-                    <span class="role-classification">[CLASIFICACIÓN MEDIA]</span>
+                    <span class="role-classification">[INTELIGENCIA EN TIEMPO REAL]</span>
                     <p class="role-description">
-                        Ojos en el cielo, cerebro en tierra. Maneja sistemas de vigilancia aérea no
-                        tripulados, proporciona reconocimiento en tiempo real, identifica movimientos
-                        enemigos, coordina fuego de apoyo. Tu visión aérea mantiene al equipo vivo.
+                        Pilota drones tácticos para reconocimiento aéreo. Marca enemigos para el equipo,
+                        vigila flancos expuestos y busca rutas seguras. Tu pantalla es la ventaja táctica
+                        más grande del escuadrón.
                     </p>
                     <div class="role-skills">
-                        <div class="skills-label">◆ HABILIDADES REQUERIDAS</div>
+                        <div class="skills-label">◆ COMPETENCIAS</div>
                         <div class="skills-list">
-                            <span class="skill-tag">PILOTAJE DE DRONES</span>
-                            <span class="skill-tag">VIGILANCIA AÉREA</span>
-                            <span class="skill-tag">COORDINACIÓN TÁCTICA</span>
-                            <span class="skill-tag">ANÁLISIS DE IMÁGENES</span>
-                            <span class="skill-tag">COMUNICACIÓN EN TIEMPO REAL</span>
+                            <span class="skill-tag">PILOTAJE DRONES</span>
+                            <span class="skill-tag">LECTURA TÉRMICA</span>
+                            <span class="skill-tag">GEOLOCALIZACIÓN</span>
+                            <span class="skill-tag">COMUNICACIÓN CONSTANTE</span>
                         </div>
                     </div>
                     <div class="role-requirements">
-                        <div class="requirements-title">REQUISITOS RP:</div>
+                        <div class="requirements-title">REQUISITOS DE ACCESO:</div>
                         <p class="requirements-text">
-                            Capacidad multitarea, comunicación clara bajo presión, conocimiento de
-                            tecnología de vigilancia.
+                            Hardware capaz de streamear video (Opcional). Capacidad de describir visuales complejos
+                            rápidamente por voz.
                         </p>
                     </div>
                 </div>
             </div>
+        </div>
 
-            <!-- DEMOLICIONES -->
+        <!-- TIER 4 -->
+        <div class="tier-header">
+            <span class="tier-badge">TIER IV</span>
+            <h2>LIDERAZGO Y MANDO</h2>
+            <span class="xp-note">REQ: INVITACIÓN DE COMANDANCIA</span>
+        </div>
+
+        <div class="roles-grid">
+            <!-- SQUAD LEADER -->
             <div class="role-card">
                 <div class="role-header">
                     <div class="role-icon-container">
                         <div class="role-icon-bg">
-                            <div class="role-icon">◬</div>
+                            <div class="role-icon">★</div>
                         </div>
                     </div>
-                    <div class="role-rank">NIVEL 3 - OPERADOR ESPECIALIZADO</div>
-                    <h3 class="role-title">DEMOLICIONES</h3>
-                    <div class="role-callsign">"BREACHER"</div>
+                    <div class="role-rank">RANGO: SARGENTO / OFICIAL</div>
+                    <h3 class="role-title">LÍDER DE ESCUADRA (SL)</h3>
+                    <div class="role-callsign">"ACTUAL"</div>
                 </div>
                 <div class="role-body">
-                    <span class="role-classification">[CLASIFICACIÓN MEDIA]</span>
+                    <span class="role-classification">[RESPONSABILIDAD TOTAL]</span>
                     <p class="role-description">
-                        Experto en demolición controlada y desactivación de artefactos. Crea brechas
-                        tácticas en fortificaciones, neutraliza trampas explosivas enemigas, establece
-                        cargas de demolición con precisión quirúrgica. Manos firmes, nervios de acero.
+                        Lidera a los operativos en el terreno. Decide la estrategia, las formaciones y las
+                        reglas de enfrentamiento al segundo. Mantiene la cohesión y moral del equipo.
+                        Su palabra es ley en la misión.
                     </p>
                     <div class="role-skills">
-                        <div class="skills-label">◆ HABILIDADES REQUERIDAS</div>
+                        <div class="skills-label">◆ COMPETENCIAS</div>
                         <div class="skills-list">
-                            <span class="skill-tag">DEMOLICIÓN CONTROLADA</span>
-                            <span class="skill-tag">DESACTIVACIÓN EOD</span>
-                            <span class="skill-tag">MANEJO DE EXPLOSIVOS</span>
-                            <span class="skill-tag">INGENIERÍA TÁCTICA</span>
-                            <span class="skill-tag">PRECISIÓN ABSOLUTA</span>
+                            <span class="skill-tag">LIDERAZGO BAJO PRESIÓN</span>
+                            <span class="skill-tag">TACTICAS DE PEQUEÑAS UNIDADES</span>
+                            <span class="skill-tag">MICRO-GESTIÓN</span>
+                            <span class="skill-tag">ORIENTACIÓN</span>
                         </div>
                     </div>
                     <div class="role-requirements">
-                        <div class="requirements-title">REQUISITOS RP:</div>
+                        <div class="requirements-title">REQUISITOS DE ACCESO:</div>
                         <p class="requirements-text">
-                            Nervios de acero, conocimiento técnico de explosivos, capacidad para trabajar
-                            bajo presión extrema.
+                            Historial impecable. Capacidad demostrada de liderazgo. Conocimiento profundo de todos los
+                            roles anteriores.
                         </p>
                     </div>
                 </div>
             </div>
 
-            <!--COMUNICACIONES -->
+            <!-- HQ -->
             <div class="role-card">
                 <div class="role-header">
                     <div class="role-icon-container">
                         <div class="role-icon-bg">
-                            <div class="role-icon">◐</div>
+                            <div class="role-icon">♛</div>
                         </div>
                     </div>
-                    <div class="role-rank">NIVEL 4 - OPERADOR DE CAMPO</div>
-                    <h3 class="role-title">COMUNICACIONES</h3>
-                    <div class="role-callsign">"RADIO"</div>
+                    <div class="role-rank">RANGO: COMANDANTE</div>
+                    <h3 class="role-title">MANDO DE OPERACIONES</h3>
+                    <div class="role-callsign">"GODFATHER"</div>
                 </div>
                 <div class="role-body">
-                    <span class="role-classification">[CLASIFICACIÓN ESTÁNDAR]</span>
+                    <span class="role-classification">[ESTRATEGIA GLOBAL]</span>
                     <p class="role-description">
-                        El enlace vital entre todos los elementos de la misión. Mantiene comunicaciones
-                        encriptadas, coordina movimientos entre equipos, intercepta transmisiones enemigas,
-                        gestiona códigos de radio. Si las comunicaciones fallan, la misión colapsa.
+                        Diseña las campañas, coordina múltiples escuadras (Alpha, Bravo, Charlie) y
+                        gestiona la geopolítica del escenario. Rara vez entra en combate directo;
+                        su arma es el mapa estratégico.
                     </p>
                     <div class="role-skills">
-                        <div class="skills-label">◆ HABILIDADES REQUERIDAS</div>
+                        <div class="skills-label">◆ COMPETENCIAS</div>
                         <div class="skills-list">
-                            <span class="skill-tag">COMUNICACIONES TÁCTICAS</span>
-                            <span class="skill-tag">ENCRIPTACIÓN</span>
-                            <span class="skill-tag">COORDINACIÓN DE EQUIPOS</span>
-                            <span class="skill-tag">INTERCEPTACIÓN DE SEÑALES</span>
-                            <span class="skill-tag">PROTOCOLOS DE RADIO</span>
+                            <span class="skill-tag">ZEUS / GAME MASTER</span>
+                            <span class="skill-tag">EDICIÓN DE MISIONES</span>
+                            <span class="skill-tag">NARRATIVA</span>
+                            <span class="skill-tag">GESTIÓN DE COMUNIDAD</span>
                         </div>
                     </div>
                     <div class="role-requirements">
-                        <div class="requirements-title">REQUISITOS RP:</div>
+                        <div class="requirements-title">REQUISITOS DE ACCESO:</div>
                         <p class="requirements-text">
-                            Comunicación clara y precisa, conocimiento de códigos de radio militares,
-                            capacidad para gestionar múltiples canales simultáneos.
+                            Staff administrativo. Creadores de eventos y administradores de la unidad.
                         </p>
                     </div>
                 </div>
             </div>
-
-
         </div>
 
         <!-- RECRUITMENT BANNER -->
         <div class="recruitment-banner">
-            <h2 class="recruitment-title">¿LISTO PARA UNIRTE?</h2>
+            <h2 class="recruitment-title">¿DÓNDE ENCAJAS TÚ?</h2>
             <p class="recruitment-text">
-                G.H.O.S.T. busca operadores de élite con dedicación, disciplina y habilidades tácticas.
-                Si crees tener lo necesario para operar en las sombras, únete a nuestra comunidad.
+                Tu carrera en G.H.O.S.T. comienza como Fusilero. Gánate tu lugar, especialízate y asciende.
+                La verdadera élite no se compra, se forja.
             </p>
-            <a href="contact.html" class="btn-recruit">INICIAR PROCESO DE RECLUTAMIENTO</a>
+            <a href="contact.html" class="btn-recruit">INICIAR CARRERA OPERATIVA</a>
         </div>
 
     </div>
@@ -430,13 +485,14 @@
                     <ul class="footer-links">
                         <li><a href="index.html">Inicio</a></li>
                         <li><a href="about.html">Acerca de</a></li>
+                        <li><a href="operatives.html">Operativos</a></li>
                         <li><a href="operations.html">Operaciones</a></li>
-                        <li><a href="equipment.html">Equipamiento</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
                     <h4 class="footer-title">RECURSOS</h4>
                     <ul class="footer-links">
+                        <li><a href="equipment.html">Equipamiento</a></li>
                         <li><a href="protocols.html">Protocolos</a></li>
                         <li><a href="contact.html">Contacto</a></li>
                         <li><a href="https://discord.com/">Discord</a>
