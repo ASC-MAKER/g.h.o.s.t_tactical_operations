@@ -48,6 +48,7 @@
             display: flex;
             align-items: center;
             gap: 1rem;
+            flex-wrap: wrap;
         }
 
         .tier-header h2 {
@@ -73,6 +74,8 @@
             color: var(--color-sand);
             margin-left: auto;
             opacity: 0.8;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
         }
     </style>
 </head>
@@ -123,15 +126,15 @@
             CLICK EN LAS TARJETAS PARA DESPLEGAR DETALLES
         </div>
 
-        <!-- TIER 1 -->
+        <!-- ================= TIER 1 ================= -->
         <div class="tier-header">
             <span class="tier-badge">TIER I</span>
             <h2>INICIACIÓN</h2>
-            <span class="xp-note">ACCESO INMEDIATO</span>
+            <span class="xp-note">RANGOS: OPERADOR → OPERADOR SENIOR</span>
         </div>
 
         <div class="roles-grid">
-            <!-- FUSILERO -->
+            <!-- RIFLEMAN -->
             <div class="role-card">
                 <div class="role-header">
                     <div class="role-icon-container">
@@ -139,46 +142,145 @@
                             <div class="role-icon">■</div>
                         </div>
                     </div>
-                    <div class="role-rank">RANGO: RECLUTA / OPERADOR</div>
-                    <h3 class="role-title">FUSILERO</h3>
-                    <div class="role-callsign">"RIFLEMAN"</div>
+                    <div class="role-rank">BÁSICO</div>
+                    <h3 class="role-title">RIFLEMAN</h3>
+                    <div class="role-callsign">"RFM"</div>
                 </div>
                 <div class="role-body">
-                    <span class="role-classification">[Robusto - Versátil]</span>
-                    <p class="role-description">
-                        La columna vertebral de la unidad. El Fusilero es experto en combate de infantería,
-                        maniobras de escuadra y fuego de supresión. Antes de especializarte, debes dominar
-                        lo básico: cobertura, movimiento y comunicación. Sin buenos fusileros, la misión falla.
-                    </p>
+                    <span class="role-classification">[INFANTERÍA ESTÁNDAR]</span>
+                    <p class="role-description">Base de la unidad. Experto en combate convencional, maniobras y fuego
+                        sostenido.</p>
                     <div class="role-skills">
                         <div class="skills-label">◆ COMPETENCIAS</div>
                         <div class="skills-list">
-                            <span class="skill-tag">COMBATE MEDIA DISTANCIA</span>
-                            <span class="skill-tag">CQB BÁSICO</span>
-                            <span class="skill-tag">FORMACIONES</span>
-                            <span class="skill-tag">GRANADAS</span>
+                            <span class="skill-tag">COMBATE INFANTERÍA</span><span class="skill-tag">MANIOBRAS</span>
                         </div>
                     </div>
                     <div class="role-requirements">
-                        <div class="requirements-title">REQUISITOS DE ASCENSO:</div>
-                        <p class="requirements-text">
-                            Completar entrenamiento básico (Bootcamp). Demostrar disciplina de radio y obediencia a
-                            órdenes directas.
-                        </p>
+                        <div class="requirements-title">REQUISITO:</div>
+                        <p class="requirements-text">Completar Bootcamp.</p>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- TIER 2 -->
-        <div class="tier-header">
-            <span class="tier-badge">TIER II</span>
-            <h2>SOPORTE DE COMBATE</h2>
-            <span class="xp-note">REQ: 10 MISIONES + CURSO BÁSICO</span>
-        </div>
+            <!-- GRENADIER -->
+            <div class="role-card">
+                <div class="role-header">
+                    <div class="role-icon-container">
+                        <div class="role-icon-bg">
+                            <div class="role-icon">💥</div>
+                        </div>
+                    </div>
+                    <div class="role-rank">SOPORTE LIGERO</div>
+                    <h3 class="role-title">GRENADIER</h3>
+                    <div class="role-callsign">"GRN"</div>
+                </div>
+                <div class="role-body">
+                    <span class="role-classification">[FUEGO INDIRECTO]</span>
+                    <p class="role-description">Especialista en lanzagranadas para negar áreas y eliminar grupos tras
+                        cobertura.</p>
+                    <div class="role-skills">
+                        <div class="skills-label">◆ COMPETENCIAS</div>
+                        <div class="skills-list">
+                            <span class="skill-tag">LANZAGRANADAS 40MM</span><span class="skill-tag">GEOMETRÍA DE
+                                TIRO</span>
+                        </div>
+                    </div>
+                    <div class="role-requirements">
+                        <div class="requirements-title">REQUISITO:</div>
+                        <p class="requirements-text">Cualificación de Granaderos.</p>
+                    </div>
+                </div>
+            </div>
 
-        <div class="roles-grid">
-            <!-- MEDICO -->
+            <!-- SCOUT -->
+            <div class="role-card">
+                <div class="role-header">
+                    <div class="role-icon-container">
+                        <div class="role-icon-bg">
+                            <div class="role-icon">◉</div>
+                        </div>
+                    </div>
+                    <div class="role-rank">RECON</div>
+                    <h3 class="role-title">SCOUT</h3>
+                    <div class="role-callsign">"SCT"</div>
+                </div>
+                <div class="role-body">
+                    <span class="role-classification">[MOVILIDAD]</span>
+                    <p class="role-description">Observador de vanguardia. Carga ligera para movimientos rápidos y
+                        flanqueo.</p>
+                    <div class="role-skills">
+                        <div class="skills-label">◆ COMPETENCIAS</div>
+                        <div class="skills-list">
+                            <span class="skill-tag">NAVEGACIÓN</span><span class="skill-tag">OBSERVACIÓN</span>
+                        </div>
+                    </div>
+                    <div class="role-requirements">
+                        <div class="requirements-title">REQUISITO:</div>
+                        <p class="requirements-text">Curso de Reconocimiento Básico.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AMETRALLADOR ASISTENTE -->
+            <div class="role-card">
+                <div class="role-header">
+                    <div class="role-icon-container">
+                        <div class="role-icon-bg">
+                            <div class="role-icon">📦</div>
+                        </div>
+                    </div>
+                    <div class="role-rank">SOPORTE</div>
+                    <h3 class="role-title">AMETRALLADOR ASIST.</h3>
+                    <div class="role-callsign">"BACKBONE" (AG)</div>
+                </div>
+                <div class="role-body">
+                    <span class="role-classification">[LOGÍSTICA DE COMBATE]</span>
+                    <p class="role-description">Apoyo directo al artillero. Transporta munición extra y cubres sectores
+                        ciegos.</p>
+                    <div class="role-skills">
+                        <div class="skills-label">◆ COMPETENCIAS</div>
+                        <div class="skills-list">
+                            <span class="skill-tag">MUNICIONAMIENTO</span><span class="skill-tag">SUPRESIÓN</span>
+                        </div>
+                    </div>
+                    <div class="role-requirements">
+                        <div class="requirements-title">REQUISITO:</div>
+                        <p class="requirements-text">Entrenamiento de Armas Pesadas (Básico).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CQB -->
+            <div class="role-card">
+                <div class="role-header">
+                    <div class="role-icon-container">
+                        <div class="role-icon-bg">
+                            <div class="role-icon">⚡</div>
+                        </div>
+                    </div>
+                    <div class="role-rank">ASALTO</div>
+                    <h3 class="role-title">ESPECIALISTA CQB</h3>
+                    <div class="role-callsign">"CLOSECUT"</div>
+                </div>
+                <div class="role-body">
+                    <span class="role-classification">[COMBATE CERCANO]</span>
+                    <p class="role-description">Dominio de espacios confinados. Limpieza de habitaciones y combate punto
+                        a punto.</p>
+                    <div class="role-skills">
+                        <div class="skills-label">◆ COMPETENCIAS</div>
+                        <div class="skills-list">
+                            <span class="skill-tag">LIMPIEZA DE SALAS</span><span class="skill-tag">REFLEJOS</span>
+                        </div>
+                    </div>
+                    <div class="role-requirements">
+                        <div class="requirements-title">REQUISITO:</div>
+                        <p class="requirements-text">Curso Avanzado CQB.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AUXILIAR MEDICO -->
             <div class="role-card">
                 <div class="role-header">
                     <div class="role-icon-container">
@@ -186,32 +288,61 @@
                             <div class="role-icon">✚</div>
                         </div>
                     </div>
-                    <div class="role-rank">RANGO: ESPECIALISTA</div>
-                    <h3 class="role-title">SANITARIO DE COMBATE</h3>
-                    <div class="role-callsign">"DOC"</div>
+                    <div class="role-rank">SOPORTE VITAL</div>
+                    <h3 class="role-title">AUXILIAR MÉDICO</h3>
+                    <div class="role-callsign">"LIFELINE" (MA)</div>
                 </div>
                 <div class="role-body">
-                    <span class="role-classification">[SOPORTE VITAL]</span>
-                    <p class="role-description">
-                        Cuando las balas vuelan y alguien cae, el Doc es la única esperanza. Responsable de
-                        mantener al equipo en la lucha. Prioriza la vida de los compañeros sobre el combate.
-                        Debe mantener la calma mientras trata hemorragias bajo fuego enemigo.
-                    </p>
+                    <span class="role-classification">[PRIMEROS AUXILIOS]</span>
+                    <p class="role-description">Primer respondiente ante traumas. Estabiliza heridos hasta la llegada
+                        del Médico.</p>
                     <div class="role-skills">
                         <div class="skills-label">◆ COMPETENCIAS</div>
                         <div class="skills-list">
-                            <span class="skill-tag">PRIMEROS AUXILIOS TÁCTICOS</span>
-                            <span class="skill-tag">TRIAJE</span>
-                            <span class="skill-tag">EXTRACCIÓN DE HERIDOS</span>
-                            <span class="skill-tag">ESTABILIZACIÓN</span>
+                            <span class="skill-tag">RCP TÁCTICO</span><span class="skill-tag">TORNIQUETES</span>
                         </div>
                     </div>
                     <div class="role-requirements">
-                        <div class="requirements-title">REQUISITOS DE ACCESO:</div>
-                        <p class="requirements-text">
-                            Aprobar curso médico ACE/Avazado. Conocimiento de torniquetes, morfina y RCP. Prioridad
-                            absoluta en supervivencia.
-                        </p>
+                        <div class="requirements-title">REQUISITO:</div>
+                        <p class="requirements-text">Combat Lifesaver Course (CLS).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= TIER 2 ================= -->
+        <div class="tier-header">
+            <span class="tier-badge">TIER II</span>
+            <h2>SOPORTE DE COMBATE</h2>
+            <span class="xp-note">RANGOS: CABO → CABO PRIMERO</span>
+        </div>
+
+        <div class="roles-grid">
+            <!-- MEDIC -->
+            <div class="role-card">
+                <div class="role-header">
+                    <div class="role-icon-container">
+                        <div class="role-icon-bg">
+                            <div class="role-icon">⚕</div>
+                        </div>
+                    </div>
+                    <div class="role-rank">ESPECIALISTA</div>
+                    <h3 class="role-title">MÉDICO DE COMBATE</h3>
+                    <div class="role-callsign">"STITCHER" (DOC)</div>
+                </div>
+                <div class="role-body">
+                    <span class="role-classification">[TRAUMA AVANZADO]</span>
+                    <p class="role-description">Gestión completa de heridas en campo. Cirugía de emergencia y
+                        estabilización farmacológica.</p>
+                    <div class="role-skills">
+                        <div class="skills-label">◆ COMPETENCIAS</div>
+                        <div class="skills-list">
+                            <span class="skill-tag">CIRUGÍA</span><span class="skill-tag">TRIAGE</span>
+                        </div>
+                    </div>
+                    <div class="role-requirements">
+                        <div class="requirements-title">REQUISITO:</div>
+                        <p class="requirements-text">Certificación Médica ACE Avanzada.</p>
                     </div>
                 </div>
             </div>
@@ -221,39 +352,32 @@
                 <div class="role-header">
                     <div class="role-icon-container">
                         <div class="role-icon-bg">
-                            <div class="role-icon">◬</div>
+                            <div class="role-icon">🔨</div>
                         </div>
                     </div>
-                    <div class="role-rank">RANGO: ESPECIALISTA</div>
-                    <h3 class="role-title">BREACHER / DEMOLICIONES</h3>
-                    <div class="role-callsign">"SLEDGE"</div>
+                    <div class="role-rank">ESPECIALISTA</div>
+                    <h3 class="role-title">BREACHER</h3>
+                    <div class="role-callsign">"SLEDGE" (BR)</div>
                 </div>
                 <div class="role-body">
-                    <span class="role-classification">[ACCESO Y NEGACIÓN]</span>
-                    <p class="role-description">
-                        Experto en entrada forzada. Ya sea con escopeta, explosivos o herramientas mecánicas,
-                        tú abres el camino. También responsable de destruir objetivos estratégicos y limpiar
-                        trampas explosivas enemigas (EOD).
-                    </p>
+                    <span class="role-classification">[ACCESO TÁCTICO]</span>
+                    <p class="role-description">Apertura de brechas mediante escopeta balística o cargas explosivas
+                        controladas.</p>
                     <div class="role-skills">
                         <div class="skills-label">◆ COMPETENCIAS</div>
                         <div class="skills-list">
-                            <span class="skill-tag">CARGAS C4/DETONADORES</span>
-                            <span class="skill-tag">ENTRY TOOLS</span>
-                            <span class="skill-tag">DESACTIVACIÓN</span>
-                            <span class="skill-tag">CQB AVANZADO</span>
+                            <span class="skill-tag">APERTURA FORZADA</span><span class="skill-tag">DEMOLICIÓN
+                                LIGERA</span>
                         </div>
                     </div>
                     <div class="role-requirements">
-                        <div class="requirements-title">REQUISITOS DE ACCESO:</div>
-                        <p class="requirements-text">
-                            Curso de demoliciones. Responsabilidad extrema (fuego amigo con explosivos es inaceptable).
-                        </p>
+                        <div class="requirements-title">REQUISITO:</div>
+                        <p class="requirements-text">Curso de Breaching Mecánico/Explosivo.</p>
                     </div>
                 </div>
             </div>
 
-            <!-- RTO -->
+            <!-- RADIOMAN -->
             <div class="role-card">
                 <div class="role-header">
                     <div class="role-icon-container">
@@ -261,131 +385,363 @@
                             <div class="role-icon">📡</div>
                         </div>
                     </div>
-                    <div class="role-rank">RANGO: TECNICO</div>
-                    <h3 class="role-title">OPERADOR DE RADIO (RTO)</h3>
-                    <div class="role-callsign">"SIGNAL"</div>
+                    <div class="role-rank">TÉCNICO</div>
+                    <h3 class="role-title">OPERADOR DE RADIO</h3>
+                    <div class="role-callsign">"SIGNALMAN" (RTO)</div>
                 </div>
                 <div class="role-body">
-                    <span class="role-classification">[ENLACE DE MANDO]</span>
-                    <p class="role-description">
-                        Gestiona las comunicaciones de largo alcance y el enlace con el HQ.
-                        Solicita soporte aéreo, artillería y evacuaciones. Carga con la radio pesada
-                        para que el Líder de Escuadra pueda concentrarse en dirigir.
+                    <span class="role-classification">[COMUNICACIONES]</span>
+                    <p class="role-description">Enlace vital con Mando. Gestión de apoyo aéreo (CAS), artillería y
+                        evacuaciones.</p>
+                    <div class="role-skills">
+                        <div class="skills-label">◆ COMPETENCIAS</div>
+                        <div class="skills-list">
+                            <span class="skill-tag">RADIO LR</span><span class="skill-tag">JTAC BÁSICO</span>
+                        </div>
+                    </div>
+                    <div class="role-requirements">
+                        <div class="requirements-title">REQUISITO:</div>
+                        <p class="requirements-text">Curso de Comunicaciones Avanzadas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- UAV -->
+            <div class="role-card">
+                <div class="role-header">
+                    <div class="role-icon-container">
+                        <div class="role-icon-bg">
+                            <div class="role-icon">🛸</div>
+                        </div>
+                    </div>
+                    <div class="role-rank">TÉCNICO</div>
+                    <h3 class="role-title">OPERADOR UAV</h3>
+                    <div class="role-callsign">"SKYWATCH" (UAV)</div>
+                </div>
+                <div class="role-body">
+                    <span class="role-classification">[INTELIGENCIA AÉREA]</span>
+                    <p class="role-description">Reconocimiento mediante drones remotos. Marcaje de objetivos y
+                        vigilancia de rutas.</p>
+                    <div class="role-skills">
+                        <div class="skills-label">◆ COMPETENCIAS</div>
+                        <div class="skills-list">
+                            <span class="skill-tag">VUELO DRONES</span><span class="skill-tag">INTEL VISUAL</span>
+                        </div>
+                    </div>
+                    <div class="role-requirements">
+                        <div class="requirements-title">REQUISITO:</div>
+                        <p class="requirements-text">Licencia de Piloto Remoto Táctico.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DMR -->
+            <div class="role-card">
+                <div class="role-header">
+                    <div class="role-icon-container">
+                        <div class="role-icon-bg">
+                            <div class="role-icon">🎯</div>
+                        </div>
+                    </div>
+                    <div class="role-rank">ESPECIALISTA</div>
+                    <h3 class="role-title">TIRADOR DESIGNADO</h3>
+                    <div class="role-callsign">"LONGSHOT" (DMR)</div>
+                </div>
+                <div class="role-body">
+                    <span class="role-classification">[PRECISIÓN MEDIA]</span>
+                    <p class="role-description">Extensión del alcance letal de la escuadra. Precisión rápida hasta 600m.
                     </p>
                     <div class="role-skills">
                         <div class="skills-label">◆ COMPETENCIAS</div>
                         <div class="skills-list">
-                            <span class="skill-tag">PROTOCOLOS OTAN</span>
-                            <span class="skill-tag">COORDENADAS MAPA</span>
-                            <span class="skill-tag">CAS (CLOSE AIR SUPPORT)</span>
-                            <span class="skill-tag">MULTITASKING</span>
+                            <span class="skill-tag">TIRO DE PRECISIÓN</span><span class="skill-tag">OBSERVACIÓN</span>
                         </div>
                     </div>
                     <div class="role-requirements">
-                        <div class="requirements-title">REQUISITOS DE ACCESO:</div>
-                        <p class="requirements-text">
-                            Fluidez en comunicaciones, brevedad, claridad. Capacidad de interpretar mapas bajo presión.
-                        </p>
+                        <div class="requirements-title">REQUISITO:</div>
+                        <p class="requirements-text">Cualificación de Tirador Experto.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ENGINEER -->
+            <div class="role-card">
+                <div class="role-header">
+                    <div class="role-icon-container">
+                        <div class="role-icon-bg">
+                            <div class="role-icon">🔧</div>
+                        </div>
+                    </div>
+                    <div class="role-rank">TÉCNICO</div>
+                    <h3 class="role-title">INGENIERO DE COMBATE</h3>
+                    <div class="role-callsign">"FORGE" (ENG)</div>
+                </div>
+                <div class="role-body">
+                    <span class="role-classification">[CONSTRUCCIÓN/REPARACIÓN]</span>
+                    <p class="role-description">Construcción de defensas de campo, reparación de vehículos y logística
+                        de fortificación.</p>
+                    <div class="role-skills">
+                        <div class="skills-label">◆ COMPETENCIAS</div>
+                        <div class="skills-list">
+                            <span class="skill-tag">CONSTRUCCIÓN</span><span class="skill-tag">MECÁNICA</span>
+                        </div>
+                    </div>
+                    <div class="role-requirements">
+                        <div class="requirements-title">REQUISITO:</div>
+                        <p class="requirements-text">Escuela de Ingeniería de Combate.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GUNNER -->
+            <div class="role-card">
+                <div class="role-header">
+                    <div class="role-icon-container">
+                        <div class="role-icon-bg">
+                            <div class="role-icon">🛡️</div>
+                        </div>
+                    </div>
+                    <div class="role-rank">PESADO</div>
+                    <h3 class="role-title">ARTILLERO LIGERO</h3>
+                    <div class="role-callsign">"THUNDERHAND" (GNR)</div>
+                </div>
+                <div class="role-body">
+                    <span class="role-classification">[SUPRESIÓN MASIVA]</span>
+                    <p class="role-description">Operador de ametralladoras ligeras/medias. Proporciona la base de fuego
+                        para maniobras.</p>
+                    <div class="role-skills">
+                        <div class="skills-label">◆ COMPETENCIAS</div>
+                        <div class="skills-list">
+                            <span class="skill-tag">CONTROL DE FUEGO</span><span class="skill-tag">AMETRALLADORAS</span>
+                        </div>
+                    </div>
+                    <div class="role-requirements">
+                        <div class="requirements-title">REQUISITO:</div>
+                        <p class="requirements-text">Cualificación de Armas Automáticas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EOD B -->
+            <div class="role-card">
+                <div class="role-header">
+                    <div class="role-icon-container">
+                        <div class="role-icon-bg">
+                            <div class="role-icon">☣</div>
+                        </div>
+                    </div>
+                    <div class="role-rank">TÉCNICO</div>
+                    <h3 class="role-title">EOD BÁSICO</h3>
+                    <div class="role-callsign">"SAFEGUARD"</div>
+                </div>
+                <div class="role-body">
+                    <span class="role-classification">[EXPLOSIVOS]</span>
+                    <p class="role-description">Identificación y marcaje de amenazas explosivas (IEDs, minas).
+                        Neutralización simple.</p>
+                    <div class="role-skills">
+                        <div class="skills-label">◆ COMPETENCIAS</div>
+                        <div class="skills-list">
+                            <span class="skill-tag">DETECCIÓN MINAS</span><span class="skill-tag">SEGURIDAD</span>
+                        </div>
+                    </div>
+                    <div class="role-requirements">
+                        <div class="requirements-title">REQUISITO:</div>
+                        <p class="requirements-text">Certificación EOD Nivel 1.</p>
                     </div>
                 </div>
             </div>
         </div>
 
-
-        <!-- TIER 3 -->
+        <!-- ================= TIER 3 ================= -->
         <div class="tier-header">
             <span class="tier-badge">TIER III</span>
-            <h2>ÉLITE TÉCNICA</h2>
-            <span class="xp-note">REQ: VETERANO + PRUEBA DE SELECCIÓN</span>
+            <h2>ÉLITE TÁCTICA</h2>
+            <span class="xp-note">RANGOS: SGT ESCUADRA → SGT MAYOR</span>
         </div>
 
         <div class="roles-grid">
-            <!-- TIRADOR -->
+            <!-- SNIPER -->
             <div class="role-card">
                 <div class="role-header">
                     <div class="role-icon-container">
                         <div class="role-icon-bg">
-                            <div class="role-icon">✛</div>
+                            <div class="role-icon">👁</div>
                         </div>
                     </div>
-                    <div class="role-rank">RANGO: VETERANO</div>
+                    <div class="role-rank">VETERANO</div>
                     <h3 class="role-title">TIRADOR SELECTO</h3>
-                    <div class="role-callsign">"MARKSMAN"</div>
+                    <div class="role-callsign">"EAGLEEYE" (MKSM)</div>
                 </div>
                 <div class="role-body">
-                    <span class="role-classification">[ALTO VALOR]</span>
-                    <p class="role-description">
-                        No es un "lobo solitario", sino los ojos lejanos del equipo. Proporciona vigilancia
-                        y elimina amenazas prioritarias antes de que detecten al equipo principal.
-                        Requiere una disciplina de tiro perfecta y paciencia infinita.
-                    </p>
+                    <span class="role-classification">[RECON/ELIMINACIÓN]</span>
+                    <p class="role-description">Maestría en camuflaje y tiro de larga distancia. Operaciones autónomas
+                        de vigilancia.</p>
                     <div class="role-skills">
                         <div class="skills-label">◆ COMPETENCIAS</div>
                         <div class="skills-list">
-                            <span class="skill-tag">BALÍSTICA AVANZADA</span>
-                            <span class="skill-tag">CAMUFLAJE / GHILLIE</span>
-                            <span class="skill-tag">OBSERVACIÓN</span>
-                            <span class="skill-tag">INFORMES DE INTEL</span>
+                            <span class="skill-tag">AVISTAMIENTO</span><span class="skill-tag">BALÍSTICA AVANZADA</span>
                         </div>
                     </div>
                     <div class="role-requirements">
-                        <div class="requirements-title">REQUISITOS DE ACCESO:</div>
-                        <p class="requirements-text">
-                            Prueba de tiro extremo aprobada. Disciplina de "no disparar" hasta recibir orden. Prohibido
-                            actuar por libre.
-                        </p>
+                        <div class="requirements-title">REQUISITO:</div>
+                        <p class="requirements-text">Escuela de Francotiradores (Scout Sniper).</p>
                     </div>
                 </div>
             </div>
 
-            <!-- DRON -->
+            <!-- EOD ADV -->
             <div class="role-card">
                 <div class="role-header">
                     <div class="role-icon-container">
                         <div class="role-icon-bg">
-                            <div class="role-icon">▣</div>
+                            <div class="role-icon">💣</div>
                         </div>
                     </div>
-                    <div class="role-rank">RANGO: VETERANO</div>
-                    <h3 class="role-title">OPERADOR UAV</h3>
-                    <div class="role-callsign">"EYE"</div>
+                    <div class="role-rank">VETERANO</div>
+                    <h3 class="role-title">EOD AVANZADO</h3>
+                    <div class="role-callsign">"DEADLOCK"</div>
                 </div>
                 <div class="role-body">
-                    <span class="role-classification">[INTELIGENCIA EN TIEMPO REAL]</span>
-                    <p class="role-description">
-                        Pilota drones tácticos para reconocimiento aéreo. Marca enemigos para el equipo,
-                        vigila flancos expuestos y busca rutas seguras. Tu pantalla es la ventaja táctica
-                        más grande del escuadrón.
-                    </p>
+                    <span class="role-classification">[DESACTIVACIÓN EXPERTA]</span>
+                    <p class="role-description">Neutralización de dispositivos complejos. Manipulación de explosivos de
+                        alto tonelaje.</p>
                     <div class="role-skills">
                         <div class="skills-label">◆ COMPETENCIAS</div>
                         <div class="skills-list">
-                            <span class="skill-tag">PILOTAJE DRONES</span>
-                            <span class="skill-tag">LECTURA TÉRMICA</span>
-                            <span class="skill-tag">GEOLOCALIZACIÓN</span>
-                            <span class="skill-tag">COMUNICACIÓN CONSTANTE</span>
+                            <span class="skill-tag">DESACTIVACIÓN AVANZADA</span>
                         </div>
                     </div>
                     <div class="role-requirements">
-                        <div class="requirements-title">REQUISITOS DE ACCESO:</div>
-                        <p class="requirements-text">
-                            Hardware capaz de streamear video (Opcional). Capacidad de describir visuales complejos
-                            rápidamente por voz.
-                        </p>
+                        <div class="requirements-title">REQUISITO:</div>
+                        <p class="requirements-text">Certificación EOD Master.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADV BREACHER -->
+            <div class="role-card">
+                <div class="role-header">
+                    <div class="role-icon-container">
+                        <div class="role-icon-bg">
+                            <div class="role-icon">🕋</div>
+                        </div>
+                    </div>
+                    <div class="role-rank">VETERANO</div>
+                    <h3 class="role-title">BREACHER AVANZADO</h3>
+                    <div class="role-callsign">"HAMMERFALL" (BR-A)</div>
+                </div>
+                <div class="role-body">
+                    <span class="role-classification">[ENTRADA PESADA]</span>
+                    <p class="role-description">Apertura de estructuras fortificadas complejas. Uso de cargas lineales y
+                        térmicas.</p>
+                    <div class="role-requirements">
+                        <div class="requirements-title">REQUISITO:</div>
+                        <p class="requirements-text">Master Breacher Certification.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INSTRUCTOR -->
+            <div class="role-card">
+                <div class="role-header">
+                    <div class="role-icon-container">
+                        <div class="role-icon-bg">
+                            <div class="role-icon">🎓</div>
+                        </div>
+                    </div>
+                    <div class="role-rank">INSTRUCTOR</div>
+                    <h3 class="role-title">INSTRUCTOR TÁCTICO</h3>
+                    <div class="role-callsign">"TASKMASTER" (TM)</div>
+                </div>
+                <div class="role-body">
+                    <span class="role-classification">[FORMACIÓN]</span>
+                    <p class="role-description">Responsable de entrenar y certificar a los nuevos reclutas en TIER I y
+                        II.</p>
+                    <div class="role-requirements">
+                        <div class="requirements-title">REQUISITO:</div>
+                        <p class="requirements-text">Designación por Mando.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MED SUP -->
+            <div class="role-card">
+                <div class="role-header">
+                    <div class="role-icon-container">
+                        <div class="role-icon-bg">
+                            <div class="role-icon">🏥</div>
+                        </div>
+                    </div>
+                    <div class="role-rank">VETERANO</div>
+                    <h3 class="role-title">SUPERVISOR MÉDICO</h3>
+                    <div class="role-callsign">"WHITECROSS"</div>
+                </div>
+                <div class="role-body">
+                    <span class="role-classification">[GESTIÓN MÉDICA]</span>
+                    <p class="role-description">Coordina la respuesta médica global. Gestiona suministros médicos y
+                        triaje masivo (MASCAL).</p>
+                    <div class="role-requirements">
+                        <div class="requirements-title">REQUISITO:</div>
+                        <p class="requirements-text">Doctorado/Especialidad Médica Milsim.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COM CHIEF -->
+            <div class="role-card">
+                <div class="role-header">
+                    <div class="role-icon-container">
+                        <div class="role-icon-bg">
+                            <div class="role-icon">📻</div>
+                        </div>
+                    </div>
+                    <div class="role-rank">VETERANO</div>
+                    <h3 class="role-title">JEFE COMUNICACIONES</h3>
+                    <div class="role-callsign">"RELAY"</div>
+                </div>
+                <div class="role-body">
+                    <span class="role-classification">[REDES TÁCTICAS]</span>
+                    <p class="role-description">Arquitecto de la malla de comunicaciones. Encriptación y anti-guerra
+                        electrónica.</p>
+                    <div class="role-requirements">
+                        <div class="requirements-title">REQUISITO:</div>
+                        <p class="requirements-text">Experiencia RTO Veterana.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOGISTICA -->
+            <div class="role-card">
+                <div class="role-header">
+                    <div class="role-icon-container">
+                        <div class="role-icon-bg">
+                            <div class="role-icon">🚚</div>
+                        </div>
+                    </div>
+                    <div class="role-rank">VETERANO</div>
+                    <h3 class="role-title">JEFE LOGÍSTICA</h3>
+                    <div class="role-callsign">"QUARTERMASTER"</div>
+                </div>
+                <div class="role-body">
+                    <span class="role-classification">[SUMINISTROS]</span>
+                    <p class="role-description">Gestión de recursos, vehículos y reabastecimiento en campaña.</p>
+                    <div class="role-requirements">
+                        <div class="requirements-title">REQUISITO:</div>
+                        <p class="requirements-text">Logística Operacional.</p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- TIER 4 -->
+        <!-- ================= TIER 4 ================= -->
         <div class="tier-header">
             <span class="tier-badge">TIER IV</span>
             <h2>LIDERAZGO Y MANDO</h2>
-            <span class="xp-note">REQ: INVITACIÓN DE COMANDANCIA</span>
+            <span class="xp-note">RANGOS: TTE → CAPITÁN → COMANDANTE</span>
         </div>
 
         <div class="roles-grid">
-            <!-- SQUAD LEADER -->
+            <!-- SL -->
             <div class="role-card">
                 <div class="role-header">
                     <div class="role-icon-container">
@@ -393,37 +749,28 @@
                             <div class="role-icon">★</div>
                         </div>
                     </div>
-                    <div class="role-rank">RANGO: SARGENTO / OFICIAL</div>
-                    <h3 class="role-title">LÍDER DE ESCUADRA (SL)</h3>
-                    <div class="role-callsign">"ACTUAL"</div>
+                    <div class="role-rank">OFICIAL</div>
+                    <h3 class="role-title">LÍDER DE ESCUADRA</h3>
+                    <div class="role-callsign">"ACTUAL" (SL)</div>
                 </div>
                 <div class="role-body">
-                    <span class="role-classification">[RESPONSABILIDAD TOTAL]</span>
-                    <p class="role-description">
-                        Lidera a los operativos en el terreno. Decide la estrategia, las formaciones y las
-                        reglas de enfrentamiento al segundo. Mantiene la cohesión y moral del equipo.
-                        Su palabra es ley en la misión.
-                    </p>
+                    <span class="role-classification">[MANDO TÁCTICO]</span>
+                    <p class="role-description">Comandante en el terreno. Responsable de la vida y muerte de su
+                        escuadra.</p>
                     <div class="role-skills">
                         <div class="skills-label">◆ COMPETENCIAS</div>
                         <div class="skills-list">
-                            <span class="skill-tag">LIDERAZGO BAJO PRESIÓN</span>
-                            <span class="skill-tag">TACTICAS DE PEQUEÑAS UNIDADES</span>
-                            <span class="skill-tag">MICRO-GESTIÓN</span>
-                            <span class="skill-tag">ORIENTACIÓN</span>
+                            <span class="skill-tag">MICROGESTIÓN</span><span class="skill-tag">ESTRATEGIA</span>
                         </div>
                     </div>
                     <div class="role-requirements">
-                        <div class="requirements-title">REQUISITOS DE ACCESO:</div>
-                        <p class="requirements-text">
-                            Historial impecable. Capacidad demostrada de liderazgo. Conocimiento profundo de todos los
-                            roles anteriores.
-                        </p>
+                        <div class="requirements-title">EJERCIDO POR:</div>
+                        <p class="requirements-text">Teniente / Capitán.</p>
                     </div>
                 </div>
             </div>
 
-            <!-- HQ -->
+            <!-- COMMANDER -->
             <div class="role-card">
                 <div class="role-header">
                     <div class="role-icon-container">
@@ -431,41 +778,25 @@
                             <div class="role-icon">♛</div>
                         </div>
                     </div>
-                    <div class="role-rank">RANGO: COMANDANTE</div>
-                    <h3 class="role-title">MANDO DE OPERACIONES</h3>
-                    <div class="role-callsign">"GODFATHER"</div>
+                    <div class="role-rank">COMANDANCIA</div>
+                    <h3 class="role-title">MANDO OPERACIONES</h3>
+                    <div class="role-callsign">"GODFATHER" (MO)</div>
                 </div>
                 <div class="role-body">
                     <span class="role-classification">[ESTRATEGIA GLOBAL]</span>
-                    <p class="role-description">
-                        Diseña las campañas, coordina múltiples escuadras (Alpha, Bravo, Charlie) y
-                        gestiona la geopolítica del escenario. Rara vez entra en combate directo;
-                        su arma es el mapa estratégico.
-                    </p>
-                    <div class="role-skills">
-                        <div class="skills-label">◆ COMPETENCIAS</div>
-                        <div class="skills-list">
-                            <span class="skill-tag">ZEUS / GAME MASTER</span>
-                            <span class="skill-tag">EDICIÓN DE MISIONES</span>
-                            <span class="skill-tag">NARRATIVA</span>
-                            <span class="skill-tag">GESTIÓN DE COMUNIDAD</span>
-                        </div>
-                    </div>
+                    <p class="role-description">Autoridad suprema de la unidad. "Zeus" y coordinador de campaña.</p>
                     <div class="role-requirements">
-                        <div class="requirements-title">REQUISITOS DE ACCESO:</div>
-                        <p class="requirements-text">
-                            Staff administrativo. Creadores de eventos y administradores de la unidad.
-                        </p>
+                        <div class="requirements-title">EJERCIDO POR:</div>
+                        <p class="requirements-text">Comandante (Exclusivo).</p>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- RECRUITMENT BANNER -->
         <div class="recruitment-banner">
             <h2 class="recruitment-title">¿DÓNDE ENCAJAS TÚ?</h2>
             <p class="recruitment-text">
-                Tu carrera en G.H.O.S.T. comienza como Fusilero. Gánate tu lugar, especialízate y asciende.
+                Tu carrera en G.H.O.S.T. comienza como Rifleman. Gánate tu lugar, especialízate y asciende.
                 La verdadera élite no se compra, se forja.
             </p>
             <a href="contact.html" class="btn-recruit">INICIAR CARRERA OPERATIVA</a>

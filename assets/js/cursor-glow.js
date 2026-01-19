@@ -29,9 +29,9 @@
             opacity: 0.6   // Brillante
         },
         ambient: {
-            size: 600,     // Tamaño del glow ambiental
+            size: 350,     // Tamaño del glow ambiental (Reducido de 600)
             zIndex: 1,     // Capa inferior
-            blur: 40,      // Desenfoque fuerte
+            blur: 35,      // Desenfoque fuerte
             opacity: 0.12  // Muy sutil
         },
         trail: {
