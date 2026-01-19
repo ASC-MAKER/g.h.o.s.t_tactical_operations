@@ -44,6 +44,21 @@ body {
     overflow-x: hidden;
 }
 
+/* GLOBAL CONTENT REDUCTION - 30% SMALLER */
+body>*:not(nav):not(footer):not(script):not(.hud-overlay) {
+    zoom: 0.7;
+    /* Reduces size by 30% */
+}
+
+/* Ensure full width on zoomed elements to avoid alignment issues */
+section,
+.operatives-hero,
+.operatives-content,
+.hero-section {
+    width: 100%;
+}
+
+
 a {
     text-decoration: none;
     color: inherit;
