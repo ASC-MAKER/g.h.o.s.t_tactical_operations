@@ -486,12 +486,27 @@
 
 .tier-ranks {
     display: flex;
-    gap: 1.5rem;
+    gap: 1rem;
     align-items: center;
     margin-left: auto;
     flex-wrap: wrap;
+    justify-content: flex-end;
+    /* Aligns to right */
     animation: fadeInRight 0.8s ease-out;
 }
+
+.ranks-indicator {
+    font-size: 0.8rem;
+    color: var(--color-cyan);
+    letter-spacing: 2px;
+    font-weight: 700;
+    opacity: 0.8;
+    margin-right: 0.5rem;
+    font-family: var(--font-display);
+    border-right: 1px solid rgba(0, 200, 168, 0.3);
+    padding-right: 1rem;
+}
+
 
 .rank-item {
     display: flex;
