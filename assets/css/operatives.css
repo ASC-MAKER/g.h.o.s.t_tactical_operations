@@ -239,8 +239,6 @@
     color: var(--color-cyan);
     letter-spacing: 1px;
     font-style: italic;
-    margin-bottom: 1.5rem;
-    /* Space for the arrow */
 }
 
 /* HIDDEN BODY BY DEFAULT */
