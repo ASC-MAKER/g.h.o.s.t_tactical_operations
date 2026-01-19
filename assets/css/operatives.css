@@ -431,8 +431,8 @@
     font-size: 0.8rem;
     letter-spacing: 2px;
     margin: -2rem 0 3rem;
-    opacity: 0.8;
-    animation: pulse 1s infinite;
+    opacity: 0.85;
+    animation: pulse 1.5s infinite;
 }
 
 @keyframes pulse {
