@@ -119,6 +119,10 @@
             </p>
         </div>
 
+        <div class="click-hint">
+            CLICK EN LAS TARJETAS PARA DESPLEGAR DETALLES
+        </div>
+
         <!-- TIER 1 -->
         <div class="tier-header">
             <span class="tier-badge">TIER I</span>
@@ -136,11 +140,11 @@
                         </div>
                     </div>
                     <div class="role-rank">RANGO: RECLUTA / OPERADOR</div>
-                    <h3 class="role-title">FUSILERO TÁCTICO</h3>
+                    <h3 class="role-title">FUSILERO</h3>
                     <div class="role-callsign">"RIFLEMAN"</div>
                 </div>
                 <div class="role-body">
-                    <span class="role-classification">[ROBOSTUS - VERSÁTIL]</span>
+                    <span class="role-classification">[Robusto - Versátil]</span>
                     <p class="role-description">
                         La columna vertebral de la unidad. El Fusilero es experto en combate de infantería,
                         maniobras de escuadra y fuego de supresión. Antes de especializarte, debes dominar
@@ -521,6 +525,19 @@
     <script src="assets/js/sound-effects.js"></script>
     <script src="assets/js/music-player.js"></script>
     <script src="assets/js/cursor-glow.js"></script>
+
+    <script>
+        // Toggle roles al hacer click
+        document.addEventListener('DOMContentLoaded', function () {
+            const roleCards = document.querySelectorAll('.role-card');
+
+            roleCards.forEach(card => {
+                card.addEventListener('click', function (e) {
+                    this.classList.toggle('active');
+                });
+            });
+        });
+    </script>
 
     <script>
         window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
