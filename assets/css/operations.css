@@ -2,7 +2,7 @@
    OPERATIONS.HTML - OPERATIONS PAGE STYLES
    ======================================== */
 
-/* OPERATIONS HERO */
+/* HERO DE OPERACIONES */
 .operations-hero {
     background: linear-gradient(135deg, var(--color-black) 0%, #1a1d1f 100%);
     padding: 8rem 2rem 5rem;
@@ -27,7 +27,7 @@
     letter-spacing: 4px;
 }
 
-/* OPERATIONS CONTENT */
+/* CONTENIDO DE OPERACIONES */
 .operations-content {
     padding: 5rem 2rem;
     max-width: 1400px;
@@ -40,7 +40,7 @@
     gap: 2rem;
 }
 
-/* BRIEFING DOCUMENTS */
+/* DOCUMENTOS DE BRIEFING */
 .briefing-document {
     background: var(--color-gray);
     border: 1px solid rgba(0, 200, 168, 0.3);
@@ -152,7 +152,7 @@
     color: #fff;
 }
 
-/* OBJECTIVES LIST */
+/* LISTA DE OBJETIVOS */
 .objectives-list {
     list-style: none;
     padding: 0;
@@ -191,7 +191,7 @@
     color: var(--color-red);
 }
 
-/* MAP CONTAINER */
+/* CONTENEDOR DEL MAPA */
 .map-container {
     background: var(--color-black);
     border: 1px solid rgba(0, 200, 168, 0.3);
@@ -218,7 +218,7 @@
     height: 400px;
     background: var(--color-gray);
     position: relative;
-    background-image: 
+    background-image:
         repeating-linear-gradient(0deg, transparent, transparent 19px, rgba(0, 200, 168, 0.05) 19px, rgba(0, 200, 168, 0.05) 20px),
         repeating-linear-gradient(90deg, transparent, transparent 19px, rgba(0, 200, 168, 0.05) 19px, rgba(0, 200, 168, 0.05) 20px);
 }
@@ -232,10 +232,25 @@
     padding: 0.3rem 0.6rem;
 }
 
-.map-coordinates.top-left { top: 1rem; left: 1rem; }
-.map-coordinates.top-right { top: 1rem; right: 1rem; }
-.map-coordinates.bottom-left { bottom: 1rem; left: 1rem; }
-.map-coordinates.bottom-right { bottom: 1rem; right: 1rem; }
+.map-coordinates.top-left {
+    top: 1rem;
+    left: 1rem;
+}
+
+.map-coordinates.top-right {
+    top: 1rem;
+    right: 1rem;
+}
+
+.map-coordinates.bottom-left {
+    bottom: 1rem;
+    left: 1rem;
+}
+
+.map-coordinates.bottom-right {
+    bottom: 1rem;
+    right: 1rem;
+}
 
 .map-overlay-text {
     position: absolute;
@@ -248,7 +263,7 @@
     font-size: 0.9rem;
 }
 
-/* INTEL WARNING */
+/* ADVERTENCIA DE INTEL */
 .intel-warning {
     background: rgba(179, 0, 0, 0.1);
     border: 1px solid var(--color-red);
@@ -270,7 +285,7 @@
     font-size: 0.9rem;
 }
 
-/* ROE LIST */
+/* LISTA DE REGLAS DE ENFRENTAMIENTO (ROE) */
 .roe-list {
     list-style: none;
     padding: 0;
@@ -292,7 +307,7 @@
     font-size: 0.7rem;
 }
 
-/* MISSION STATUS BAR */
+/* BARRA DE ESTADO DE LA MISIÓN */
 .mission-status-bar {
     display: flex;
     justify-content: space-around;

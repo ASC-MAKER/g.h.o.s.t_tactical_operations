@@ -1,12 +1,12 @@
 /**
  * G.H.O.S.T. Tactical Cursor Glow
- * Advanced Cyberpunk Effect
+ * Efecto Cyberpunk Avanzado
  * 
- * Features:
- * - Ambient Glow (Large, blurred/soft)
- * - Core Glow (Small, sharp/intense)
- * - Ghost Trail (Disappearing trail particles)
- * - Performance optimized (GPU accelerated, throttled)
+ * Características:
+ * - Brillo ambiental (Grande, difuminado/suave)
+ * - Brillo central (Pequeño, nítido/intenso)
+ * - Rastro fantasma (Partículas que desaparecen)
+ * - Optimizado para rendimiento (Aceleración por GPU, throttle)
  */
 
 (function () {
@@ -172,7 +172,7 @@
             }, CONFIG.trail.lifetime + 50);
         };
 
-        // Event Listeners
+        // Oyentes de eventos
         document.addEventListener('mousemove', (e) => requestAnimationFrame(() => onMouseMove(e)));
 
         document.addEventListener('mouseout', (e) => {

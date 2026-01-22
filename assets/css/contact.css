@@ -129,7 +129,7 @@
 }
 
 .discord-button .button-arrow {
-    /* Space for the callsign */
+    /* Espacio para el callsign */
     margin-top: 1.5rem;
     font-size: 1.5rem;
     transition: transform 0.3s ease;

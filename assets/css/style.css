@@ -1,17 +1,17 @@
 ﻿/*
-    GHOST - TACTICAL MILITARY STYLESHEET
+    GHOST - HOJA DE ESTILO MILITAR TÁCTICA
     
     PALETA DE COLORES:
-    - #0D0D0D (negro carbÃ³n - fondo principal)
-    - #2E3236 (gris tÃ¡ctico - fondos secundarios)
+    - #0D0D0D (negro carbón - fondo principal)
+    - #2E3236 (gris táctico - fondos secundarios)
     - #3F4A3C (verde ranger - acentos)
     - #C2A878 (arena - texto secundario)
     - #00C8A8 (cian militar - acentos brillantes)
-    - #B30000 (rojo operador - alertas/crÃ­tico)
+    - #B30000 (rojo operador - alertas/crítico)
 */
 
 /* ========================================
-   RESET & BASE STYLES
+   REINICIO Y ESTILOS BASE
    ======================================== */
 
 * {
@@ -44,12 +44,12 @@ body {
     overflow-x: hidden;
 }
 
-/* GLOBAL CONTENT REDUCTION - 0% SMALLER */
+/* REDUCCIÓN DE CONTENIDO GLOBAL - 0% MÁS PEQUEÑO */
 body>*:not(nav):not(footer):not(script):not(.hud-overlay):not(#ghost-cursor-container) {
     zoom: 1.0;
 }
 
-/* Ensure full width on zoomed elements to avoid alignment issues */
+/* Asegurar el ancho completo en elementos con zoom para evitar problemas de alineación */
 section,
 .operatives-hero,
 .operatives-content,
@@ -69,7 +69,7 @@ ul {
 }
 
 /* ========================================
-   NAVIGATION
+   NAVEGACIÓN
    ======================================== */
 
 .tactical-nav {
@@ -161,7 +161,7 @@ ul {
 }
 
 /* ========================================
-   MUSIC PLAYER
+   REPRODUCTOR DE MÚSICA
    ======================================== */
 
 .music-icon-container {
@@ -409,7 +409,7 @@ ul {
 }
 
 /* ========================================
-   HERO SECTION
+   SECCIÓN HERO
    ======================================== */
 
 .hero-section {
@@ -444,7 +444,7 @@ ul {
     z-index: 2;
 }
 
-/* TACTICAL FRAME */
+/* MARCO TÁCTICO */
 
 .tactical-frame {
     position: relative;
@@ -466,7 +466,7 @@ ul {
     pointer-events: none;
 }
 
-/* CORNERS */
+/* ESQUINAS */
 
 .corner-tl,
 .corner-tr,
@@ -542,7 +542,7 @@ ul {
     background: linear-gradient(90deg, transparent 0%, var(--color-cyan) 50%, transparent 100%);
 }
 
-/* TITLE */
+/* TÍTULO */
 
 .tactical-title {
     font-family: var(--font-display);
@@ -563,7 +563,7 @@ ul {
     margin: 1.5rem auto;
 }
 
-/* MISSION STATEMENT */
+/* LEMA OPERATIVO */
 
 .mission-statement {
     margin-bottom: 2rem;
@@ -600,7 +600,7 @@ ul {
     pointer-events: none;
 }
 
-/* UNIT DESCRIPTION */
+/* DESCRIPCIÓN DE LA UNIDAD */
 
 .unit-description {
     max-width: 800px;
@@ -636,7 +636,7 @@ ul {
     font-size: 1.1rem;
 }
 
-/* BUTTONS */
+/* BOTONES */
 
 .btn-discord {
     display: inline-block;
@@ -682,7 +682,7 @@ ul {
     }
 }
 
-/* HUD OVERLAY */
+/* CAPA HUD */
 
 .hud-overlay {
     position: absolute;
@@ -728,7 +728,7 @@ ul {
 }
 
 /* ========================================
-   TACTICAL BANNER
+   BANNER TÁCTICO
    ======================================== */
 
 .tactical-banner {
@@ -807,7 +807,7 @@ ul {
 }
 
 /* ========================================
-   OPERATIONS SECTION
+   SECCIÓN DE OPERACIONES
    ======================================== */
 
 .operations-section {
@@ -851,7 +851,7 @@ ul {
     letter-spacing: 2px;
 }
 
-/* OPERATIONS GRID */
+/* CUADRÍCULA DE OPERACIONES */
 
 .operations-grid {
     display: grid;
@@ -985,7 +985,7 @@ ul {
     font-weight: 700;
 }
 
-/* OPERATIONS CTA */
+/* LLAMADA A LA ACCIÓN DE OPERACIONES */
 
 .operations-cta {
     text-align: center;
@@ -1020,7 +1020,7 @@ ul {
 }
 
 /* ========================================
-   CLICK HINT FOR INTERACTIVE CARDS
+   PISTA DE CLIC PARA TARJETAS INTERACTIVAS
    ======================================== */
 
 .click-hint {
@@ -1054,7 +1054,7 @@ ul {
 }
 
 /* ========================================
-   FOOTER
+   PIE DE PÁGINA
    ======================================== */
 
 .tactical-footer {
@@ -1150,7 +1150,7 @@ ul {
 }
 
 /* ========================================
-    RESPONSIVE DESIGN
+    DISEÑO RESPONSIVO
    ======================================== */
 
 @media (max-width: 1024px) {
@@ -1257,19 +1257,19 @@ ul {
 }
 
 /* ========================================
-   PAGE-SPECIFIC STYLES MOVED TO SEPARATE FILES
-   - index.css: Homepage styles
-   - about.css: About page styles
-   - operations.css: Operations page and briefing styles
-   - operatives.css: Operatives page styles
-   - equipment.css: Equipment page styles
-   - protocols.css: Protocols page styles
-   - contact.css: Contact page styles
+   ESTILOS ESPECÍFICOS DE PÁGINA MOVIDOS A ARCHIVOS SEPARADOS
+   - index.css: Estilos de la página principal
+   - about.css: Estilos de la página "Acerca de"
+   - operations.css: Estilos de la página de operaciones y briefing
+   - operatives.css: Estilos de la página de operativos
+   - equipment.css: Estilos de la página de equipamiento
+   - protocols.css: Estilos de la página de protocolos
+   - contact.css: Estilos de la página de contacto
    ======================================== */
 
 /* ========================================
-   COMPACT LAYOUT - 20% SIZE REDUCTION
-   Applies to all pages except equipment.html
+   DISEÑO COMPACTO - REDUCCIÓN DE TAMAÑO DEL 20%
+   Se aplica a todas las páginas excepto equipment.html
    ======================================== */
 
 .compact-layout h1 {

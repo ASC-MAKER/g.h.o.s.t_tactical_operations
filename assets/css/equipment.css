@@ -102,7 +102,7 @@
     transform: scaleY(1);
 }
 
-/* Expand Arrow Indicator */
+/* Indicador de flecha de expansión */
 .equipment-card::after {
     content: '▼';
     position: absolute;

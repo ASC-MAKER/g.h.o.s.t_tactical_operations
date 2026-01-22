@@ -1,8 +1,8 @@
 /* ========================================
-   INDEX.HTML - HOME PAGE STYLES
+   INDEX.HTML - ESTILOS DE LA PÁGINA DE INICIO
    ======================================== */
 
-/* TACTICAL BANNER */
+/* BANNER TÁCTICO */
 .tactical-banner {
     background: var(--color-gray);
     border-top: 2px solid var(--color-cyan);
@@ -78,7 +78,7 @@
     background: linear-gradient(180deg, transparent 0%, var(--color-cyan) 50%, transparent 100%);
 }
 
-/* STATS SECTION */
+/* SECCIÓN DE ESTADÍSTICAS */
 .stats-section {
     padding: 4rem 2rem;
     background: var(--color-gray);
@@ -139,7 +139,7 @@
     text-transform: uppercase;
 }
 
-/* VALUES SECTION */
+/* SECCIÓN DE VALORES */
 .values-section {
     padding: 5rem 2rem;
     background: var(--color-black);
@@ -186,7 +186,7 @@
     line-height: 1.8;
 }
 
-/* MOBILE RESPONSIVE */
+/* DISEÑO MÓVIL RESPONSIVO */
 @media (max-width: 768px) {
     .banner-content {
         flex-direction: column;

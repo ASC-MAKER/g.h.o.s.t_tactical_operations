@@ -94,7 +94,7 @@
     overflow: hidden;
     transition: all 0.4s ease;
     cursor: pointer;
-    /* Important for layering */
+    /* Importante para el sistema de capas */
     z-index: 1;
 }
 
@@ -107,7 +107,7 @@
 .role-card.active {
     z-index: 10;
     margin-bottom: 2rem;
-    /* Give space when expanded */
+    /* Espacio adicional al expandir */
     overflow: visible;
 }
 
@@ -129,7 +129,7 @@
     transform: scaleX(1);
 }
 
-/* Expand Arrow Indicator */
+/* Indicador de flecha de expansión */
 .role-card::after {
     content: '▼';
     position: absolute;
@@ -150,7 +150,7 @@
     content: '▲';
     animation: none;
     bottom: -25px;
-    /* Push indicator down */
+    /* Desplazar indicador hacia abajo */
     opacity: 0.5;
 }
 
@@ -169,9 +169,9 @@
 .role-header {
     background: var(--color-black);
     padding: 1.5rem;
-    /* Reduced padding */
+    /* Padding reducido */
     text-align: center;
-    /* border-bottom removed initially to look clean closed */
+    /* borde inferior oculto inicialmente para estética limpia */
     border-bottom: 1px solid transparent;
     position: relative;
     transition: border-color 0.3s;
@@ -183,7 +183,7 @@
 
 .role-icon-container {
     width: 80px;
-    /* Smaller icon */
+    /* Icono pequeño */
     height: 80px;
     margin: 0 auto 1rem;
     position: relative;
@@ -210,7 +210,7 @@
 
 .role-icon {
     font-size: 2rem;
-    /* Smaller icon size */
+    /* Tamaño de icono reducido */
     color: var(--color-cyan);
     position: relative;
     z-index: 1;
@@ -241,12 +241,12 @@
     font-style: italic;
 }
 
-/* HIDDEN BODY BY DEFAULT */
+/* CUERPO OCULTO POR DEFECTO */
 .role-body {
     padding: 1.5rem;
     display: none;
     background: rgba(10, 10, 10, 0.95);
-    /* Compact styles request */
+    /* Estilos compactos según solicitud */
     font-size: 0.9rem;
 }
 
@@ -479,7 +479,7 @@
 
 .xp-note {
     display: none;
-    /* Replaced by .tier-ranks */
+    /* Reemplazado por .tier-ranks */
 }
 
 .tier-ranks {
@@ -489,7 +489,7 @@
     margin-left: auto;
     flex-wrap: wrap;
     justify-content: flex-end;
-    /* Aligns to right */
+    /* Alineación a la derecha */
     animation: fadeInRight 0.8s ease-out;
 }
 
