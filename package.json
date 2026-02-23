@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "G.H.O.S.T. Tactical Operations - Static HTML website with Vercel Speed Insights integration",
   "main": "index.html",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.4"
+  },
   "scripts": {
     "build": "echo \"No build needed for static HTML site\"",
     "dev": "echo \"Serve this directory as static files\""

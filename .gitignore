@@ -19,3 +19,8 @@ Thumbs.db
 
 # Node modules (if you add any build tools later)
 node_modules/
+
+# Environment variables (NEVER commit these)
+.env
+.env.local
+.env.*.local
