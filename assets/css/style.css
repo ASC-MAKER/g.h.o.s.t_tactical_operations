@@ -223,6 +223,7 @@ ul {
 @media (max-width: 1200px) {
     .nav-container {
         padding: 0.8rem 1rem;
+        flex-wrap: wrap;
     }
 
     .brand-subtitle {
@@ -250,22 +251,72 @@ ul {
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        gap: 2rem;
+        transition: var(--transition-tactical);
         z-index: 1001;
-        -webkit-backdrop-filter: blur(15px);
-        backdrop-filter: blur(15px);
-        border-left: 1px solid var(--color-cyan);
-        padding: 2rem;
     }
 
     .nav-menu.active {
         right: 0;
     }
 
+    .nav-menu li {
+        width: 100%;
+        text-align: center;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: var(--transition-tactical);
+    }
+
+    .nav-menu.active li {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .nav-menu li:nth-child(1) {
+        transition-delay: 0.1s;
+    }
+
+    .nav-menu li:nth-child(2) {
+        transition-delay: 0.2s;
+    }
+
+    .nav-menu li:nth-child(3) {
+        transition-delay: 0.3s;
+    }
+
+    .nav-menu li:nth-child(4) {
+        transition-delay: 0.4s;
+    }
+
+    .nav-menu li:nth-child(5) {
+        transition-delay: 0.5s;
+    }
+
+    .nav-menu li:nth-child(6) {
+        transition-delay: 0.6s;
+    }
+
     .nav-menu li a {
+        display: block;
+        padding: 1.5rem;
         font-size: 1.2rem;
-        letter-spacing: 3px;
-        padding: 1rem;
+        letter-spacing: 2px;
+    }
+
+    .nav-menu li a::before,
+    .nav-menu li a::after {
+        display: none;
+    }
+
+    .nav-menu li a:hover,
+    .nav-menu li a.active {
+        background: rgba(0, 200, 168, 0.1);
+        color: var(--color-cyan);
+    }
+
+    .nav-auth-widget {
+        margin-left: 0;
+        margin-right: 1rem;
     }
 }
 
@@ -1630,6 +1681,7 @@ body::after {
         letter-spacing: 4.8px;
     }
 }
+
 /* ========================================
    GLOBAL AUTH WIDGET & CLASSIFIED INTEL
    ======================================== */
@@ -1817,7 +1869,7 @@ body::after {
         margin: 1rem auto 0;
         justify-content: center;
     }
-    
+
     .tactical-nav .nav-container {
         flex-wrap: wrap;
     }
