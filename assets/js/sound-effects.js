@@ -5,8 +5,12 @@
     'use strict';
 
     // Precargar sonidos
-    const clickSound = new Audio('/assets/sounds/basic-mouse-click-ui-sound.flac');
-    const hoverSound = new Audio('/assets/sounds/select_btn.wav');
+    // Detectar si estamos en una subcarpeta (ej: assets/operations/)
+    const isSubfolder = window.location.pathname.includes('/assets/operations/');
+    const pathPrefix = isSubfolder ? '../../' : '';
+
+    const clickSound = new Audio(pathPrefix + 'assets/sounds/basic-mouse-click-ui-sound.flac');
+    const hoverSound = new Audio(pathPrefix + 'assets/sounds/select_btn.wav');
 
     // Configurar volumen
     clickSound.volume = 0.3;
@@ -30,6 +34,8 @@
         // Mostrar solo si: es recarga O no está activado en esta sesión
         if (!isReload && audioActivated === 'true') {
             audioUnlocked = true;
+            // Asegurar que el evento se dispare para la música
+            window.dispatchEvent(new Event('audioUnlocked'));
             return; // No mostrar splash
         }
 

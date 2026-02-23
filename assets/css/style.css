@@ -21,6 +21,7 @@
 }
 
 :root {
+    /* Paleta de Colores Original */
     --color-black: #0D0D0D;
     --color-gray: #2E3236;
     --color-green: #3F4A3C;
@@ -28,8 +29,26 @@
     --color-sand-bright: #E0C895;
     --color-cyan: #00C8A8;
     --color-red: #B30000;
+
+    /* Variantes y Efectos */
+    --color-cyan-glow: rgba(0, 200, 168, 0.3);
+    --color-black-pure: #000000;
+    --color-gray-dark: #1a1c1e;
+
+    /* Tipografías */
     --font-primary: 'Rajdhani', sans-serif;
     --font-display: 'Orbitron', sans-serif;
+
+    /* Espaciado HUD */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+
+    /* Efectos Globales */
+    --glow-text: 0 0 10px var(--color-cyan-glow);
+    --glow-border: 0 0 15px var(--color-cyan-glow);
+    --transition-tactical: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 html {
@@ -702,29 +721,66 @@ ul {
 .hud-tl {
     top: 20px;
     left: 20px;
-    border-top: 2px solid rgba(0, 200, 168, 0.3);
-    border-left: 2px solid rgba(0, 200, 168, 0.3);
+    border-top: 2px solid var(--color-cyan);
+    border-left: 2px solid var(--color-cyan);
+    opacity: 0.3;
+    animation: hudPulse 4s infinite ease-in-out;
 }
 
 .hud-tr {
     top: 20px;
     right: 20px;
-    border-top: 2px solid rgba(0, 200, 168, 0.3);
-    border-right: 2px solid rgba(0, 200, 168, 0.3);
+    border-top: 2px solid var(--color-cyan);
+    border-right: 2px solid var(--color-cyan);
+    opacity: 0.3;
+    animation: hudPulse 4s infinite ease-in-out 1s;
 }
 
 .hud-bl {
     bottom: 20px;
     left: 20px;
-    border-bottom: 2px solid rgba(0, 200, 168, 0.3);
-    border-left: 2px solid rgba(0, 200, 168, 0.3);
+    border-bottom: 2px solid var(--color-cyan);
+    border-left: 2px solid var(--color-cyan);
+    opacity: 0.3;
+    animation: hudPulse 4s infinite ease-in-out 2s;
 }
 
 .hud-br {
     bottom: 20px;
     right: 20px;
-    border-bottom: 2px solid rgba(0, 200, 168, 0.3);
-    border-right: 2px solid rgba(0, 200, 168, 0.3);
+    border-bottom: 2px solid var(--color-cyan);
+    border-right: 2px solid var(--color-cyan);
+    opacity: 0.3;
+    animation: hudPulse 4s infinite ease-in-out 3s;
+}
+
+@keyframes hudPulse {
+
+    0%,
+    100% {
+        opacity: 0.2;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.6;
+        transform: scale(1.05);
+    }
+}
+
+/* EFECTO SCANLINE GLOBAL MUY SUTIL */
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.15;
 }
 
 /* ========================================
