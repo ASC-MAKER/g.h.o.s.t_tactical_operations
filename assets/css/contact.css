@@ -409,6 +409,109 @@
     font-size: 0.9rem;
 }
 
+/* ========================================
+   DISCORD AUTH — LOGIN BUTTON & USER PANEL
+   ======================================== */
+
+.discord-auth-section {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.discord-login-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: rgba(0, 200, 168, 0.1);
+    color: var(--color-cyan);
+    padding: 1rem 2.5rem;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border: 2px solid var(--color-cyan);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.discord-login-btn:hover {
+    background: rgba(0, 200, 168, 0.2);
+    box-shadow: 0 5px 20px rgba(0, 200, 168, 0.3);
+    transform: translateY(-2px);
+}
+
+.discord-login-btn .btn-lock {
+    font-size: 1.2rem;
+}
+
+.discord-user-panel {
+    display: none;
+    align-items: center;
+    gap: 1.5rem;
+    background: rgba(0, 200, 168, 0.08);
+    border: 1px solid var(--color-cyan);
+    padding: 1rem 2rem;
+}
+
+.user-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid var(--color-cyan);
+    object-fit: cover;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.user-label {
+    font-size: 0.7rem;
+    color: var(--color-cyan);
+    letter-spacing: 2px;
+    font-family: var(--font-display);
+}
+
+.user-name {
+    font-size: 1.1rem;
+    color: #fff;
+    font-weight: 700;
+    font-family: var(--font-primary);
+}
+
+.user-status {
+    font-size: 0.75rem;
+    color: var(--color-cyan);
+    letter-spacing: 1px;
+}
+
+.logout-btn {
+    background: rgba(179, 0, 0, 0.15);
+    border: 1px solid var(--color-red);
+    color: var(--color-red);
+    padding: 0.5rem 1.2rem;
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-left: auto;
+}
+
+.logout-btn:hover {
+    background: rgba(179, 0, 0, 0.3);
+    box-shadow: 0 0 10px rgba(179, 0, 0, 0.3);
+}
+
 @media (max-width: 768px) {
     .contact-hero h1 {
         font-size: 2rem;
@@ -453,5 +556,19 @@
 
     .faq-grid {
         grid-template-columns: 1fr;
+    }
+
+    .discord-user-panel {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .logout-btn {
+        margin-left: 0;
+    }
+
+    .discord-login-btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.85rem;
     }
 }
