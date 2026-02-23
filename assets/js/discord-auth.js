@@ -1,59 +1,101 @@
-// Discord Auth — Frontend login state management
-// Checks if the user is logged in and updates the UI accordingly.
-// This script should be loaded on pages where login state matters (e.g., contact.html).
+// Discord Auth & UI Integration
+// Checks login state and updates global nav widget + classified intel.
 
 (function () {
     'use strict';
 
     const AUTH_ME_URL = '/api/auth/me';
-    const LOGIN_URL = '/api/auth/login';
     const LOGOUT_URL = '/api/auth/logout';
 
-    // Check login state on page load
     document.addEventListener('DOMContentLoaded', async () => {
-        const loginBtn = document.getElementById('discord-login-btn');
-        const userPanel = document.getElementById('discord-user-panel');
+        // Elements for global nav widget
+        const navLoginBtn = document.getElementById('nav-login-btn');
+        const navUserPanel = document.getElementById('nav-user-panel');
+        const navAvatar = document.getElementById('nav-user-avatar');
+        const navName = document.getElementById('nav-user-name');
+        const navLogoutBtn = document.getElementById('nav-logout-btn');
 
-        if (!loginBtn && !userPanel) return; // Not on a page with auth elements
+        // Elements for legacy contact page widget (if it exists)
+        const legacyLoginBtn = document.getElementById('discord-login-btn');
+        const legacyUserPanel = document.getElementById('discord-user-panel');
+
+        // Elements for personalized hero greeting
+        const heroGreeting = document.getElementById('hero-personal-greeting');
+
+        // Classified Intel elements
+        const classifiedSections = document.querySelectorAll('.classified-intel');
 
         try {
             const response = await fetch(AUTH_ME_URL, { credentials: 'include' });
             const data = await response.json();
 
             if (data.logged_in && data.user) {
-                // Show user panel, hide login button
-                if (loginBtn) loginBtn.style.display = 'none';
-                if (userPanel) {
-                    userPanel.style.display = 'flex';
+                const user = data.user;
 
-                    const avatar = userPanel.querySelector('.user-avatar');
-                    const username = userPanel.querySelector('.user-name');
-                    const logoutBtn = userPanel.querySelector('.logout-btn');
-
-                    if (avatar && data.user.avatar_url) {
-                        avatar.src = data.user.avatar_url;
-                        avatar.alt = data.user.discord_username;
+                // 1. Update Global Nav Widget
+                if (navLoginBtn) navLoginBtn.style.display = 'none';
+                if (navUserPanel) {
+                    navUserPanel.style.display = 'flex';
+                    if (navAvatar && user.avatar_url) {
+                        navAvatar.src = user.avatar_url;
+                        navAvatar.alt = user.discord_username;
                     }
-                    if (username) {
-                        username.textContent = data.user.discord_username;
-                    }
-                    if (logoutBtn) {
-                        logoutBtn.addEventListener('click', (e) => {
+                    if (navName) navName.textContent = user.discord_username;
+                    if (navLogoutBtn) {
+                        navLogoutBtn.addEventListener('click', (e) => {
                             e.preventDefault();
                             window.location.href = LOGOUT_URL;
                         });
                     }
                 }
+
+                // 2. Update Legacy Contact Widget
+                if (legacyLoginBtn) legacyLoginBtn.style.display = 'none';
+                if (legacyUserPanel) {
+                    legacyUserPanel.style.display = 'flex';
+                    const legAvatar = legacyUserPanel.querySelector('.user-avatar');
+                    const legName = legacyUserPanel.querySelector('.user-name');
+                    const legLogout = legacyUserPanel.querySelector('.logout-btn');
+
+                    if (legAvatar && user.avatar_url) legAvatar.src = user.avatar_url;
+                    if (legName) legName.textContent = user.discord_username;
+                    if (legLogout) {
+                        legLogout.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            window.location.href = LOGOUT_URL;
+                        });
+                    }
+                }
+
+                // 3. Update Hero Greeting (index.html)
+                if (heroGreeting) {
+                    heroGreeting.textContent = `// CONEXIÓN ESTABLECIDA: OPERATIVO ${user.discord_username.toUpperCase()} //`;
+                    heroGreeting.style.color = 'var(--color-cyan)';
+                }
+
+                // 4. Unlock Classified Intel
+                classifiedSections.forEach(section => {
+                    section.classList.add('unlocked');
+                    // Add click event to unlocked items if they have interactive content
+                });
+
             } else {
-                // Show login button, hide user panel
-                if (loginBtn) loginBtn.style.display = 'inline-flex';
-                if (userPanel) userPanel.style.display = 'none';
+                // Not logged in state
+                if (navLoginBtn) navLoginBtn.style.display = 'flex';
+                if (navUserPanel) navUserPanel.style.display = 'none';
+
+                if (legacyLoginBtn) legacyLoginBtn.style.display = 'inline-flex';
+                if (legacyUserPanel) legacyUserPanel.style.display = 'none';
+
+                if (heroGreeting) {
+                    heroGreeting.textContent = '// ACCESO PÚBLICO - IDENTIFICACIÓN REQUERIDA PARA INTEL //';
+                }
             }
         } catch (err) {
             console.error('Auth check failed:', err);
-            // On error, show login button as fallback
-            if (loginBtn) loginBtn.style.display = 'inline-flex';
-            if (userPanel) userPanel.style.display = 'none';
+            // On error, show login buttons as fallback
+            if (navLoginBtn) navLoginBtn.style.display = 'flex';
+            if (navUserPanel) navUserPanel.style.display = 'none';
         }
     });
 })();
