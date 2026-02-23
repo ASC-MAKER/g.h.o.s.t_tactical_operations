@@ -145,6 +145,68 @@ ul {
     display: flex;
     gap: 1rem;
     flex-wrap: nowrap;
+    transition: var(--transition-tactical);
+}
+
+.nav-toggle {
+    display: none;
+    background: rgba(0, 200, 168, 0.1);
+    border: 1px solid var(--color-cyan-glow);
+    color: var(--color-cyan);
+    padding: 0.5rem;
+    cursor: pointer;
+    border-radius: 4px;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-tactical);
+}
+
+.nav-toggle:hover {
+    background: rgba(0, 200, 168, 0.2);
+    box-shadow: var(--glow-border);
+}
+
+.nav-toggle-icon {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--color-cyan);
+    position: relative;
+    transition: var(--transition-tactical);
+}
+
+.nav-toggle-icon::before,
+.nav-toggle-icon::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--color-cyan);
+    left: 0;
+    transition: var(--transition-tactical);
+}
+
+.nav-toggle-icon::before {
+    top: -8px;
+}
+
+.nav-toggle-icon::after {
+    bottom: -8px;
+}
+
+/* Estado activo del toggle */
+.nav-toggle.active .nav-toggle-icon {
+    background: transparent;
+}
+
+.nav-toggle.active .nav-toggle-icon::before {
+    transform: rotate(45deg);
+    top: 0;
+}
+
+.nav-toggle.active .nav-toggle-icon::after {
+    transform: rotate(-45deg);
+    bottom: 0;
 }
 
 .nav-menu li a {
@@ -156,6 +218,55 @@ ul {
     border: 1px solid transparent;
     position: relative;
     white-space: nowrap;
+}
+
+@media (max-width: 1200px) {
+    .nav-container {
+        padding: 0.8rem 1rem;
+    }
+
+    .brand-subtitle {
+        display: none;
+    }
+
+    .nav-menu {
+        gap: 0.5rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    .nav-toggle {
+        display: flex;
+        z-index: 1002;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100vh;
+        background: rgba(13, 13, 13, 0.98);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        z-index: 1001;
+        -webkit-backdrop-filter: blur(15px);
+        backdrop-filter: blur(15px);
+        border-left: 1px solid var(--color-cyan);
+        padding: 2rem;
+    }
+
+    .nav-menu.active {
+        right: 0;
+    }
+
+    .nav-menu li a {
+        font-size: 1.2rem;
+        letter-spacing: 3px;
+        padding: 1rem;
+    }
 }
 
 .nav-menu li a::before {
