@@ -102,7 +102,36 @@ module.exports = async function handler(req, res) {
             return res.status(500).json({ error: 'Failed to save user data' });
         }
 
-        // 5. Revoke Discord access token immediately (we don't need it anymore)
+        // 5. Asignar rol "Verificado" en el servidor de Discord
+        const botToken = process.env.DISCORD_BOT_TOKEN;
+        const guildId = process.env.DISCORD_GUILD_ID;
+        const roleId = process.env.DISCORD_VERIFIED_ROLE_ID;
+
+        if (botToken && guildId && roleId && userData.id) {
+            try {
+                const addRoleResponse = await fetch(
+                    `https://discord.com/api/v10/guilds/${guildId}/members/${userData.id}/roles/${roleId}`,
+                    {
+                        method: 'PUT',
+                        headers: {
+                            'Authorization': `Bot ${botToken}`,
+                            'Content-Type': 'application/json',
+                            'X-Audit-Log-Reason': 'Verificación G.H.O.S.T Web Oauth2'
+                        }
+                    }
+                );
+
+                if (!addRoleResponse.ok && addRoleResponse.status !== 204) {
+                    console.error('Error al asignar rol en Discord:', await addRoleResponse.text());
+                } else {
+                    console.log(`Rol asignado al usuario ${userData.id}`);
+                }
+            } catch (roleErr) {
+                console.error('Excepción al asignar rol:', roleErr);
+            }
+        }
+
+        // 6. Revoke Discord access token immediately (we don't need it anymore)
         fetch('https://discord.com/api/oauth2/token/revoke', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -113,7 +142,7 @@ module.exports = async function handler(req, res) {
             }),
         }).catch(() => { /* best-effort revoke */ });
 
-        // 6. Create a signed session token (HMAC with client secret)
+        // 7. Create a signed session token (HMAC with client secret)
         const crypto = require('crypto');
         const sessionPayload = `${userData.id}:${Date.now()}`;
         const signature = crypto
