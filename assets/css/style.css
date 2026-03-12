@@ -22,13 +22,13 @@
 
 :root {
     /* Paleta de Colores Original */
-    --color-black: #0D0D0D;
-    --color-gray: #2E3236;
-    --color-green: #3F4A3C;
-    --color-sand: #C2A878;
-    --color-sand-bright: #E0C895;
-    --color-cyan: #00C8A8;
-    --color-red: #B30000;
+    --color-black: #0d0d0d;
+    --color-gray: #2e3236;
+    --color-green: #3f4a3c;
+    --color-sand: #c2a878;
+    --color-sand-bright: #e0c895;
+    --color-cyan: #00c8a8;
+    --color-red: #b30000;
 
     /* Variantes y Efectos */
     --color-cyan-glow: rgba(0, 200, 168, 0.3);
@@ -64,8 +64,8 @@ body {
 }
 
 /* REDUCCIÓN DE CONTENIDO GLOBAL - 0% MÁS PEQUEÑO */
-body>*:not(nav):not(footer):not(script):not(.hud-overlay):not(#ghost-cursor-container) {
-    zoom: 1.0;
+body > *:not(nav):not(footer):not(script):not(.hud-overlay):not(#ghost-cursor-container) {
+    zoom: 1;
 }
 
 /* Asegurar el ancho completo en elementos con zoom para evitar problemas de alineación */
@@ -75,7 +75,6 @@ section,
 .hero-section {
     width: 100%;
 }
-
 
 a {
     text-decoration: none;
@@ -386,7 +385,6 @@ ul {
 }
 
 @keyframes pulse {
-
     0%,
     100% {
         opacity: 1;
@@ -409,7 +407,9 @@ ul {
     padding: 1.5rem;
     width: 380px;
     aspect-ratio: 19 / 9;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 200, 168, 0.2);
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.8),
+        0 0 30px rgba(0, 200, 168, 0.2);
     opacity: 0;
     visibility: hidden;
     transform: translateY(-10px);
@@ -601,7 +601,13 @@ ul {
     position: relative;
     background:
         linear-gradient(135deg, rgba(13, 13, 13, 0.9) 0%, rgba(46, 50, 54, 0.7) 100%),
-        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 200, 168, 0.03) 2px, rgba(0, 200, 168, 0.03) 4px);
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 200, 168, 0.03) 2px,
+            rgba(0, 200, 168, 0.03) 4px
+        );
     padding: 8rem 2rem 4rem;
 }
 
@@ -776,8 +782,20 @@ ul {
     width: 100%;
     height: 100%;
     background-image:
-        repeating-linear-gradient(0deg, transparent, transparent 9px, rgba(0, 200, 168, 0.1) 9px, rgba(0, 200, 168, 0.1) 10px),
-        repeating-linear-gradient(90deg, transparent, transparent 9px, rgba(0, 200, 168, 0.1) 9px, rgba(0, 200, 168, 0.1) 10px);
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 9px,
+            rgba(0, 200, 168, 0.1) 9px,
+            rgba(0, 200, 168, 0.1) 10px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 9px,
+            rgba(0, 200, 168, 0.1) 9px,
+            rgba(0, 200, 168, 0.1) 10px
+        );
     pointer-events: none;
 }
 
@@ -917,7 +935,6 @@ ul {
 }
 
 @keyframes hudPulse {
-
     0%,
     100% {
         opacity: 0.2;
@@ -932,14 +949,18 @@ ul {
 
 /* EFECTO SCANLINE GLOBAL MUY SUTIL */
 body::after {
-    content: "";
+    content: '';
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
-    background-size: 100% 2px, 3px 100%;
+    background:
+        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%),
+        linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+    background-size:
+        100% 2px,
+        3px 100%;
     pointer-events: none;
     z-index: 9999;
     opacity: 0.15;
@@ -971,8 +992,20 @@ body::after {
     width: 100%;
     height: 100%;
     background-image:
-        repeating-linear-gradient(0deg, transparent, transparent 19px, rgba(0, 200, 168, 0.05) 19px, rgba(0, 200, 168, 0.05) 20px),
-        repeating-linear-gradient(90deg, transparent, transparent 19px, rgba(0, 200, 168, 0.05) 19px, rgba(0, 200, 168, 0.05) 20px);
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 19px,
+            rgba(0, 200, 168, 0.05) 19px,
+            rgba(0, 200, 168, 0.05) 20px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 19px,
+            rgba(0, 200, 168, 0.05) 19px,
+            rgba(0, 200, 168, 0.05) 20px
+        );
     pointer-events: none;
 }
 
@@ -1690,14 +1723,6 @@ body::after {
     margin-left: auto;
     display: flex;
     align-items: center;
-    /* reserve enough room for login or user panel to avoid shifts */
-    min-width: 210px;
-    height: 2.5rem;
-}
-
-/* child elements inherit height of the widget for consistency */
-.nav-auth-widget > * {
-    height: 100%;
 }
 
 .nav-login-btn {
@@ -1706,8 +1731,7 @@ body::after {
     gap: 0.5rem;
     background: rgba(0, 200, 168, 0.1);
     color: var(--color-cyan);
-    /* vertical padding removed; fixed height handles sizing */
-    padding: 0 1rem;
+    padding: 0.5rem 1rem;
     font-family: var(--font-display);
     font-size: 0.8rem;
     font-weight: 700;
@@ -1729,7 +1753,7 @@ body::after {
     gap: 0.8rem;
     background: rgba(0, 200, 168, 0.05);
     border: 1px solid rgba(0, 200, 168, 0.5);
-    padding: 0 0.8rem;
+    padding: 0.3rem 0.8rem;
     border-radius: 2px;
 }
 
@@ -1781,23 +1805,6 @@ body::after {
     transform: scale(1.1);
 }
 
-/* reserve vertical space for dynamic hero greeting text */
-.hero-greeting {
-    min-height: 2.4em; /* roughly two lines of text */
-    line-height: 1.2;
-}
-
-/* placeholder container for music icon; hidden until script activates */
-.music-icon-container {
-    width: 2.5rem;
-    height: 2.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Classified Intel System */
-
 /* Classified Intel System */
 .classified-intel {
     position: relative;
@@ -1805,8 +1812,6 @@ body::after {
     border: 1px solid var(--color-red);
     transition: var(--transition-tactical);
     margin: 2rem 0;
-    /* ensure height stays constant when blur is toggled */
-    min-height: 12rem;
 }
 
 .classified-intel.unlocked {
@@ -1816,6 +1821,7 @@ body::after {
 .classified-content {
     filter: blur(8px) grayscale(100%);
     opacity: 0.4;
+    -webkit-user-select: none;
     user-select: none;
     pointer-events: none;
     transition: all 0.8s ease;
@@ -1826,6 +1832,7 @@ body::after {
 .classified-intel.unlocked .classified-content {
     filter: blur(0) grayscale(0);
     opacity: 1;
+    -webkit-user-select: auto;
     user-select: auto;
     pointer-events: auto;
     background: rgba(0, 200, 168, 0.05);
@@ -1841,7 +1848,13 @@ body::after {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: repeating-linear-gradient(45deg, rgba(13, 13, 13, 0.8), rgba(13, 13, 13, 0.8) 10px, rgba(179, 0, 0, 0.1) 10px, rgba(179, 0, 0, 0.1) 20px);
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(13, 13, 13, 0.8),
+        rgba(13, 13, 13, 0.8) 10px,
+        rgba(179, 0, 0, 0.1) 10px,
+        rgba(179, 0, 0, 0.1) 20px
+    );
     z-index: 10;
     transition: opacity 0.5s ease;
 }
@@ -1975,22 +1988,42 @@ body::after {
     animation: toast-progress 5s linear forwards;
 }
 
-.ghost-toast.warning .ghost-toast-progress { background: var(--color-sand); }
-.ghost-toast.error .ghost-toast-progress { background: var(--color-red); }
+.ghost-toast.warning .ghost-toast-progress {
+    background: var(--color-sand);
+}
+.ghost-toast.error .ghost-toast-progress {
+    background: var(--color-red);
+}
 
 @keyframes toast-slide-in {
-    from { transform: translateX(120%); opacity: 0; }
-    to { transform: translateX(0); opacity: 1; }
+    from {
+        transform: translateX(120%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
 }
 
 @keyframes toast-slide-out {
-    from { transform: translateX(0); opacity: 1; }
-    to { transform: translateX(120%); opacity: 0; }
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(120%);
+        opacity: 0;
+    }
 }
 
 @keyframes toast-progress {
-    from { width: 100%; }
-    to { width: 0%; }
+    from {
+        width: 100%;
+    }
+    to {
+        width: 0%;
+    }
 }
 
 @media (max-width: 768px) {

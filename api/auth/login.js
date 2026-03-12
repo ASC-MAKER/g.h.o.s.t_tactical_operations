@@ -3,12 +3,12 @@
 
 module.exports = function handler(req, res) {
     if (req.method !== 'GET') {
-        return res.status(405).json({ error: 'Method not allowed' });
+        return res.status(405).json({error: 'Method not allowed'});
     }
 
     const clientId = process.env.DISCORD_CLIENT_ID;
     if (!clientId) {
-        return res.status(500).json({ error: 'DISCORD_CLIENT_ID not configured' });
+        return res.status(500).json({error: 'DISCORD_CLIENT_ID not configured'});
     }
 
     // Determine redirect URI based on host
@@ -27,6 +27,6 @@ module.exports = function handler(req, res) {
 
     const discordAuthUrl = `https://discord.com/api/oauth2/authorize?client_id=${clientId}&redirect_uri=${redirectUri}&response_type=code&scope=${scope}&state=${state}`;
 
-    res.writeHead(302, { Location: discordAuthUrl });
+    res.writeHead(302, {Location: discordAuthUrl});
     res.end();
 };

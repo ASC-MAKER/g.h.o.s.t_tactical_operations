@@ -1,594 +1,502 @@
 <!doctype html>
 
 <html lang="es">
-	<head>
-		<meta charset="UTF-8" />
+    <head>
+        <meta charset="UTF-8" />
 
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-		<title>G.H.O.S.T. | Inicio</title>
+        <title>G.H.O.S.T. | Inicio</title>
 
-		<!-- SEO y Metatags -->
+        <!-- SEO y Metatags -->
 
-		<meta
-			name="description"
-			content="G.H.O.S.T. Tactical Operations - Unidad de simulación militar y roleplay táctico. Operaciones especiales, comunidad y estrategia."
-		/>
+        <meta
+            name="description"
+            content="G.H.O.S.T. Tactical Operations - Unidad de simulación militar y roleplay táctico. Operaciones especiales, comunidad y estrategia."
+        />
 
-		<meta
-			name="keywords"
-			content="ghost, tactical, operations, military, simulation, roleplay, community"
-		/>
+        <meta name="keywords" content="ghost, tactical, operations, military, simulation, roleplay, community" />
 
-		<meta name="author" content="G.H.O.S.T. Tactical Operations" />
+        <meta name="author" content="G.H.O.S.T. Tactical Operations" />
 
-		<meta name="theme-color" content="#0a0a0a" />
+        <meta name="theme-color" content="#0a0a0a" />
 
-		<link rel="canonical" href="https://ghost-tactical.vercel.app/" />
+        <link rel="canonical" href="https://ghost-tactical.vercel.app/" />
 
-		<!-- Open Graph / Redes Sociales -->
+        <!-- Open Graph / Redes Sociales -->
 
-		<meta property="og:type" content="website" />
+        <meta property="og:type" content="website" />
 
-		<meta property="og:url" content="https://ghost-tactical.vercel.app/" />
+        <meta property="og:url" content="https://ghost-tactical.vercel.app/" />
 
-		<meta property="og:title" content="G.H.O.S.T. | Tactical Operations" />
+        <meta property="og:title" content="G.H.O.S.T. | Tactical Operations" />
 
-		<meta
-			property="og:description"
-			content="Únete a G.H.O.S.T., una unidad de élite en simulación militar y roleplay táctico."
-		/>
-
-		<meta
-			property="og:image"
-			content="https://ghost-tactical.vercel.app/GHOST_Logo_v4.webp"
-		/>
-
-		<!-- Twitter -->
-
-		<meta property="twitter:card" content="summary_large_image" />
-
-		<meta
-			property="twitter:url"
-			content="https://ghost-tactical.vercel.app/"
-		/>
-
-		<meta
-			property="twitter:title"
-			content="G.H.O.S.T. | Tactical Operations"
-		/>
-
-		<meta
-			property="twitter:description"
-			content="Únete a G.H.O.S.T., una unidad de élite en simulación militar y roleplay táctico."
-		/>
-
-		<meta
-			property="twitter:image"
-			content="https://ghost-tactical.vercel.app/GHOST_Logo_v4.webp"
-		/>
-
-		<link rel="icon" type="image/png" href="/GHOST_Logo_v4.webp" />
-		<link rel="stylesheet" href="assets/css/style.css" />
-		<link rel="stylesheet" href="assets/css/index.css" />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			rel="preload"
-			as="style"
-			href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;900&display=optional"
-		/>
-		<link
-			href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;900&display=optional"
-			rel="stylesheet"
-		/>
-	</head>
-
-	<body class="compact-layout">
-		<!-- NAVEGACIÓN -->
-
-		<nav class="tactical-nav">
-			<div class="nav-container">
-				<div class="nav-brand">
-					<span class="brand-icon">◆</span>
-
-					<span class="brand-text">G.H.O.S.T.</span>
-
-					<span class="brand-subtitle">TACTICAL OPERATIONS</span>
-				</div>
-
-				<button class="nav-toggle" aria-label="Abrir menú">
-					<span class="nav-toggle-icon"></span>
-				</button>
-
-				<div id="music-icon-placeholder" class="music-icon-container" style="display:none;"></div>
-				<ul class="nav-menu">
-					<li><a href="index.html" class="active">INICIO</a></li>
-
-					<li><a href="about.html">ACERCA DE</a></li>
-
-					<li><a href="operatives.html">OPERATIVOS</a></li>
-
-					<li><a href="operations.html">OPERACIONES</a></li>
-
-					<li><a href="equipment.html">EQUIPAMIENTO</a></li>
-
-					<li><a href="protocols.html">PROTOCOLOS</a></li>
-
-					<li><a href="contact.html">CONTACTO</a></li>
-				</ul>
-				<!-- Global Nav Auth Widget -->
-				<div class="nav-auth-widget">
-					<a
-						href="/api/auth/login"
-						id="nav-login-btn"
-						class="nav-login-btn"
-					>
-						<span class="icon">🔐</span> ACCESO
-					</a>
-					<div id="nav-user-panel" class="nav-user-panel">
-						<img
-							id="nav-user-avatar"
-							class="nav-user-avatar"
-							src=""
-							alt="Avatar"
-						/>
-						<div class="nav-user-info">
-							<span class="nav-user-role">OPERATIVO</span>
-							<span
-								id="nav-user-name"
-								class="nav-user-name"
-							></span>
-						</div>
-						<button
-							id="nav-logout-btn"
-							class="nav-logout-btn"
-							title="Cerrar sesión"
-						>
-							⏏
-						</button>
-					</div>
-				</div>
-			</div>
-		</nav>
-
-		<!-- SECCIÓN HERO -->
-
-		<section class="hero-section">
-			<div class="hero-overlay"></div>
-
-			<div class="hero-content">
-				<div class="tactical-frame">
-					<div class="corner-tl"></div>
-
-					<div class="corner-tr"></div>
-
-					<div class="corner-bl"></div>
-
-					<div class="corner-br"></div>
-
-					<div class="logo-container">
-						<div class="logo-badge">
-							<div class="logo-inner">
-								<span class="logo-text">G.H.O.S.T.</span>
-							</div>
-						</div>
-
-						<div class="logo-lines"></div>
-					</div>
-
-					<h1 class="tactical-title">
-						<span class="title-line"></span>
-
-						GRUPO DE HOSTIGAMIENTO Y<br />
-
-						OPERACIONES DE SABOTAJE TÁCTICO
-
-						<span class="title-line"></span>
-					</h1>
-
-					<div class="mission-statement">
-						<div class="statement-label">// LEMA OPERATIVO</div>
+        <meta
+            property="og:description"
+            content="Únete a G.H.O.S.T., una unidad de élite en simulación militar y roleplay táctico."
+        />
 
-						<p class="statement-text">
-							"La tiniebla prueba tu paciencia, la luz enseña tu
-							propósito."
-						</p>
-
-						<div class="statement-grid"></div>
-					</div>
-
-					<div class="unit-description">
-						<div class="desc-header">
-							<span class="desc-tag">[CLASIFICADO]</span>
-
-							<span class="desc-status">● ACTIVO</span>
-						</div>
-
-						<p>
-							G.H.O.S.T. es una unidad contratista militar de
-							élite especializada en operaciones encubiertas de
-							alto riesgo. Nuestra misión: hostigamiento
-							estratégico, sabotaje táctico e infiltración
-							profunda en territorio hostil. Sin banderas, sin
-							lealtades políticas, solo resultados.
-						</p>
-					</div>
-
-					<a
-						href="https://discord.com/"
-						class="btn-discord"
-						target="_blank"
-						rel="noopener"
-					>
-						<span class="btn-icon">▶</span>
-
-						ACCEDER AL DISCORD
+        <meta property="og:image" content="https://ghost-tactical.vercel.app/GHOST_Logo_v4.webp" />
 
-						<span class="btn-scanline"></span>
-					</a>
-				</div>
-			</div>
-
-			<div class="hud-overlay">
-				<div class="hud-corner hud-tl"></div>
-
-				<div class="hud-corner hud-tr"></div>
-
-				<div class="hud-corner hud-bl"></div>
-
-				<div class="hud-corner hud-br"></div>
-			</div>
-		</section>
+        <!-- Twitter -->
 
-		<!-- BANNER TÁCTICO -->
-
-		<section class="tactical-banner">
-			<div class="banner-container">
-				<div class="banner-grid"></div>
-
-				<div class="banner-content">
-					<div class="banner-item">
-						<div class="banner-icon">⬢</div>
-
-						<div class="banner-text">
-							<span class="banner-label"
-								>MISIONES COMPLETADAS</span
-							>
-
-							<span class="banner-value">247+</span>
-						</div>
-					</div>
-
-					<div class="banner-divider"></div>
+        <meta property="twitter:card" content="summary_large_image" />
 
-					<div class="banner-item">
-						<div class="banner-icon">◆</div>
+        <meta property="twitter:url" content="https://ghost-tactical.vercel.app/" />
 
-						<div class="banner-text">
-							<span class="banner-label">OPERATIVOS ACTIVOS</span>
-
-							<span class="banner-value">32</span>
-						</div>
-					</div>
-
-					<div class="banner-divider"></div>
-
-					<div class="banner-item">
-						<div class="banner-icon">▲</div>
-
-						<div class="banner-text">
-							<span class="banner-label">TASA DE ÉXITO</span>
-
-							<span class="banner-value">98.7%</span>
-						</div>
-					</div>
-
-					<div class="banner-divider"></div>
-
-					<div class="banner-item">
-						<div class="banner-icon">●</div>
-
-						<div class="banner-text">
-							<span class="banner-label">ESTADO OPERATIVO</span>
-
-							<span class="banner-value status-active"
-								>ACTIVO</span
-							>
-						</div>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<!-- ÚLTIMAS OPERACIONES -->
-
-		<section class="operations-section">
-			<div class="section-container">
-				<div class="section-header">
-					<h2 class="section-title">
-						<span class="title-bracket">[</span>
-
-						ÚLTIMAS OPERACIONES
-
-						<span class="title-bracket">]</span>
-					</h2>
-
-					<div class="section-line"></div>
-
-					<p class="section-subtitle">
-						// ARCHIVO DE MISIONES RECIENTES
-					</p>
-				</div>
-
-				<div class="operations-grid">
-					<!-- OPERACIÓN 1 -->
-
-					<a
-						href="assets/operations/op-noche-roja.html"
-						class="operation-card"
-					>
-						<div class="card-stamp">CONFIDENCIAL</div>
-
-						<div class="card-header">
-							<span class="card-code">OP-2025-12-D</span>
-
-							<span class="card-status status-success"
-								>COMPLETADA</span
-							>
-						</div>
-
-						<h3 class="card-title">OPERACIÓN NOCHE ROJA</h3>
-
-						<div class="card-details">
-							<div class="detail-item">
-								<span class="detail-label">TIPO:</span>
-
-								<span class="detail-value"
-									>Infiltración / Sabotaje</span
-								>
-							</div>
-
-							<div class="detail-item">
-								<span class="detail-label">ZONA:</span>
-
-								<span class="detail-value"
-									>SECTOR URBANO 7-ALPHA</span
-								>
-							</div>
-
-							<div class="detail-item">
-								<span class="detail-label">DURACIÓN:</span>
-
-								<span class="detail-value">5.5 horas</span>
-							</div>
-						</div>
-
-						<p class="card-description">
-							Infiltración y neutralización de infraestructura
-							crítica enemiga. Sabotaje de sistemas de
-							comunicación principal sin explosivos ruidosos.
-							Todos los operativos retornaron sin bajas.
-						</p>
-
-						<div class="card-footer">
-							<span class="footer-tag">31.12.2025</span>
-
-							<span class="footer-participants"
-								>8 OPERATIVOS</span
-							>
-						</div>
-					</a>
-
-					<!-- OPERACIÓN 2 -->
-
-					<a
-						href="assets/operations/op-viento-helado.html"
-						class="operation-card"
-					>
-						<div class="card-stamp restricted">RESTRINGIDO</div>
-
-						<div class="card-header">
-							<span class="card-code">OP-2025-11-F</span>
-
-							<span class="card-status status-success"
-								>COMPLETADA</span
-							>
-						</div>
-
-						<h3 class="card-title">OPERACIÓN VIENTO HELADO</h3>
-
-						<div class="card-details">
-							<div class="detail-item">
-								<span class="detail-label">TIPO:</span>
-
-								<span class="detail-value"
-									>Reconocimiento Profundo</span
-								>
-							</div>
-
-							<div class="detail-item">
-								<span class="detail-label">ZONA:</span>
-
-								<span class="detail-value"
-									>REGIÓN RURAL - SIERRA NORTE</span
-								>
-							</div>
-
-							<div class="detail-item">
-								<span class="detail-label">DURACIÓN:</span>
-
-								<span class="detail-value">68 horas</span>
-							</div>
-						</div>
-
-						<p class="card-description">
-							Reconocimiento de área hostil con obtención de
-							inteligencia crítica. Extracción de HVT sin alertar
-							fuerzas enemigas. Misión completada sin bajas.
-						</p>
-
-						<div class="card-footer">
-							<span class="footer-tag">18.11.2025</span>
-
-							<span class="footer-participants"
-								>6 OPERATIVOS</span
-							>
-						</div>
-					</a>
-
-					<!-- OPERACIÓN 3 -->
-
-					<a
-						href="assets/operations/op-espectro-gris.html"
-						class="operation-card"
-					>
-						<div class="card-stamp secret">SECRETO</div>
-
-						<div class="card-header">
-							<span class="card-code">OP-2025-10-K</span>
-
-							<span class="card-status status-success"
-								>COMPLETADA</span
-							>
-						</div>
-
-						<h3 class="card-title">OPERACIÓN ESPECTRO GRIS</h3>
-
-						<div class="card-details">
-							<div class="detail-item">
-								<span class="detail-label">TIPO:</span>
-
-								<span class="detail-value"
-									>Sabotaje Logístico</span
-								>
-							</div>
-
-							<div class="detail-item">
-								<span class="detail-label">ZONA:</span>
-
-								<span class="detail-value"
-									>█████ [CLASIFICADO]</span
-								>
-							</div>
-
-							<div class="detail-item">
-								<span class="detail-label">DURACIÓN:</span>
-
-								<span class="detail-value">12 días</span>
-							</div>
-						</div>
-
-						<p class="card-description">
-							Sabotaje coordinado de cadena logística enemiga. 7
-							puntos críticos neutralizados sin detección.
-							Operaciones enemigas paralizadas durante 18 días.
-						</p>
-
-						<div class="card-footer">
-							<span class="footer-tag">05.10.2025</span>
-
-							<span class="footer-participants"
-								>10 OPERATIVOS</span
-							>
-						</div>
-					</a>
-				</div>
-
-				<div class="operations-cta">
-					<a href="operations.html" class="btn-secondary">
-						VER TODAS LAS OPERACIONES
-
-						<span class="btn-arrow">→</span>
-					</a>
-				</div>
-			</div>
-		</section>
-
-		<!-- PIE DE PÁGINA -->
-
-		<footer class="tactical-footer">
-			<div class="footer-container">
-				<div class="footer-grid">
-					<div class="footer-section">
-						<h4 class="footer-title">G.H.O.S.T.</h4>
-
-						<p class="footer-text">
-							Grupo de Hostigamiento y Operaciones de Sabotaje
-							Táctico. Unidad contratista de élite.
-						</p>
-					</div>
-
-					<div class="footer-section">
-						<h4 class="footer-title">NAVEGACIÓN</h4>
-
-						<ul class="footer-links">
-							<li><a href="about.html">Acerca de</a></li>
-
-							<li><a href="operatives.html">Operativos</a></li>
-
-							<li><a href="operations.html">Operaciones</a></li>
-
-							<li><a href="equipment.html">Equipamiento</a></li>
-						</ul>
-					</div>
-
-					<div class="footer-section">
-						<h4 class="footer-title">RECURSOS</h4>
-
-						<ul class="footer-links">
-							<li><a href="protocols.html">Protocolos</a></li>
-
-							<li><a href="contact.html">Contacto</a></li>
-
-							<li><a href="https://discord.com/">Discord</a></li>
-						</ul>
-					</div>
-
-					<div class="footer-section">
-						<h4 class="footer-title">AVISO LEGAL</h4>
-
-						<p class="footer-text footer-disclaimer">
-							Esta es una comunidad de roleplay ficticia. Ninguna
-							operación o actividad es real.
-						</p>
-					</div>
-				</div>
-
-				<div class="footer-bottom">
-					<p class="footer-copyright">
-						© 2025 G.H.O.S.T. TACTICAL OPERATIONS | TODOS LOS
-						DERECHOS RESERVADOS
-					</p>
-
-					<div class="footer-badge">
-						<span class="badge-text">UNIDAD FICTICIA</span>
-
-						<span class="badge-icon">◆</span>
-					</div>
-				</div>
-			</div>
-		</footer>
-
-		<script src="assets/js/sound-effects.js"></script>
-
-		<script src="assets/js/music-player.js"></script>
-
-		<script src="assets/js/cursor-glow.js"></script>
-
-		<script src="assets/js/smart-nav.js"></script>
-		<script src="assets/js/discord-auth.js"></script>
-
-		<script>
-			window.si =
-				window.si ||
-				function () {
-					(window.siq = window.siq || []).push(arguments);
-				};
-		</script>
-
-		<script defer src="/_vercel/speed-insights/script.js"></script>
-
-		<script defer src="/_vercel/insights/script.js"></script>
-	</body>
+        <meta property="twitter:title" content="G.H.O.S.T. | Tactical Operations" />
+
+        <meta
+            property="twitter:description"
+            content="Únete a G.H.O.S.T., una unidad de élite en simulación militar y roleplay táctico."
+        />
+
+        <meta property="twitter:image" content="https://ghost-tactical.vercel.app/GHOST_Logo_v4.webp" />
+
+        <link rel="icon" type="image/png" href="/GHOST_Logo_v4.webp" />
+        <link rel="stylesheet" href="assets/css/style.css" />
+        <link rel="stylesheet" href="assets/css/index.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            rel="preload"
+            as="style"
+            href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;900&display=optional"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;900&display=optional"
+            rel="stylesheet"
+        />
+    </head>
+
+    <body class="compact-layout">
+        <!-- NAVEGACIÓN -->
+
+        <nav class="tactical-nav">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <span class="brand-icon">◆</span>
+
+                    <span class="brand-text">G.H.O.S.T.</span>
+
+                    <span class="brand-subtitle">TACTICAL OPERATIONS</span>
+                </div>
+
+                <button class="nav-toggle" aria-label="Abrir menú">
+                    <span class="nav-toggle-icon"></span>
+                </button>
+
+                <div id="music-icon-placeholder" class="music-icon-container" style="display: none"></div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active">INICIO</a></li>
+
+                    <li><a href="about.html">ACERCA DE</a></li>
+
+                    <li><a href="operatives.html">OPERATIVOS</a></li>
+
+                    <li><a href="operations.html">OPERACIONES</a></li>
+
+                    <li><a href="equipment.html">EQUIPAMIENTO</a></li>
+
+                    <li><a href="protocols.html">PROTOCOLOS</a></li>
+
+                    <li><a href="contact.html">CONTACTO</a></li>
+                </ul>
+                <!-- Global Nav Auth Widget -->
+                <div class="nav-auth-widget">
+                    <a href="/api/auth/login" id="nav-login-btn" class="nav-login-btn">
+                        <span class="icon">🔐</span> ACCESO
+                    </a>
+                    <div id="nav-user-panel" class="nav-user-panel">
+                        <img id="nav-user-avatar" class="nav-user-avatar" src="" alt="Avatar" />
+                        <div class="nav-user-info">
+                            <span class="nav-user-role">OPERATIVO</span>
+                            <span id="nav-user-name" class="nav-user-name"></span>
+                        </div>
+                        <button id="nav-logout-btn" class="nav-logout-btn" title="Cerrar sesión">⏏</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- SECCIÓN HERO -->
+
+        <section class="hero-section">
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+                <div class="tactical-frame">
+                    <div class="corner-tl"></div>
+
+                    <div class="corner-tr"></div>
+
+                    <div class="corner-bl"></div>
+
+                    <div class="corner-br"></div>
+
+                    <div class="logo-container">
+                        <div class="logo-badge">
+                            <div class="logo-inner">
+                                <span class="logo-text">G.H.O.S.T.</span>
+                            </div>
+                        </div>
+
+                        <div class="logo-lines"></div>
+                    </div>
+
+                    <h1 class="tactical-title">
+                        <span class="title-line"></span>
+
+                        GRUPO DE HOSTIGAMIENTO Y<br />
+
+                        OPERACIONES DE SABOTAJE TÁCTICO
+
+                        <span class="title-line"></span>
+                    </h1>
+
+                    <div class="mission-statement">
+                        <div class="statement-label">// LEMA OPERATIVO</div>
+
+                        <p class="statement-text">"La tiniebla prueba tu paciencia, la luz enseña tu propósito."</p>
+
+                        <div class="statement-grid"></div>
+                    </div>
+
+                    <div class="unit-description">
+                        <div class="desc-header">
+                            <span class="desc-tag">[CLASIFICADO]</span>
+
+                            <span class="desc-status">● ACTIVO</span>
+                        </div>
+
+                        <p>
+                            G.H.O.S.T. es una unidad contratista militar de élite especializada en operaciones
+                            encubiertas de alto riesgo. Nuestra misión: hostigamiento estratégico, sabotaje táctico e
+                            infiltración profunda en territorio hostil. Sin banderas, sin lealtades políticas, solo
+                            resultados.
+                        </p>
+                    </div>
+
+                    <a href="https://discord.com/" class="btn-discord" target="_blank" rel="noopener">
+                        <span class="btn-icon">▶</span>
+
+                        ACCEDER AL DISCORD
+
+                        <span class="btn-scanline"></span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hud-overlay">
+                <div class="hud-corner hud-tl"></div>
+
+                <div class="hud-corner hud-tr"></div>
+
+                <div class="hud-corner hud-bl"></div>
+
+                <div class="hud-corner hud-br"></div>
+            </div>
+        </section>
+
+        <!-- BANNER TÁCTICO -->
+
+        <section class="tactical-banner">
+            <div class="banner-container">
+                <div class="banner-grid"></div>
+
+                <div class="banner-content">
+                    <div class="banner-item">
+                        <div class="banner-icon">⬢</div>
+
+                        <div class="banner-text">
+                            <span class="banner-label">MISIONES COMPLETADAS</span>
+
+                            <span class="banner-value">247+</span>
+                        </div>
+                    </div>
+
+                    <div class="banner-divider"></div>
+
+                    <div class="banner-item">
+                        <div class="banner-icon">◆</div>
+
+                        <div class="banner-text">
+                            <span class="banner-label">OPERATIVOS ACTIVOS</span>
+
+                            <span class="banner-value">32</span>
+                        </div>
+                    </div>
+
+                    <div class="banner-divider"></div>
+
+                    <div class="banner-item">
+                        <div class="banner-icon">▲</div>
+
+                        <div class="banner-text">
+                            <span class="banner-label">TASA DE ÉXITO</span>
+
+                            <span class="banner-value">98.7%</span>
+                        </div>
+                    </div>
+
+                    <div class="banner-divider"></div>
+
+                    <div class="banner-item">
+                        <div class="banner-icon">●</div>
+
+                        <div class="banner-text">
+                            <span class="banner-label">ESTADO OPERATIVO</span>
+
+                            <span class="banner-value status-active">ACTIVO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ÚLTIMAS OPERACIONES -->
+
+        <section class="operations-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="title-bracket">[</span>
+
+                        ÚLTIMAS OPERACIONES
+
+                        <span class="title-bracket">]</span>
+                    </h2>
+
+                    <div class="section-line"></div>
+
+                    <p class="section-subtitle">// ARCHIVO DE MISIONES RECIENTES</p>
+                </div>
+
+                <div class="operations-grid">
+                    <!-- OPERACIÓN 1 -->
+
+                    <a href="assets/operations/op-noche-roja.html" class="operation-card">
+                        <div class="card-stamp">CONFIDENCIAL</div>
+
+                        <div class="card-header">
+                            <span class="card-code">OP-2025-12-D</span>
+
+                            <span class="card-status status-success">COMPLETADA</span>
+                        </div>
+
+                        <h3 class="card-title">OPERACIÓN NOCHE ROJA</h3>
+
+                        <div class="card-details">
+                            <div class="detail-item">
+                                <span class="detail-label">TIPO:</span>
+
+                                <span class="detail-value">Infiltración / Sabotaje</span>
+                            </div>
+
+                            <div class="detail-item">
+                                <span class="detail-label">ZONA:</span>
+
+                                <span class="detail-value">SECTOR URBANO 7-ALPHA</span>
+                            </div>
+
+                            <div class="detail-item">
+                                <span class="detail-label">DURACIÓN:</span>
+
+                                <span class="detail-value">5.5 horas</span>
+                            </div>
+                        </div>
+
+                        <p class="card-description">
+                            Infiltración y neutralización de infraestructura crítica enemiga. Sabotaje de sistemas de
+                            comunicación principal sin explosivos ruidosos. Todos los operativos retornaron sin bajas.
+                        </p>
+
+                        <div class="card-footer">
+                            <span class="footer-tag">31.12.2025</span>
+
+                            <span class="footer-participants">8 OPERATIVOS</span>
+                        </div>
+                    </a>
+
+                    <!-- OPERACIÓN 2 -->
+
+                    <a href="assets/operations/op-viento-helado.html" class="operation-card">
+                        <div class="card-stamp restricted">RESTRINGIDO</div>
+
+                        <div class="card-header">
+                            <span class="card-code">OP-2025-11-F</span>
+
+                            <span class="card-status status-success">COMPLETADA</span>
+                        </div>
+
+                        <h3 class="card-title">OPERACIÓN VIENTO HELADO</h3>
+
+                        <div class="card-details">
+                            <div class="detail-item">
+                                <span class="detail-label">TIPO:</span>
+
+                                <span class="detail-value">Reconocimiento Profundo</span>
+                            </div>
+
+                            <div class="detail-item">
+                                <span class="detail-label">ZONA:</span>
+
+                                <span class="detail-value">REGIÓN RURAL - SIERRA NORTE</span>
+                            </div>
+
+                            <div class="detail-item">
+                                <span class="detail-label">DURACIÓN:</span>
+
+                                <span class="detail-value">68 horas</span>
+                            </div>
+                        </div>
+
+                        <p class="card-description">
+                            Reconocimiento de área hostil con obtención de inteligencia crítica. Extracción de HVT sin
+                            alertar fuerzas enemigas. Misión completada sin bajas.
+                        </p>
+
+                        <div class="card-footer">
+                            <span class="footer-tag">18.11.2025</span>
+
+                            <span class="footer-participants">6 OPERATIVOS</span>
+                        </div>
+                    </a>
+
+                    <!-- OPERACIÓN 3 -->
+
+                    <a href="assets/operations/op-espectro-gris.html" class="operation-card">
+                        <div class="card-stamp secret">SECRETO</div>
+
+                        <div class="card-header">
+                            <span class="card-code">OP-2025-10-K</span>
+
+                            <span class="card-status status-success">COMPLETADA</span>
+                        </div>
+
+                        <h3 class="card-title">OPERACIÓN ESPECTRO GRIS</h3>
+
+                        <div class="card-details">
+                            <div class="detail-item">
+                                <span class="detail-label">TIPO:</span>
+
+                                <span class="detail-value">Sabotaje Logístico</span>
+                            </div>
+
+                            <div class="detail-item">
+                                <span class="detail-label">ZONA:</span>
+
+                                <span class="detail-value">█████ [CLASIFICADO]</span>
+                            </div>
+
+                            <div class="detail-item">
+                                <span class="detail-label">DURACIÓN:</span>
+
+                                <span class="detail-value">12 días</span>
+                            </div>
+                        </div>
+
+                        <p class="card-description">
+                            Sabotaje coordinado de cadena logística enemiga. 7 puntos críticos neutralizados sin
+                            detección. Operaciones enemigas paralizadas durante 18 días.
+                        </p>
+
+                        <div class="card-footer">
+                            <span class="footer-tag">05.10.2025</span>
+
+                            <span class="footer-participants">10 OPERATIVOS</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="operations-cta">
+                    <a href="operations.html" class="btn-secondary">
+                        VER TODAS LAS OPERACIONES
+
+                        <span class="btn-arrow">→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PIE DE PÁGINA -->
+
+        <footer class="tactical-footer">
+            <div class="footer-container">
+                <div class="footer-grid">
+                    <div class="footer-section">
+                        <h4 class="footer-title">G.H.O.S.T.</h4>
+
+                        <p class="footer-text">
+                            Grupo de Hostigamiento y Operaciones de Sabotaje Táctico. Unidad contratista de élite.
+                        </p>
+                    </div>
+
+                    <div class="footer-section">
+                        <h4 class="footer-title">NAVEGACIÓN</h4>
+
+                        <ul class="footer-links">
+                            <li><a href="about.html">Acerca de</a></li>
+                            <li><a href="operatives.html">Operativos</a></li>
+                            <li><a href="operations.html">Operaciones</a></li>
+                            <li><a href="equipment.html">Equipamiento</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-section">
+                        <h4 class="footer-title">RECURSOS</h4>
+
+                        <ul class="footer-links">
+                            <li><a href="protocols.html">Protocolos</a></li>
+
+                            <li><a href="contact.html">Contacto</a></li>
+
+                            <li><a href="https://discord.com/">Discord</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-section">
+                        <h4 class="footer-title">AVISO LEGAL</h4>
+
+                        <p class="footer-text footer-disclaimer">
+                            Esta es una comunidad de roleplay ficticia. Ninguna operación o actividad es real.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p class="footer-copyright">
+                        © 2025 G.H.O.S.T. TACTICAL OPERATIONS | TODOS LOS DERECHOS RESERVADOS
+                    </p>
+
+                    <div class="footer-badge">
+                        <span class="badge-text">UNIDAD FICTICIA</span>
+
+                        <span class="badge-icon">◆</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <script src="assets/js/sound-effects.js"></script>
+
+        <script src="assets/js/music-player.js"></script>
+
+        <script src="assets/js/cursor-glow.js"></script>
+
+        <script src="assets/js/smart-nav.js"></script>
+        <script src="assets/js/discord-auth.js"></script>
+
+        <script>
+            window.si =
+                window.si ||
+                function () {
+                    (window.siq = window.siq || []).push(arguments);
+                };
+        </script>
+
+        <script defer src="/_vercel/speed-insights/script.js"></script>
+
+        <script defer src="/_vercel/insights/script.js"></script>
+    </body>
 </html>

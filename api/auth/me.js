@@ -1,12 +1,12 @@
 // GET /api/auth/me
 // Returns the currently logged-in user's profile, or { logged_in: false }
 
-const { supabase } = require('../lib/supabase');
+const {supabase} = require('../lib/supabase');
 
 function parseCookies(cookieHeader) {
     const cookies = {};
     if (!cookieHeader) return cookies;
-    cookieHeader.split(';').forEach(cookie => {
+    cookieHeader.split(';').forEach((cookie) => {
         const [name, ...rest] = cookie.trim().split('=');
         cookies[name] = rest.join('=');
     });
@@ -27,10 +27,7 @@ function verifySession(sessionToken) {
     // Verify HMAC signature
     const crypto = require('crypto');
     const expectedPayload = `${discordId}:${timestamp}`;
-    const expectedSignature = crypto
-        .createHmac('sha256', clientSecret)
-        .update(expectedPayload)
-        .digest('hex');
+    const expectedSignature = crypto.createHmac('sha256', clientSecret).update(expectedPayload).digest('hex');
 
     if (signature !== expectedSignature) return null;
 
@@ -48,25 +45,25 @@ module.exports = async function handler(req, res) {
     res.setHeader('Access-Control-Allow-Credentials', 'true');
 
     if (req.method !== 'GET') {
-        return res.status(405).json({ error: 'Method not allowed' });
+        return res.status(405).json({error: 'Method not allowed'});
     }
 
     const cookies = parseCookies(req.headers.cookie);
     const discordId = verifySession(cookies['ghost_session']);
 
     if (!discordId) {
-        return res.status(200).json({ logged_in: false });
+        return res.status(200).json({logged_in: false});
     }
 
     try {
-        const { data, error } = await supabase
+        const {data, error} = await supabase
             .from('ghost_users')
             .select('discord_id, discord_username, avatar_url, logged_in_at')
             .eq('discord_id', discordId)
             .single();
 
         if (error || !data) {
-            return res.status(200).json({ logged_in: false });
+            return res.status(200).json({logged_in: false});
         }
 
         return res.status(200).json({
@@ -75,6 +72,6 @@ module.exports = async function handler(req, res) {
         });
     } catch (err) {
         console.error('Auth me error:', err);
-        return res.status(500).json({ error: 'Internal server error' });
+        return res.status(500).json({error: 'Internal server error'});
     }
 };

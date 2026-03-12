@@ -1,8 +1,10 @@
 <div align="center">
   <img src="GHOST_Logo_v4.webp" alt="G.H.O.S.T. Tactical Operations Logo" width="300" />
 
-  # G.H.O.S.T. Tactical Operations
-  **Base de Operaciones Web & Hub de Inteligencia**
+# G.H.O.S.T. Tactical Operations
+
+**Base de Operaciones Web & Hub de Inteligencia**
+
 </div>
 
 ---
@@ -37,19 +39,25 @@ project_ghost/
 G.H.O.S.T. no es solo un sitio web estático. Funciona como una **Terminal de Inteligencia Interactiva** conectada a un backend seguro y a la plataforma Discord.
 
 ### 1. Interfaz HUD (Frontend)
+
 El sitio está desarrollado en Vanilla HTML, CSS y JS, diseñado para simular una terminal táctica militar inmersiva. Carece de frameworks pesados para garantizar tiempos de carga instantáneos (Zero-JS overhead donde no es necesario).
 
 ### 2. Autenticación Integrada (Discord OAuth2)
-Mediante rutas *Serverless* (`/api/auth/*`), los operativos pueden identificarse usando su cuenta de Discord. 
+
+Mediante rutas _Serverless_ (`/api/auth/*`), los operativos pueden identificarse usando su cuenta de Discord.
+
 - **Incentivo de Lore:** Al iniciar sesión, la web desencripta dinámicamente "Inteligencia Clasificada" (ej. Directiva Omega en Protocolos) ocultando las barreras visuales de censura.
 - **Seguridad:** Utiliza estado CSRF, cookies HttpOnly/Secure y firmas HMAC-SHA256. El token de Discord es revocado inmediatamente tras leer el perfil para proteger el acceso del usuario.
 
 ### 3. Base de Datos Oculta (Supabase)
+
 Todo el almacenamiento de usuarios y telemetría se realiza en una base de datos PostgreSQL en Supabase.
+
 - Totalmente invisible para el cliente gracias a **Row Level Security (RLS)** sin políticas públicas.
 - Solo las funciones `/api/*` pueden operar sobre la base de datos usando una clave `service_role` protegida en las variables de entorno de Vercel.
 
 ### 4. Sincronización con Bots (Webhooks preparados)
+
 La arquitectura incluye la ruta `/api/discord-webhook.js` protegida por un `API_SECRET`. Esto permite que futuros bots de Discord de la comunidad inyecten datos a la web o reciban telemetría en tiempo real desde la web hacia los canales del servidor militar.
 
 ---
@@ -58,7 +66,6 @@ La arquitectura incluye la ruta `/api/discord-webhook.js` protegida por un `API_
 
 **© 2026 G.H.O.S.T. TACTICAL OPERATIONS | TODOS LOS DERECHOS RESERVADOS.**
 
-> [!WARNING]
-> **Advertenica Ficticia:** G.H.O.S.T. (Grupo de Hostigamiento y Operaciones de Sabotaje Táctico) es una comunidad de roleplay táctico y simulación militar en videojuegos. Ninguna operación, protocolo o actividad descrita en este repositorio o sitio web es real. No estamos afiliados a organizaciones militares o gubernamentales reales.
+> [!WARNING] **Advertenica Ficticia:** G.H.O.S.T. (Grupo de Hostigamiento y Operaciones de Sabotaje Táctico) es una comunidad de roleplay táctico y simulación militar en videojuegos. Ninguna operación, protocolo o actividad descrita en este repositorio o sitio web es real. No estamos afiliados a organizaciones militares o gubernamentales reales.
 
 Cualquier copia, distribución, o uso no autorizado de los identificadores visuales, logotipos, código fuente o lore narrativo sin el permiso expreso de la administración de la comunidad está estrictamente prohibido.

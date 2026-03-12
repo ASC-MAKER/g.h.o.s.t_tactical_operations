@@ -1,8 +1,8 @@
-const { supabase } = require('./lib/supabase');
+const {supabase} = require('./lib/supabase');
 
 module.exports = async function handler(req, res) {
     if (req.method !== 'GET') {
-        return res.status(405).json({ error: 'Method not allowed. Use GET.' });
+        return res.status(405).json({error: 'Method not allowed. Use GET.'});
     }
 
     // Optional: protect with API_SECRET header
@@ -12,24 +12,21 @@ module.exports = async function handler(req, res) {
         const token = authHeader.replace('Bearer ', '');
 
         if (token !== apiSecret) {
-            return res.status(401).json({ error: 'Unauthorized' });
+            return res.status(401).json({error: 'Unauthorized'});
         }
     }
 
     try {
-        const { data, error } = await supabase
-            .from('ghost_data')
-            .select('*')
-            .order('created_at', { ascending: false });
+        const {data, error} = await supabase.from('ghost_data').select('*').order('created_at', {ascending: false});
 
         if (error) {
             console.error('Supabase select error:', error);
-            return res.status(500).json({ error: error.message });
+            return res.status(500).json({error: error.message});
         }
 
-        return res.status(200).json({ success: true, count: data.length, data });
+        return res.status(200).json({success: true, count: data.length, data});
     } catch (err) {
         console.error('Server error:', err);
-        return res.status(500).json({ error: 'Internal server error' });
+        return res.status(500).json({error: 'Internal server error'});
     }
 };

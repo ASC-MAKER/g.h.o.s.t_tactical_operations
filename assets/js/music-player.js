@@ -9,10 +9,10 @@
     const pathPrefix = isSubfolder ? '../../' : '';
 
     const playlist = [
-        { title: 'Track 1', file: pathPrefix + 'assets/sounds/songs/1.mpga' },
-        { title: 'Track 2', file: pathPrefix + 'assets/sounds/songs/2.mpga' },
-        { title: 'Track 3', file: pathPrefix + 'assets/sounds/songs/3.mpga' },
-        { title: 'Track 4', file: pathPrefix + 'assets/sounds/songs/4.mpga' }
+        {title: 'Track 1', file: pathPrefix + 'assets/sounds/songs/1.mpga'},
+        {title: 'Track 2', file: pathPrefix + 'assets/sounds/songs/2.mpga'},
+        {title: 'Track 3', file: pathPrefix + 'assets/sounds/songs/3.mpga'},
+        {title: 'Track 4', file: pathPrefix + 'assets/sounds/songs/4.mpga'},
     ];
 
     let currentTrack = 0;
@@ -33,7 +33,7 @@
         return {
             track: currentTrack,
             time: savedTime ? parseFloat(savedTime) : 0,
-            playing: savedPlaying === 'true'
+            playing: savedPlaying === 'true',
         };
     }
 
@@ -226,28 +226,34 @@
                 // Primera vez que se activa la música (incluyendo recargas)
                 sessionStorage.setItem('musicStarted', 'true');
                 setTimeout(() => {
-                    audio.play().then(() => {
-                        isPlaying = true;
-                        updatePlayButton();
-                        if (musicIcon) musicIcon.classList.add('playing');
-                        saveState();
-                    }).catch(err => {
-                        console.log('Error iniciando música:', err);
-                        isPlaying = false;
-                        updatePlayButton();
-                    });
+                    audio
+                        .play()
+                        .then(() => {
+                            isPlaying = true;
+                            updatePlayButton();
+                            if (musicIcon) musicIcon.classList.add('playing');
+                            saveState();
+                        })
+                        .catch((err) => {
+                            console.log('Error iniciando música:', err);
+                            isPlaying = false;
+                            updatePlayButton();
+                        });
                 }, 500);
             } else if (state.playing) {
                 // Continuar reproduciendo si estaba sonando antes
                 setTimeout(() => {
-                    audio.play().then(() => {
-                        isPlaying = true;
-                        updatePlayButton();
-                        if (musicIcon) musicIcon.classList.add('playing');
-                    }).catch(() => {
-                        isPlaying = false;
-                        updatePlayButton();
-                    });
+                    audio
+                        .play()
+                        .then(() => {
+                            isPlaying = true;
+                            updatePlayButton();
+                            if (musicIcon) musicIcon.classList.add('playing');
+                        })
+                        .catch(() => {
+                            isPlaying = false;
+                            updatePlayButton();
+                        });
                 }, 300);
             } else {
                 // No estaba reproduciendo, asegurar que el estado sea correcto
@@ -312,7 +318,7 @@
             updatePlayButton();
             musicIcon.classList.remove('playing');
         } else {
-            audio.play().catch(() => { });
+            audio.play().catch(() => {});
             isPlaying = true;
             updatePlayButton();
             musicIcon.classList.add('playing');
@@ -329,9 +335,12 @@
         sessionStorage.setItem('currentTime', '0');
         if (wasPlaying) {
             setTimeout(() => {
-                audio.play().then(() => {
-                    saveState();
-                }).catch(() => { });
+                audio
+                    .play()
+                    .then(() => {
+                        saveState();
+                    })
+                    .catch(() => {});
             }, 100);
         } else {
             saveState();
@@ -347,9 +356,12 @@
         sessionStorage.setItem('currentTime', '0');
         if (wasPlaying) {
             setTimeout(() => {
-                audio.play().then(() => {
-                    saveState();
-                }).catch(() => { });
+                audio
+                    .play()
+                    .then(() => {
+                        saveState();
+                    })
+                    .catch(() => {});
             }, 100);
         } else {
             saveState();
@@ -461,5 +473,4 @@
         // Guardar estado antes de salir de la página
         window.addEventListener('beforeunload', saveState);
     }
-
 })();

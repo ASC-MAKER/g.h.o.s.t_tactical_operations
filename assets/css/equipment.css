@@ -129,7 +129,6 @@
 }
 
 @keyframes expandArrowBounce {
-
     0%,
     100% {
         transform: translateY(0);
@@ -150,8 +149,20 @@
     justify-content: center;
     position: relative;
     background-image:
-        repeating-linear-gradient(0deg, transparent, transparent 9px, rgba(0, 200, 168, 0.05) 9px, rgba(0, 200, 168, 0.05) 10px),
-        repeating-linear-gradient(90deg, transparent, transparent 9px, rgba(0, 200, 168, 0.05) 9px, rgba(0, 200, 168, 0.05) 10px);
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 9px,
+            rgba(0, 200, 168, 0.05) 9px,
+            rgba(0, 200, 168, 0.05) 10px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 9px,
+            rgba(0, 200, 168, 0.05) 9px,
+            rgba(0, 200, 168, 0.05) 10px
+        );
 }
 
 .equipment-placeholder {

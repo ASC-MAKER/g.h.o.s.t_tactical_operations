@@ -70,7 +70,7 @@
 
         // lazy‑load equipment images to reduce initial shift
         const equipImages = document.querySelectorAll('.equipment-img');
-        equipImages.forEach(img => {
+        equipImages.forEach((img) => {
             img.setAttribute('loading', 'lazy');
         });
 
@@ -82,7 +82,7 @@
         };
 
         try {
-            const response = await fetch(AUTH_ME_URL, { credentials: 'include' });
+            const response = await fetch(AUTH_ME_URL, {credentials: 'include'});
             const data = await response.json();
 
             if (data.logged_in && data.user) {
@@ -114,16 +114,15 @@
                 }
 
                 // 3. Update Hero Greetings (all pages)
-                heroGreetings.forEach(greeting => {
+                heroGreetings.forEach((greeting) => {
                     greeting.textContent = `// CONEXIÓN ESTABLECIDA: OPERATIVO ${user.discord_username.toUpperCase()} //`;
                     greeting.style.color = 'var(--color-cyan)';
                 });
 
                 // 4. Unlock Classified Intel
-                classifiedSections.forEach(section => {
+                classifiedSections.forEach((section) => {
                     section.classList.add('unlocked');
                 });
-
             } else {
                 // Not logged in state
                 if (navLoginBtn) navLoginBtn.style.display = 'flex';
@@ -132,7 +131,7 @@
                 if (legacyLoginBtn) legacyLoginBtn.style.display = 'inline-flex';
                 if (legacyUserPanel) legacyUserPanel.style.display = 'none';
 
-                heroGreetings.forEach(greeting => {
+                heroGreetings.forEach((greeting) => {
                     greeting.textContent = '// ACCESO PÚBLICO - IDENTIFICACIÓN REQUERIDA PARA INTEL //';
                     greeting.style.color = 'var(--color-cyan)';
                 });

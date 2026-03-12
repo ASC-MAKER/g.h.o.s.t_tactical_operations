@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             // Cerrar menú al hacer clic en un enlace
-            menu.querySelectorAll('a').forEach(link => {
+            menu.querySelectorAll('a').forEach((link) => {
                 link.addEventListener('click', () => {
                     toggle.classList.remove('active');
                     menu.classList.remove('active');

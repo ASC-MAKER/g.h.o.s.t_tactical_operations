@@ -219,8 +219,20 @@
     background: var(--color-gray);
     position: relative;
     background-image:
-        repeating-linear-gradient(0deg, transparent, transparent 19px, rgba(0, 200, 168, 0.05) 19px, rgba(0, 200, 168, 0.05) 20px),
-        repeating-linear-gradient(90deg, transparent, transparent 19px, rgba(0, 200, 168, 0.05) 19px, rgba(0, 200, 168, 0.05) 20px);
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 19px,
+            rgba(0, 200, 168, 0.05) 19px,
+            rgba(0, 200, 168, 0.05) 20px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 19px,
+            rgba(0, 200, 168, 0.05) 19px,
+            rgba(0, 200, 168, 0.05) 20px
+        );
 }
 
 .map-coordinates {

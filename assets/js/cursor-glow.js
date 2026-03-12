@@ -1,7 +1,7 @@
 /**
  * G.H.O.S.T. Tactical Cursor Glow
  * Efecto Cyberpunk Avanzado
- * 
+ *
  * Características:
  * - Brillo ambiental (Grande, difuminado/suave)
  * - Brillo central (Pequeño, nítido/intenso)
@@ -14,32 +14,32 @@
 
     // 1. COMPATIBILIDAD: Desactivar en móviles/tablets
     // El efecto no tiene sentido en touch y consume batería
-    if (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 1024) {
+    if (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 1024) {
         return;
     }
 
     // Configuración del efecto
     const CONFIG = {
         colors: {
-            primary: '0, 200, 168' // #00c8a8 (Cyan Táctico)
+            primary: '0, 200, 168', // #00c8a8 (Cyan Táctico)
         },
         core: {
-            size: 65,      // Tamaño del núcleo
-            zIndex: 3,     // Capa superior dentro del contenedor
-            opacity: 0.6   // Brillante
+            size: 65, // Tamaño del núcleo
+            zIndex: 3, // Capa superior dentro del contenedor
+            opacity: 0.6, // Brillante
         },
         ambient: {
-            size: 350,     // Tamaño del glow ambiental (Reducido de 600)
-            zIndex: 1,     // Capa inferior
-            blur: 35,      // Desenfoque fuerte
-            opacity: 0.12  // Muy sutil
+            size: 350, // Tamaño del glow ambiental (Reducido de 600)
+            zIndex: 1, // Capa inferior
+            blur: 35, // Desenfoque fuerte
+            opacity: 0.12, // Muy sutil
         },
         trail: {
-            size: 12,      // Tamaño partículas
-            zIndex: 2,     // Entre ambient y core
+            size: 12, // Tamaño partículas
+            zIndex: 2, // Entre ambient y core
             lifetime: 400, // Duración en ms
-            throttle: 30   // Generar cada X ms (evita saturación DOM)
-        }
+            throttle: 30, // Generar cada X ms (evita saturación DOM)
+        },
     };
 
     let lastTrailTime = 0;
@@ -191,5 +191,4 @@
     } else {
         initCursorGlow();
     }
-
 })();

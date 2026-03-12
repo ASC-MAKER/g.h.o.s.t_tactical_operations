@@ -133,8 +133,14 @@
     function unlockAudio() {
         if (!audioUnlocked) {
             // Reproducir ambos sonidos brevemente para desbloquearlos
-            clickSound.play().then(() => clickSound.pause()).catch(() => { });
-            hoverSound.play().then(() => hoverSound.pause()).catch(() => { });
+            clickSound
+                .play()
+                .then(() => clickSound.pause())
+                .catch(() => {});
+            hoverSound
+                .play()
+                .then(() => hoverSound.pause())
+                .catch(() => {});
             clickSound.currentTime = 0;
             hoverSound.currentTime = 0;
             audioUnlocked = true;
@@ -145,7 +151,7 @@
     function playClickSound() {
         if (!audioUnlocked) return;
         clickSound.currentTime = 0;
-        clickSound.play().catch(e => {
+        clickSound.play().catch((e) => {
             // Silenciar errores comunes de audio que son normales
             if (!e.message.includes('interrupted') && !e.message.includes('pause')) {
                 console.log('Audio play prevented:', e);
@@ -157,7 +163,7 @@
     function playHoverSound() {
         if (!audioUnlocked) return;
         hoverSound.currentTime = 0;
-        hoverSound.play().catch(e => {
+        hoverSound.play().catch((e) => {
             // Silenciar errores comunes de audio que son normales
             if (!e.message.includes('interrupted') && !e.message.includes('pause')) {
                 console.log('Audio play prevented:', e);
@@ -167,7 +173,6 @@
 
     // Esperar a que el DOM esté listo
     document.addEventListener('DOMContentLoaded', function () {
-
         // Mostrar prompt de audio solo si no se ha activado en esta sesión
         createAudioPrompt();
 
@@ -193,13 +198,13 @@
                 '.briefing-document',
                 '.specialty-card',
                 '.recruitment-step',
-                '.role-card'
+                '.role-card',
             ];
 
             // Para cada selector, añadir evento hover
-            cardSelectors.forEach(selector => {
+            cardSelectors.forEach((selector) => {
                 const cards = document.querySelectorAll(selector);
-                cards.forEach(card => {
+                cards.forEach((card) => {
                     // Usar flag para evitar múltiples reproducciones
                     let hasPlayed = false;
 
@@ -217,5 +222,4 @@
             });
         }
     });
-
 })();

@@ -2,12 +2,12 @@
 // Discord redirects here after user authorizes. Exchanges code for token,
 // fetches user profile, saves to Supabase, sets secure session cookie.
 
-const { supabase } = require('../lib/supabase');
+const {supabase} = require('../lib/supabase');
 
 function parseCookies(cookieHeader) {
     const cookies = {};
     if (!cookieHeader) return cookies;
-    cookieHeader.split(';').forEach(cookie => {
+    cookieHeader.split(';').forEach((cookie) => {
         const [name, ...rest] = cookie.trim().split('=');
         cookies[name] = rest.join('=');
     });
@@ -16,13 +16,13 @@ function parseCookies(cookieHeader) {
 
 module.exports = async function handler(req, res) {
     if (req.method !== 'GET') {
-        return res.status(405).json({ error: 'Method not allowed' });
+        return res.status(405).json({error: 'Method not allowed'});
     }
 
-    const { code, state } = req.query || {};
+    const {code, state} = req.query || {};
 
     if (!code) {
-        return res.status(400).json({ error: 'Missing authorization code from Discord' });
+        return res.status(400).json({error: 'Missing authorization code from Discord'});
     }
 
     // Validate CSRF state
@@ -30,14 +30,14 @@ module.exports = async function handler(req, res) {
     const savedState = cookies['ghost_oauth_state'];
 
     if (!state || !savedState || state !== savedState) {
-        return res.status(403).json({ error: 'Invalid state parameter — possible CSRF attack' });
+        return res.status(403).json({error: 'Invalid state parameter — possible CSRF attack'});
     }
 
     const clientId = process.env.DISCORD_CLIENT_ID;
     const clientSecret = process.env.DISCORD_CLIENT_SECRET;
 
     if (!clientId || !clientSecret) {
-        return res.status(500).json({ error: 'Discord OAuth credentials not configured' });
+        return res.status(500).json({error: 'Discord OAuth credentials not configured'});
     }
 
     const protocol = req.headers['x-forwarded-proto'] || 'https';
@@ -48,7 +48,7 @@ module.exports = async function handler(req, res) {
         // 1. Exchange code for access token
         const tokenResponse = await fetch('https://discord.com/api/oauth2/token', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
             body: new URLSearchParams({
                 client_id: clientId,
                 client_secret: clientSecret,
@@ -62,19 +62,19 @@ module.exports = async function handler(req, res) {
 
         if (!tokenResponse.ok || !tokenData.access_token) {
             console.error('Discord token exchange failed:', tokenData);
-            return res.status(400).json({ error: 'Failed to exchange code for token' });
+            return res.status(400).json({error: 'Failed to exchange code for token'});
         }
 
         // 2. Fetch user profile from Discord
         const userResponse = await fetch('https://discord.com/api/users/@me', {
-            headers: { Authorization: `Bearer ${tokenData.access_token}` },
+            headers: {Authorization: `Bearer ${tokenData.access_token}`},
         });
 
         const userData = await userResponse.json();
 
         if (!userResponse.ok || !userData.id) {
             console.error('Discord user fetch failed:', userData);
-            return res.status(400).json({ error: 'Failed to fetch Discord user profile' });
+            return res.status(400).json({error: 'Failed to fetch Discord user profile'});
         }
 
         // 3. Build avatar URL
@@ -85,21 +85,19 @@ module.exports = async function handler(req, res) {
         }
 
         // 4. Upsert user into Supabase
-        const { error: dbError } = await supabase
-            .from('ghost_users')
-            .upsert(
-                {
-                    discord_id: userData.id,
-                    discord_username: userData.global_name || userData.username,
-                    avatar_url: avatarUrl,
-                    logged_in_at: new Date().toISOString(),
-                },
-                { onConflict: 'discord_id' }
-            );
+        const {error: dbError} = await supabase.from('ghost_users').upsert(
+            {
+                discord_id: userData.id,
+                discord_username: userData.global_name || userData.username,
+                avatar_url: avatarUrl,
+                logged_in_at: new Date().toISOString(),
+            },
+            {onConflict: 'discord_id'}
+        );
 
         if (dbError) {
             console.error('Supabase upsert error:', dbError);
-            return res.status(500).json({ error: 'Failed to save user data' });
+            return res.status(500).json({error: 'Failed to save user data'});
         }
 
         // 5. Asignar rol "Verificado" en el servidor de Discord
@@ -114,10 +112,10 @@ module.exports = async function handler(req, res) {
                     {
                         method: 'PUT',
                         headers: {
-                            'Authorization': `Bot ${botToken}`,
+                            Authorization: `Bot ${botToken}`,
                             'Content-Type': 'application/json',
-                            'X-Audit-Log-Reason': 'Verificación G.H.O.S.T Web Oauth2'
-                        }
+                            'X-Audit-Log-Reason': 'Verificación G.H.O.S.T Web Oauth2',
+                        },
                     }
                 );
 
@@ -134,21 +132,20 @@ module.exports = async function handler(req, res) {
         // 6. Revoke Discord access token immediately (we don't need it anymore)
         fetch('https://discord.com/api/oauth2/token/revoke', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
             body: new URLSearchParams({
                 client_id: clientId,
                 client_secret: clientSecret,
                 token: tokenData.access_token,
             }),
-        }).catch(() => { /* best-effort revoke */ });
+        }).catch(() => {
+            /* best-effort revoke */
+        });
 
         // 7. Create a signed session token (HMAC with client secret)
         const crypto = require('crypto');
         const sessionPayload = `${userData.id}:${Date.now()}`;
-        const signature = crypto
-            .createHmac('sha256', clientSecret)
-            .update(sessionPayload)
-            .digest('hex');
+        const signature = crypto.createHmac('sha256', clientSecret).update(sessionPayload).digest('hex');
         const sessionToken = `${sessionPayload}:${signature}`;
 
         // 7. Set secure HTTP-only session cookie + clear OAuth state cookie
@@ -161,11 +158,10 @@ module.exports = async function handler(req, res) {
         ]);
 
         // 8. Redirect user back to contact page
-        res.writeHead(302, { Location: '/contact.html' });
+        res.writeHead(302, {Location: '/contact.html'});
         res.end();
-
     } catch (err) {
         console.error('OAuth callback error:', err);
-        return res.status(500).json({ error: 'Internal server error during login' });
+        return res.status(500).json({error: 'Internal server error during login'});
     }
 };
