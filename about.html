@@ -1,1200 +1,665 @@
-<!DOCTYPE html>
-
-
+<!doctype html>
 <html lang="es">
-
-
-
-
-
-<head>
-
-
-    <meta charset="UTF-8">
-
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-
-    <title>G.H.O.S.T. | Acerca de</title>
-
-
-
-
-
-    <!-- SEO y Metatags -->
-
-
-    <meta name="description"
-
-
-        content="G.H.O.S.T. - Conoce la historia, jerarquía y código de conducta de nuestra unidad de simulación militar y roleplay táctico.">
-
-
-    <meta name="keywords" content="ghost, tactical, history, hierarchy, roleplay, rules">
-
-
-    <meta name="author" content="G.H.O.S.T. Tactical Operations">
-
-
-    <meta name="theme-color" content="#0a0a0a">
-
-
-    <link rel="canonical" href="https://ghost-tactical.vercel.app/about.html">
-
-
-
-
-
-    <!-- Open Graph / Redes Sociales -->
-
-
-    <meta property="og:type" content="website">
-
-
-    <meta property="og:url" content="https://ghost-tactical.vercel.app/about.html">
-
-
-    <meta property="og:title" content="G.H.O.S.T. | Acerca de">
-
-
-    <meta property="og:description" content="Conoce la historia, jerarquía y código de conducta de G.H.O.S.T.">
-
-
-    <meta property="og:image" content="https://ghost-tactical.vercel.app/GHOST_Logo_v4.webp">
-
-
-
-
-
-    <!-- Twitter -->
-
-
-    <meta property="twitter:card" content="summary_large_image">
-
-
-    <meta property="twitter:url" content="https://ghost-tactical.vercel.app/about.html">
-
-
-    <meta property="twitter:title" content="G.H.O.S.T. | Acerca de">
-
-
-    <meta property="twitter:description" content="Conoce la historia, jerarquía y código de conducta de G.H.O.S.T.">
-
-
-    <meta property="twitter:image" content="https://ghost-tactical.vercel.app/GHOST_Logo_v4.webp">
-
-
-
-
-
-    <link rel="icon" type="image/png" href="/GHOST_Logo_v4.webp">
-
-
-    <link rel="stylesheet" href="assets/css/style.css">
-
-
-    <link rel="stylesheet" href="assets/css/about.css">
-
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-
-
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-
-    <link
-
-
-        href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;900&display=swap"
-
-
-        rel="stylesheet">
-
-
-</head>
-
-
-
-
-
-<body class="compact-layout">
-
-
-    <!-- NAVEGACIÓN -->
-
-
-    <nav class="tactical-nav">
-
-
-        <div class="nav-container">
-
-
-                                    <div class="nav-brand">
-
-
-                <span class="brand-icon">◆</span>
-
-
-                <span class="brand-text">G.H.O.S.T.</span>
-
-
-                <span class="brand-subtitle">TACTICAL OPERATIONS</span>
-
-
-            </div>
-
-
-                        
-
-
-                        <button class="nav-toggle" aria-label="Abrir menú">
-
-                <span class="nav-toggle-icon"></span>
-
-            </button>
-
-            <ul class="nav-menu">
-
-
-                <li><a href="index.html">INICIO</a></li>
-
-
-                <li><a href="about.html" class="active">ACERCA DE</a></li>
-
-
-                <li><a href="operatives.html">OPERATIVOS</a></li>
-
-
-                <li><a href="operations.html">OPERACIONES</a></li>
-
-
-                <li><a href="equipment.html">EQUIPAMIENTO</a></li>
-
-
-                <li><a href="protocols.html">PROTOCOLOS</a></li>
-
-
-                <li><a href="contact.html">CONTACTO</a></li>
-
-
-            </ul>
-            <!-- Global Nav Auth Widget -->
-            <div class="nav-auth-widget">
-                <a href="/api/auth/login" id="nav-login-btn" class="nav-login-btn">
-                    <span class="icon">🔐</span> ACCESO
-                </a>
-                <div id="nav-user-panel" class="nav-user-panel">
-                    <img id="nav-user-avatar" class="nav-user-avatar" src="" alt="Avatar">
-                    <div class="nav-user-info">
-                        <span class="nav-user-role">OPERATIVO</span>
-                        <span id="nav-user-name" class="nav-user-name"></span>
-                    </div>
-                    <button id="nav-logout-btn" class="nav-logout-btn" title="Cerrar sesión">⏏</button>
-                </div>
-            </div>
-
-        </div>
-
-
-    </nav>
-
-
-
-
-
-    <!-- SECCIÓN HERO -->
-
-
-    <section class="about-hero">
-
-
-        <div class="about-hero-content">
-            <p id="hero-personal-greeting" class="hero-subtitle hero-greeting" style="font-size: 0.9rem; margin-bottom: 0.5rem; letter-spacing: 2px; color: var(--color-cyan);">// CONECTANDO CON SERVIDORES DISCORD... //</p>
-
-
-            <h1>ACERCA DE G.H.O.S.T.</h1>
-
-
-            <p class="about-hero-subtitle">// INFORMACIÓN CLASIFICADA DE LA UNIDAD</p>
-
-
-        </div>
-
-
-    </section>
-
-
-
-
-
-    <!-- CONTENIDO -->
-
-
-    <div class="about-content">
-
-
-
-
-
-        <!-- HISTORIA -->
-
-
-        <section class="content-section">
-
-
-            <span class="section-tag">[ARCHIVO HISTÓRICO]</span>
-
-
-            <h2> HISTORIA DE LA UNIDAD</h2>
-
-
-            <p>
-
-
-                G.H.O.S.T. (Grupo de Hostigamiento y Operaciones de Sabotaje Táctico) fue fundado en
-
-
-                respuesta a la creciente necesidad de operaciones encubiertas que los ejércitos
-
-
-                convencionales no podían o no querían realizar. Sin banderas nacionales que defender,
-
-
-                sin políticas que seguir, sin rostros que recordar.
-
-
-            </p>
-
-
-            <p>
-
-
-                La unidad nació de las cenizas de operadores veteranos desilusionados con las
-
-
-                estructuras militares tradicionales. Exsoldados de fuerzas especiales, exagentes de
-
-
-                inteligencia, exmercenarios con un objetivo común: profesionalismo absoluto, eficiencia
-
-
-                letal y discreción total.
-
-
-            </p>
-
-
-            <p>
-
-
-                Desde sus primeras operaciones en zonas de conflicto no declaradas, G.H.O.S.T. ha
-
-
-                construido una reputación en las sombras. No aparecemos en medios, no reclamamos
-
-
-                victorias, no dejamos rastro. Pero nuestros clientes saben que cuando nos contratan,
-
-
-                la misión se cumple.
-
-
-            </p>
-
-
-
-
-
-            <div class="classified-banner">
-
-
-                <p class="classified-text">█ FUNDACIÓN: [CLASIFICADO] █ OPERACIONES COMPLETADAS: 247+ █ TASA DE ÉXITO:
-
-
-                    98.7% █</p>
-
-
-            </div>
-
-
-        </section>
-
-
-
-
-
-        <!-- NATURALEZA CONTRATISTA -->
-
-
-        <section class="content-section">
-
-
-            <span class="section-tag">[INFORMACIÓN CORPORATIVA]</span>
-
-
-            <h2> NATURALEZA COMO CONTRATISTA MILITAR</h2>
-
-
-            <p>
-
-
-                G.H.O.S.T. opera como una empresa militar privada (PMC) independiente. No respondemos
-
-
-                ante gobiernos, no tenemos lealtades políticas, no seguimos agendas ideológicas.
-
-
-                Nuestro único compromiso es con el contrato y la misión.
-
-
-            </p>
-
-
-            <p>
-
-
-                Trabajamos con clientes selectos que requieren operaciones que no pueden vincularse
-
-
-                oficialmente a ninguna nación o entidad. Proporcionamos negación plausible completa.
-
-
-                Nuestros operativos no llevan identificación, no portan banderas, no dejan testigos
-
-
-                que puedan comprometer al cliente.
-
-
-            </p>
-
-
-            <p>
-
-
-                La financiación de la unidad proviene exclusivamente de contratos privados. No
-
-
-                recibimos subsidios estatales ni apoyo logístico de ningún gobierno. Esta
-
-
-                independencia financiera nos permite mantener nuestra autonomía operativa y
-
-
-                selectividad de contratos.
-
-
-            </p>
-
-
-            <p>
-
-
-                <strong style="color: var(--color-cyan);">CÓDIGO DE CONTRATACIÓN:</strong><br>
-
-
-                No aceptamos contratos que involucren objetivos civiles no combatientes, terrorismo,
-
-
-                tráfico humano o narcotráfico. Mantenemos estándares éticos dentro del espectro gris
-
-
-                en el que operamos.
-
-
-            </p>
-
-
-        </section>
-
-
-
-
-
-        <!-- ESPECIALIDADES -->
-
-
-        <section class="content-section">
-
-
-            <span class="section-tag">[CAPACIDADES OPERATIVAS]</span>
-
-
-            <h2> ENFOQUE OPERATIVO</h2>
-
-
-            <p>
-
-
-                G.H.O.S.T. se especializa en operaciones encubiertas y de precisión. Nuestro enfoque táctico
-
-
-                se construye sobre cuatro pilares fundamentales: hostigamiento selectivo, sabotaje encubierto,
-
-
-                infiltración silenciosa y comunicación codificada. Cada operación se ejecuta con mínima exposición
-
-
-                y máxima eficiencia.
-
-
-            </p>
-
-
-
-
-
-            <div class="specialty-grid">
-
-
-                <div class="specialty-card">
-
-
-                    <div class="specialty-icon">◆</div>
-
-
-                    <h3 class="specialty-title">HOSTIGAMIENTO SELECTIVO</h3>
-
-
-                    <p class="specialty-desc">
-
-
-                        Operaciones de desgaste estratégico para desestabilizar al enemigo. No atacamos
-
-
-                        indiscriminadamente; cada golpe tiene un propósito táctico. Emboscadas coordinadas,
-
-
-                        ataques de precisión, eliminación de blancos de alto valor. Convertimos la seguridad
-
-
-                        del enemigo en paranoia constante sin revelar nuestra posición.
-
-
-                    </p>
-
-
-                </div>
-
-
-
-
-
-                <div class="specialty-card">
-
-
-                    <div class="specialty-icon">▲</div>
-
-
-                    <h3 class="specialty-title">SABOTAJE TÁCTICO</h3>
-
-
-                    <p class="specialty-desc">
-
-
-                        Neutralización de infraestructura crítica con mínima exposición. No generamos
-
-
-                        explosiones espectaculares; creamos fallas silenciosas. Sistemas de comunicación,
-
-
-                        redes logísticas, cadenas de mando: todo colapsa sin que nadie sepa cómo ni cuándo.
-
-
-                        El enemigo descubre el daño cuando ya es irreversible.
-
-
-                    </p>
-
-
-                </div>
-
-
-
-
-
-                <div class="specialty-card">
-
-
-                    <div class="specialty-icon">●</div>
-
-
-                    <h3 class="specialty-title">INFILTRACIÓN ENCUBIERTA</h3>
-
-
-                    <p class="specialty-desc">
-
-
-                        Penetración profunda en territorio hostil sin detección. Comunicación breve, clara
-
-
-                        y codificada en todo momento. Recopilación de inteligencia, reconocimiento de objetivos,
-
-
-                        inserción silenciosa. Nos movemos como fantasmas: sin ruido, sin rastro, sin testigos.
-
-
-                        Nuestros códigos operacionales guían cada paso, cada decisión y cada extracción.
-
-
-                    </p>
-
-
-                </div>
-
-
-            </div>
-
-
-
-
-
-            <div class="click-hint">
-
-
-                PASA EL CURSOR SOBRE LAS TARJETAS PARA EFECTO DE SONIDO
-
-
-            </div>
-
-
-        </section>
-
-
-
-
-
-        <!-- CÓDIGO G.H.O.S.T.S. -->
-
-
-        <section class="content-section">
-
-
-            <span class="section-tag">[DOCTRINA OPERACIONAL]</span>
-
-
-            <h2> CÓDIGO G.H.O.S.T.</h2>
-
-
-            <p>
-
-
-                Nuestra doctrina operativa se fundamenta en cinco principios que guían cada decisión,
-
-
-                cada movimiento, cada operación. Estos códigos no son solo palabras, son el alma de G.H.O.S.T.
-
-
-            </p>
-
-
-
-
-
-            <ul class="philosophy-list">
-
-
-                <li data-number="01">
-
-
-                    <strong style="color: #00C8A8;">SOMBRA Y ALBA</strong><br>
-
-
-                    <em style="color: #C2A878;">"La tiniebla prueba tu paciencia, la luz enseña tu propósito."</em><br>
-
-
-                    La misión exige resistencia en la espera y claridad en la acción. Mantén la paciencia
-
-
-                    en la oscuridad, ejecuta con precisión cuando llegue el momento.<br>
-
-
-                    <span style="color: #3F4A3C; font-size: 0.85rem;">► Código corto: CÓDIGO SOMBRA</span>
-
-
-                </li>
-
-
-                <li data-number="02">
-
-
-                    <strong style="color: #00C8A8;">SILENCIO DE ACERO</strong><br>
-
-
-                    <em style="color: #C2A878;">"El silencio afila tu mente, la palabra revela tu verdad."</em><br>
-
-
-                    Mantén la calma y la observación. Habla solo para aportar valor. El silencio absoluto
-
-
-                    es tu arma más poderosa, la comunicación mínima es tu escudo.<br>
-
-
-                    <span style="color: #3F4A3C; font-size: 0.85rem;">► Código corto: CÓDIGO ACERO</span>
-
-
-                </li>
-
-
-                <li data-number="03">
-
-
-                    <strong style="color: #00C8A8;">FORJA INVISIBLE</strong><br>
-
-
-                    <em style="color: #C2A878;">"La soledad forja tu espíritu, la unión multiplica tu fuerza."</em><br>
-
-
-                    Entrena individualmente con disciplina implacable, pero confía en el equipo para la
-
-
-                    victoria. La preparación personal es tu responsabilidad, la coordinación es nuestra fuerza.<br>
-
-
-                    <span style="color: #3F4A3C; font-size: 0.85rem;">► Código corto: CÓDIGO FORJA</span>
-
-
-                </li>
-
-
-                <li data-number="04">
-
-
-                    <strong style="color: #00C8A8;">PULSO FRÍO</strong><br>
-
-
-                    <em style="color: #C2A878;">"El peligro mide tu valor, la calma guía tu estrategia."</em><br>
-
-
-                    No dejes que la adrenalina rompa tu plan. Controla el ritmo, mantén la calma bajo presión,
-
-
-                    sigue la estrategia sin precipitación. El pánico mata, la frialdad salva.<br>
-
-
-                    <span style="color: #3F4A3C; font-size: 0.85rem;">► Código corto: CÓDIGO PULSO</span>
-
-
-                </li>
-
-
-                <li data-number="05">
-
-
-                    <strong style="color: #00C8A8;">VELO Y CLARIDAD</strong><br>
-
-
-                    <em style="color: #C2A878;">"La sombra oculta tu avance, la claridad asegura tu victoria."</em><br>
-
-
-                    Usa el sigilo para llegar al objetivo sin detección, la precisión para cerrar la operación
-
-
-                    sin error. Invisible hasta el momento crítico, letal cuando importa.<br>
-
-
-                    <span style="color: #3F4A3C; font-size: 0.85rem;">► Código corto: CÓDIGO VELO</span>
-
-
-                </li>
-
-
-            </ul>
-
-
-        </section>
-
-
-
-
-
-        <!-- CÓDIGO DE CONDUCTA RP -->
-
-
-        <section class="content-section">
-
-
-            <span class="section-tag">[NORMAS INTERNAS]</span>
-
-
-            <h2> CÓDIGO DE CONDUCTA RP</h2>
-
-
-            <p>
-
-
-                Como miembro de G.H.O.S.T., se espera que mantengas los más altos estándares de
-
-
-                roleplay táctico y respeto hacia la comunidad.
-
-
-            </p>
-
-
-
-
-
-            <div class="conduct-rules">
-
-
-                <div class="rule-item">
-
-
-                    <div class="rule-title">▶ REALISMO TÁCTICO</div>
-
-
-                    <p class="rule-desc">
-
-
-                        Mantén un enfoque realista en todas las operaciones. Nada de habilidades
-
-
-                        sobrehumanas, nada de tecnología futurista, nada de "soluciones mágicas".
-
-
-                        Si no es plausible en un contexto militar moderno, no lo hacemos.
-
-
-                    </p>
-
-
-                </div>
-
-
-
-
-
-                <div class="rule-item">
-
-
-                    <div class="rule-title">▶ RESPETO AL ROL</div>
-
-
-                    <p class="rule-desc">
-
-
-                        Respeta el rol de los demás operativos. No interrumpas escenas, no robes
-
-
-                        protagonismo, no fuerces situaciones. El roleplay es colaborativo, no competitivo.
-
-
-                    </p>
-
-
-                </div>
-
-
-
-
-
-                <div class="rule-item">
-
-
-                    <div class="rule-title">▶ COMUNICACIÓN IN-CHARACTER</div>
-
-
-                    <p class="rule-desc">
-
-
-                        Durante operaciones, mantén la comunicación en personaje. Usa jerga militar
-
-
-                        apropiada, códigos de radio, procedimientos tácticos. La inmersión es clave.
-
-
-                    </p>
-
-
-                </div>
-
-
-
-
-
-                <div class="rule-item">
-
-
-                    <div class="rule-title">▶ CONSECUENCIAS REALISTAS</div>
-
-
-                    <p class="rule-desc">
-
-
-                        Acepta las consecuencias de tus acciones. Si te hieren, actúa herido. Si
-
-
-                        fallas la misión, acepta el fracaso. No hay respawns, no hay second chances
-
-
-                        mágicas.
-
-
-                    </p>
-
-
-                </div>
-
-
-
-
-
-                <div class="rule-item">
-
-
-                    <div class="rule-title">▶ SEPARACIÓN IC/OOC</div>
-
-
-                    <p class="rule-desc">
-
-
-                        Lo que pasa in-character se queda in-character. No mezcles conflictos del
-
-
-                        rol con relaciones fuera del juego. La toxicidad no tiene lugar en G.H.O.S.T.
-
-
-                    </p>
-
-
-                </div>
-
-
-
-
-
-                <div class="rule-item">
-
-
-                    <div class="rule-title">▶ COMPROMISO CON LA NARRATIVA</div>
-
-
-                    <p class="rule-desc">
-
-
-                        Si inicias una misión, termínala. Si aceptas un rol, cúmplelo. La
-
-
-                        confiabilidad del operativo es fundamental para la cohesión de la unidad.
-
-
-                    </p>
-
-
-                </div>
-
-
-            </div>
-
-
-        </section>
-
-
-
-
-
-        <!-- JERARQUÍA INTERNA -->
-
-
-        <section class="content-section">
-
-
-            <span class="section-tag">[ESTRUCTURA ORGANIZACIONAL]</span>
-
-
-            <h2> JERARQUÍA INTERNA</h2>
-
-
-            <p>
-
-
-                G.H.O.S.T. mantiene una estructura de mando simplificada que prioriza la eficiencia
-
-
-                operativa sobre la burocracia militar tradicional.
-
-
-            </p>
-
-
-
-
-
-            <div class="hierarchy-structure">
-
-                <!-- TIER IV -->
-                <div class="rank-item">
-                    <div class="rank-header">
-                        <span class="rank-level">TIER IV - LIDERAZGO Y MANDO</span>
-                        <span class="rank-badge">CLASIFICACIÓN ALTA / COMANDO SUPERIOR</span>
-                    </div>
-                    <h3 class="rank-title">COMANDANTE / CAPITÁN / TENIENTE</h3>
-                    <p class="rank-desc">
-                        Máxima autoridad de la unidad operativa. Toman decisiones estratégicas, gestionan recursos humanos, coordinan múltiples escuadras en grandes operaciones y definen la dirección táctica de G.H.O.S.T.
-                    </p>
-                    <div class="rank-responsibilities">
-                        <span class="responsibility-tag">TOMA DE DECISIONES</span>
-                        <span class="responsibility-tag">PLANIFICACIÓN ESTRATÉGICA</span>
-                        <span class="responsibility-tag">COORDINACIÓN GENERAL</span>
-                    </div>
-                </div>
-
-                <!-- TIER III -->
-                <div class="rank-item">
-                    <div class="rank-header">
-                        <span class="rank-level">TIER III - ÉLITE TÁCTICA</span>
-                        <span class="rank-badge">CLASIFICACIÓN MEDIA / JEFATURA DE CAMPO</span>
-                    </div>
-                    <h3 class="rank-title">SARGENTO MAYOR / SARGENTO DE ESCUADRA</h3>
-                    <p class="rank-desc">
-                        Líderes de escuadra e instructores que supervisan la ejecución táctica en el terreno. Aseguran que la disciplina y los protocolos se cumplan al instante durante despliegues activos.
-                    </p>
-                    <div class="rank-responsibilities">
-                        <span class="responsibility-tag">LIDERAZGO DE ESCUADRA</span>
-                        <span class="responsibility-tag">EJECUCIÓN TÁCTICA</span>
-                        <span class="responsibility-tag">SUPERVISIÓN EN TERRENO</span>
-                    </div>
-                </div>
-
-                <!-- TIER II -->
-                <div class="rank-item">
-                    <div class="rank-header">
-                        <span class="rank-level">TIER II - SOPORTE DE COMBATE</span>
-                        <span class="rank-badge">CLASIFICACIÓN ESTÁNDAR / OPERADORES ESPECIALIZADOS</span>
-                    </div>
-                    <h3 class="rank-title">CABO Y ESPECIALISTAS TÁCTICOS</h3>
-                    <p class="rank-desc">
-                        Operadores de probada valía con experiencia técnica. Poseen roles clave en la logística, asalto, reconocimiento avanzado y misiones especializadas. Forman la columna vertebral veterana del despliegue.
-                    </p>
-                    <div class="rank-responsibilities">
-                        <span class="responsibility-tag">ROLES ESPECIALIZADOS</span>
-                        <span class="responsibility-tag">SOPORTE AVANZADO</span>
-                        <span class="responsibility-tag">EXPERIENCIA EN COMBATE</span>
-                    </div>
-                </div>
-
-                <!-- TIER I -->
-                <div class="rank-item">
-                    <div class="rank-header">
-                        <span class="rank-level">TIER I - INICIACIÓN</span>
-                        <span class="rank-badge">CLASIFICACIÓN INICIAL / LÍNEA DE FRENTE</span>
-                    </div>
-                    <h3 class="rank-title">OPERADOR SENIOR / OPERADOR</h3>
-                    <p class="rank-desc">
-                        El cuerpo de infantería fundamental. Encargados de la fuerza de asalto base, seguridad perimetral y ejecución de órdenes directas. Son la fuerza física bruta principal de cualquier maniobra operativa.
-                    </p>
-                    <div class="rank-responsibilities">
-                        <span class="responsibility-tag">ASALTO FRONTAL</span>
-                        <span class="responsibility-tag">SOPORTE BÁSICO</span>
-                        <span class="responsibility-tag">CUMPLIMIENTO DE ÓRDENES</span>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="classified-banner">
-
-
-                <p class="classified-text">LA JERARQUÍA SE BASA EN COMPETENCIA, NO EN ANTIGÜEDAD</p>
-
-
-            </div>
-
-
-        </section>
-
-
-
-
-
-    </div>
-
-
-
-
-
-    <!-- PIE DE PÁGINA -->
-
-
-    <footer class="tactical-footer">
-
-
-        <div class="footer-container">
-
-
-            <div class="footer-grid">
-
-
-                <div class="footer-section">
-
-
-                    <h4 class="footer-title">G.H.O.S.T.</h4>
-
-
-                    <p class="footer-text">
-
-
-                        Grupo de Hostigamiento y Operaciones de Sabotaje Táctico.
-
-
-                        Unidad contratista de élite.
-
-
-                    </p>
-
-
-                </div>
-
-
-                <div class="footer-section">
-
-
-                    <h4 class="footer-title">NAVEGACIÓN</h4>
-
-
-                    <ul class="footer-links">
-
-
-                        <li><a href="index.html">Inicio</a></li>
-
-
-                        <li><a href="operatives.html">Operativos</a></li>
-
-
-                        <li><a href="operations.html">Operaciones</a></li>
-
-
-                        <li><a href="equipment.html">Equipamiento</a></li>
-
-
-                    </ul>
-
-
-                </div>
-
-
-                <div class="footer-section">
-
-
-                    <h4 class="footer-title">RECURSOS</h4>
-
-
-                    <ul class="footer-links">
-
-
-                        <li><a href="protocols.html">Protocolos</a></li>
-
-
-                        <li><a href="contact.html">Contacto</a></li>
-
-
-                        <li><a href="https://discord.com/">Discord</a>
-
-
-                        </li>
-
-
-                    </ul>
-
-
-                </div>
-
-
-                <div class="footer-section">
-
-
-                    <h4 class="footer-title">AVISO LEGAL</h4>
-
-
-                    <p class="footer-text footer-disclaimer">
-
-
-                        Esta es una comunidad de roleplay ficticia.
-
-
-                        Ninguna operación o actividad es real.
-
-
-                    </p>
-
-
-                </div>
-
-
-            </div>
-
-
-            <div class="footer-bottom">
-
-
-                <p class="footer-copyright">
-
-
-                    © 2025 G.H.O.S.T. TACTICAL OPERATIONS | TODOS LOS DERECHOS RESERVADOS
-
-
-                </p>
-
-
-                <div class="footer-badge">
-
-
-                    <span class="badge-text">UNIDAD FICTICIA</span>
-
-
-                    <span class="badge-icon">◆</span>
-
-
-                </div>
-
-
-            </div>
-
-
-        </div>
-
-
-    </footer>
-
-
-    <script src="assets/js/sound-effects.js"></script>
-
-
-    <script src="assets/js/music-player.js"></script>
-
-
-    <script src="assets/js/cursor-glow.js"></script>
-
-
-    <script src="assets/js/smart-nav.js"></script>
-    <script src="assets/js/discord-auth.js"></script>
-
-
-
-
-
-    <script>
-
-
-        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
-
-
-    </script>
-
-
-    <script defer src="/_vercel/speed-insights/script.js"></script>
-
-
-    <script defer src="/_vercel/insights/script.js"></script>
-
-
-</body>
-
-
-
-
-
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>G.H.O.S.T. | Acerca de</title>
+
+		<!-- SEO y Metatags -->
+		<meta
+			name="description"
+			content="G.H.O.S.T. - Conoce la historia, jerarquía y código de conducta de nuestra unidad de simulación militar y roleplay táctico."
+		/>
+		<meta
+			name="keywords"
+			content="ghost, tactical, history, hierarchy, roleplay, rules"
+		/>
+		<meta name="author" content="G.H.O.S.T. Tactical Operations" />
+		<meta name="theme-color" content="#0a0a0a" />
+		<link
+			rel="canonical"
+			href="https://ghost-tactical.vercel.app/about.html"
+		/>
+
+		<!-- Open Graph / Redes Sociales -->
+		<meta property="og:type" content="website" />
+		<meta
+			property="og:url"
+			content="https://ghost-tactical.vercel.app/about.html"
+		/>
+		<meta property="og:title" content="G.H.O.S.T. | Acerca de" />
+		<meta
+			property="og:description"
+			content="Conoce la historia, jerarquía y código de conducta de G.H.O.S.T."
+		/>
+		<meta
+			property="og:image"
+			content="https://ghost-tactical.vercel.app/GHOST_Logo_v4.webp"
+		/>
+
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta
+			property="twitter:url"
+			content="https://ghost-tactical.vercel.app/about.html"
+		/>
+		<meta property="twitter:title" content="G.H.O.S.T. | Acerca de" />
+		<meta
+			property="twitter:description"
+			content="Conoce la historia, jerarquía y código de conducta de G.H.O.S.T."
+		/>
+		<meta
+			property="twitter:image"
+			content="https://ghost-tactical.vercel.app/GHOST_Logo_v4.webp"
+		/>
+
+		<link rel="icon" type="image/png" href="/GHOST_Logo_v4.webp" />
+		<link rel="stylesheet" href="assets/css/style.css" />
+		<link rel="stylesheet" href="assets/css/about.css" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="preload"
+			as="style"
+			href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;900&display=optional"
+		/>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;900&display=optional"
+			rel="stylesheet"
+		/>
+	</head>
+
+	<body class="compact-layout">
+		<!-- NAVEGACIÓN -->
+
+		<nav class="tactical-nav">
+			<div class="nav-container">
+				<div class="nav-brand">
+					<span class="brand-icon">◆</span>
+					<span class="brand-text">G.H.O.S.T.</span>
+					<span class="brand-subtitle">TACTICAL OPERATIONS</span>
+				</div>
+				<button class="nav-toggle" aria-label="Abrir menú">
+					<span class="nav-toggle-icon"></span>
+				</button>
+
+				<div id="music-icon-placeholder" class="music-icon-container" style="display:none;"></div>
+				<ul class="nav-menu">
+					<li><a href="index.html">INICIO</a></li>
+					<li><a href="about.html" class="active">ACERCA DE</a></li>
+					<li><a href="operatives.html">OPERATIVOS</a></li>
+					<li><a href="operations.html">OPERACIONES</a></li>
+					<li><a href="equipment.html">EQUIPAMIENTO</a></li>
+					<li><a href="protocols.html">PROTOCOLOS</a></li>
+					<li><a href="contact.html">CONTACTO</a></li>
+				</ul>
+				<!-- Global Nav Auth Widget -->
+				<div class="nav-auth-widget">
+					<a
+						href="/api/auth/login"
+						id="nav-login-btn"
+						class="nav-login-btn"
+					>
+						<span class="icon">🔐</span> ACCESO
+					</a>
+					<div id="nav-user-panel" class="nav-user-panel">
+						<img
+							id="nav-user-avatar"
+							class="nav-user-avatar"
+							src=""
+							alt="Avatar"
+						/>
+						<div class="nav-user-info">
+							<span class="nav-user-role">OPERATIVO</span>
+							<span
+								id="nav-user-name"
+								class="nav-user-name"
+							></span>
+						</div>
+						<button
+							id="nav-logout-btn"
+							class="nav-logout-btn"
+							title="Cerrar sesión"
+						>
+							⏏
+						</button>
+					</div>
+				</div>
+			</div>
+		</nav>
+
+		<!-- SECCIÓN HERO -->
+		<section class="about-hero">
+			<div class="about-hero-content">
+				<p
+					id="hero-personal-greeting"
+					class="hero-subtitle hero-greeting"
+					style="
+						font-size: 0.9rem;
+						margin-bottom: 0.5rem;
+						letter-spacing: 2px;
+						color: var(--color-cyan);
+					"
+				>
+					// CONECTANDO CON SERVIDORES DISCORD... //
+				</p>
+				<h1>ACERCA DE G.H.O.S.T.</h1>
+				<p class="about-hero-subtitle">
+					// INFORMACIÓN CLASIFICADA DE LA UNIDAD
+				</p>
+			</div>
+		</section>
+
+		<!-- CONTENIDO -->
+		<div class="about-content">
+			<!-- HISTORIA -->
+			<section class="content-section">
+				<span class="section-tag">[ARCHIVO HISTÓRICO]</span>
+				<h2>HISTORIA DE LA UNIDAD</h2>
+				<p>
+					G.H.O.S.T. (Grupo de Hostigamiento y Operaciones de Sabotaje
+					Táctico) fue fundado en respuesta a la creciente necesidad
+					de operaciones encubiertas que los ejércitos convencionales
+					no podían o no querían realizar. Sin banderas nacionales que
+					defender, sin políticas que seguir, sin rostros que
+					recordar.
+				</p>
+				<p>
+					La unidad nació de las cenizas de operadores veteranos
+					desilusionados con las estructuras militares tradicionales.
+					Exsoldados de fuerzas especiales, exagentes de inteligencia,
+					exmercenarios con un objetivo común: profesionalismo
+					absoluto, eficiencia letal y discreción total.
+				</p>
+				<p>
+					Desde sus primeras operaciones en zonas de conflicto no
+					declaradas, G.H.O.S.T. ha construido una reputación en las
+					sombras. No aparecemos en medios, no reclamamos victorias,
+					no dejamos rastro. Pero nuestros clientes saben que cuando
+					nos contratan, la misión se cumple.
+				</p>
+
+				<div class="classified-banner">
+					<p class="classified-text">
+						█ FUNDACIÓN: [CLASIFICADO] █ OPERACIONES COMPLETADAS:
+						247+ █ TASA DE ÉXITO: 98.7% █
+					</p>
+				</div>
+			</section>
+
+			<!-- NATURALEZA CONTRATISTA -->
+			<section class="content-section">
+				<span class="section-tag">[INFORMACIÓN CORPORATIVA]</span>
+				<h2>NATURALEZA COMO CONTRATISTA MILITAR</h2>
+				<p>
+					G.H.O.S.T. opera como una empresa militar privada (PMC)
+					independiente. No respondemos ante gobiernos, no tenemos
+					lealtades políticas, no seguimos agendas ideológicas.
+					Nuestro único compromiso es con el contrato y la misión.
+				</p>
+				<p>
+					Trabajamos con clientes selectos que requieren operaciones
+					que no pueden vincularse oficialmente a ninguna nación o
+					entidad. Proporcionamos negación plausible completa.
+					Nuestros operativos no llevan identificación, no portan
+					banderas, no dejan testigos que puedan comprometer al
+					cliente.
+				</p>
+				<p>
+					La financiación de la unidad proviene exclusivamente de
+					contratos privados. No recibimos subsidios estatales ni
+					apoyo logístico de ningún gobierno. Esta independencia
+					financiera nos permite mantener nuestra autonomía operativa
+					y selectividad de contratos.
+				</p>
+				<p>
+					<strong style="color: var(--color-cyan)"
+						>CÓDIGO DE CONTRATACIÓN:</strong
+					><br />
+					No aceptamos contratos que involucren objetivos civiles no
+					combatientes, terrorismo, tráfico humano o narcotráfico.
+					Mantenemos estándares éticos dentro del espectro gris en el
+					que operamos.
+				</p>
+			</section>
+
+			<!-- ESPECIALIDADES -->
+			<section class="content-section">
+				<span class="section-tag">[CAPACIDADES OPERATIVAS]</span>
+				<h2>ENFOQUE OPERATIVO</h2>
+				<p>
+					G.H.O.S.T. se especializa en operaciones encubiertas y de
+					precisión. Nuestro enfoque táctico se construye sobre cuatro
+					pilares fundamentales: hostigamiento selectivo, sabotaje
+					encubierto, infiltración silenciosa y comunicación
+					codificada. Cada operación se ejecuta con mínima exposición
+					y máxima eficiencia.
+				</p>
+
+				<div class="specialty-grid">
+					<div class="specialty-card">
+						<div class="specialty-icon">◆</div>
+						<h3 class="specialty-title">HOSTIGAMIENTO SELECTIVO</h3>
+						<p class="specialty-desc">
+							Operaciones de desgaste estratégico para
+							desestabilizar al enemigo. No atacamos
+							indiscriminadamente; cada golpe tiene un propósito
+							táctico. Emboscadas coordinadas, ataques de
+							precisión, eliminación de blancos de alto valor.
+							Convertimos la seguridad del enemigo en paranoia
+							constante sin revelar nuestra posición.
+						</p>
+					</div>
+
+					<div class="specialty-card">
+						<div class="specialty-icon">▲</div>
+						<h3 class="specialty-title">SABOTAJE TÁCTICO</h3>
+						<p class="specialty-desc">
+							Neutralización de infraestructura crítica con mínima
+							exposición. No generamos explosiones espectaculares;
+							creamos fallas silenciosas. Sistemas de
+							comunicación, redes logísticas, cadenas de mando:
+							todo colapsa sin que nadie sepa cómo ni cuándo. El
+							enemigo descubre el daño cuando ya es irreversible.
+						</p>
+					</div>
+
+					<div class="specialty-card">
+						<div class="specialty-icon">●</div>
+						<h3 class="specialty-title">INFILTRACIÓN ENCUBIERTA</h3>
+						<p class="specialty-desc">
+							Penetración profunda en territorio hostil sin
+							detección. Comunicación breve, clara y codificada en
+							todo momento. Recopilación de inteligencia,
+							reconocimiento de objetivos, inserción silenciosa.
+							Nos movemos como fantasmas: sin ruido, sin rastro,
+							sin testigos. Nuestros códigos operacionales guían
+							cada paso, cada decisión y cada extracción.
+						</p>
+					</div>
+				</div>
+
+				<div class="click-hint">
+					PASA EL CURSOR SOBRE LAS TARJETAS PARA EFECTO DE SONIDO
+				</div>
+			</section>
+
+			<!-- CÓDIGO G.H.O.S.T.S. -->
+
+			<section class="content-section">
+				<span class="section-tag">[DOCTRINA OPERACIONAL]</span>
+				<h2>CÓDIGO G.H.O.S.T.</h2>
+				<p>
+					Nuestra doctrina operativa se fundamenta en cinco principios
+					que guían cada decisión, cada movimiento, cada operación.
+					Estos códigos no son solo palabras, son el alma de
+					G.H.O.S.T.
+				</p>
+				<ul class="philosophy-list">
+					<li data-number="01">
+						<strong style="color: #00c8a8">SOMBRA Y ALBA</strong
+						><br />
+						<em style="color: #c2a878"
+							>"La tiniebla prueba tu paciencia, la luz enseña tu
+							propósito."</em
+						><br />
+						La misión exige resistencia en la espera y claridad en
+						la acción. Mantén la paciencia en la oscuridad, ejecuta
+						con precisión cuando llegue el momento.<br />
+						<span style="color: #3f4a3c; font-size: 0.85rem"
+							>► Código corto: CÓDIGO SOMBRA</span
+						>
+					</li>
+
+					<li data-number="02">
+						<strong style="color: #00c8a8">SILENCIO DE ACERO</strong
+						><br />
+						<em style="color: #c2a878"
+							>"El silencio afila tu mente, la palabra revela tu
+							verdad."</em
+						><br />
+						Mantén la calma y la observación. Habla solo para
+						aportar valor. El silencio absoluto es tu arma más
+						poderosa, la comunicación mínima es tu escudo.<br />
+						<span style="color: #3f4a3c; font-size: 0.85rem"
+							>► Código corto: CÓDIGO ACERO</span
+						>
+					</li>
+
+					<li data-number="03">
+						<strong style="color: #00c8a8">FORJA INVISIBLE</strong
+						><br />
+						<em style="color: #c2a878"
+							>"La soledad forja tu espíritu, la unión multiplica
+							tu fuerza."</em
+						><br />
+						Entrena individualmente con disciplina implacable, pero
+						confía en el equipo para la victoria. La preparación
+						personal es tu responsabilidad, la coordinación es
+						nuestra fuerza.<br />
+						<span style="color: #3f4a3c; font-size: 0.85rem"
+							>► Código corto: CÓDIGO FORJA</span
+						>
+					</li>
+
+					<li data-number="04">
+						<strong style="color: #00c8a8">PULSO FRÍO</strong><br />
+						<em style="color: #c2a878"
+							>"El peligro mide tu valor, la calma guía tu
+							estrategia."</em
+						><br />
+						No dejes que la adrenalina rompa tu plan. Controla el
+						ritmo, mantén la calma bajo presión, sigue la estrategia
+						sin precipitación. El pánico mata, la frialdad salva.<br />
+						<span style="color: #3f4a3c; font-size: 0.85rem"
+							>► Código corto: CÓDIGO PULSO</span
+						>
+					</li>
+					<li data-number="05">
+						<strong style="color: #00c8a8">VELO Y CLARIDAD</strong
+						><br />
+						<em style="color: #c2a878"
+							>"La sombra oculta tu avance, la claridad asegura tu
+							victoria."</em
+						><br />
+						Usa el sigilo para llegar al objetivo sin detección, la
+						precisión para cerrar la operación sin error. Invisible
+						hasta el momento crítico, letal cuando importa.<br />
+						<span style="color: #3f4a3c; font-size: 0.85rem"
+							>► Código corto: CÓDIGO VELO</span
+						>
+					</li>
+				</ul>
+			</section>
+
+			<!-- CÓDIGO DE CONDUCTA RP -->
+			<section class="content-section">
+				<span class="section-tag">[NORMAS INTERNAS]</span>
+				<h2>CÓDIGO DE CONDUCTA RP</h2>
+				<p>
+					Como miembro de G.H.O.S.T., se espera que mantengas los más
+					altos estándares de roleplay táctico y respeto hacia la
+					comunidad.
+				</p>
+
+				<div class="conduct-rules">
+					<div class="rule-item">
+						<div class="rule-title">▶ REALISMO TÁCTICO</div>
+						<p class="rule-desc">
+							Mantén un enfoque realista en todas las operaciones.
+							Nada de habilidades sobrehumanas, nada de tecnología
+							futurista, nada de "soluciones mágicas". Si no es
+							plausible en un contexto militar moderno, no lo
+							hacemos.
+						</p>
+					</div>
+
+					<div class="rule-item">
+						<div class="rule-title">▶ RESPETO AL ROL</div>
+						<p class="rule-desc">
+							Respeta el rol de los demás operativos. No
+							interrumpas escenas, no robes protagonismo, no
+							fuerces situaciones. El roleplay es colaborativo, no
+							competitivo.
+						</p>
+					</div>
+
+					<div class="rule-item">
+						<div class="rule-title">
+							▶ COMUNICACIÓN IN-CHARACTER
+						</div>
+						<p class="rule-desc">
+							Durante operaciones, mantén la comunicación en
+							personaje. Usa jerga militar apropiada, códigos de
+							radio, procedimientos tácticos. La inmersión es
+							clave.
+						</p>
+					</div>
+
+					<div class="rule-item">
+						<div class="rule-title">▶ CONSECUENCIAS REALISTAS</div>
+						<p class="rule-desc">
+							Acepta las consecuencias de tus acciones. Si te
+							hieren, actúa herido. Si fallas la misión, acepta el
+							fracaso. No hay respawns, no hay second chances
+							mágicas.
+						</p>
+					</div>
+
+					<div class="rule-item">
+						<div class="rule-title">▶ SEPARACIÓN IC/OOC</div>
+						<p class="rule-desc">
+							Lo que pasa in-character se queda in-character. No
+							mezcles conflictos del rol con relaciones fuera del
+							juego. La toxicidad no tiene lugar en G.H.O.S.T.
+						</p>
+					</div>
+
+					<div class="rule-item">
+						<div class="rule-title">
+							▶ COMPROMISO CON LA NARRATIVA
+						</div>
+						<p class="rule-desc">
+							Si inicias una misión, termínala. Si aceptas un rol,
+							cúmplelo. La confiabilidad del operativo es
+							fundamental para la cohesión de la unidad.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<!-- JERARQUÍA INTERNA -->
+			<section class="content-section">
+				<span class="section-tag">[ESTRUCTURA ORGANIZACIONAL]</span>
+				<h2>JERARQUÍA INTERNA</h2>
+				<p>
+					G.H.O.S.T. mantiene una estructura de mando simplificada que
+					prioriza la eficiencia operativa sobre la burocracia militar
+					tradicional.
+				</p>
+
+				<div class="hierarchy-structure">
+					<!-- TIER IV -->
+					<div class="rank-item">
+						<div class="rank-header">
+							<span class="rank-level"
+								>TIER IV - LIDERAZGO Y MANDO</span
+							>
+							<span class="rank-badge"
+								>CLASIFICACIÓN ALTA / COMANDO SUPERIOR</span
+							>
+						</div>
+						<h3 class="rank-title">
+							COMANDANTE / CAPITÁN / TENIENTE
+						</h3>
+						<p class="rank-desc">
+							Máxima autoridad de la unidad operativa. Toman
+							decisiones estratégicas, gestionan recursos humanos,
+							coordinan múltiples escuadras en grandes operaciones
+							y definen la dirección táctica de G.H.O.S.T.
+						</p>
+						<div class="rank-responsibilities">
+							<span class="responsibility-tag"
+								>TOMA DE DECISIONES</span
+							>
+							<span class="responsibility-tag"
+								>PLANIFICACIÓN ESTRATÉGICA</span
+							>
+							<span class="responsibility-tag"
+								>COORDINACIÓN GENERAL</span
+							>
+						</div>
+					</div>
+
+					<!-- TIER III -->
+					<div class="rank-item">
+						<div class="rank-header">
+							<span class="rank-level"
+								>TIER III - ÉLITE TÁCTICA</span
+							>
+							<span class="rank-badge"
+								>CLASIFICACIÓN MEDIA / JEFATURA DE CAMPO</span
+							>
+						</div>
+						<h3 class="rank-title">
+							SARGENTO MAYOR / SARGENTO DE ESCUADRA
+						</h3>
+						<p class="rank-desc">
+							Líderes de escuadra e instructores que supervisan la
+							ejecución táctica en el terreno. Aseguran que la
+							disciplina y los protocolos se cumplan al instante
+							durante despliegues activos.
+						</p>
+						<div class="rank-responsibilities">
+							<span class="responsibility-tag"
+								>LIDERAZGO DE ESCUADRA</span
+							>
+							<span class="responsibility-tag"
+								>EJECUCIÓN TÁCTICA</span
+							>
+							<span class="responsibility-tag"
+								>SUPERVISIÓN EN TERRENO</span
+							>
+						</div>
+					</div>
+
+					<!-- TIER II -->
+					<div class="rank-item">
+						<div class="rank-header">
+							<span class="rank-level"
+								>TIER II - SOPORTE DE COMBATE</span
+							>
+							<span class="rank-badge"
+								>CLASIFICACIÓN ESTÁNDAR / OPERADORES
+								ESPECIALIZADOS</span
+							>
+						</div>
+						<h3 class="rank-title">
+							CABO Y ESPECIALISTAS TÁCTICOS
+						</h3>
+						<p class="rank-desc">
+							Operadores de probada valía con experiencia técnica.
+							Poseen roles clave en la logística, asalto,
+							reconocimiento avanzado y misiones especializadas.
+							Forman la columna vertebral veterana del despliegue.
+						</p>
+						<div class="rank-responsibilities">
+							<span class="responsibility-tag"
+								>ROLES ESPECIALIZADOS</span
+							>
+							<span class="responsibility-tag"
+								>SOPORTE AVANZADO</span
+							>
+							<span class="responsibility-tag"
+								>EXPERIENCIA EN COMBATE</span
+							>
+						</div>
+					</div>
+
+					<!-- TIER I -->
+					<div class="rank-item">
+						<div class="rank-header">
+							<span class="rank-level">TIER I - INICIACIÓN</span>
+							<span class="rank-badge"
+								>CLASIFICACIÓN INICIAL / LÍNEA DE FRENTE</span
+							>
+						</div>
+						<h3 class="rank-title">OPERADOR SENIOR / OPERADOR</h3>
+						<p class="rank-desc">
+							El cuerpo de infantería fundamental. Encargados de
+							la fuerza de asalto base, seguridad perimetral y
+							ejecución de órdenes directas. Son la fuerza física
+							bruta principal de cualquier maniobra operativa.
+						</p>
+						<div class="rank-responsibilities">
+							<span class="responsibility-tag"
+								>ASALTO FRONTAL</span
+							>
+							<span class="responsibility-tag"
+								>SOPORTE BÁSICO</span
+							>
+							<span class="responsibility-tag"
+								>CUMPLIMIENTO DE ÓRDENES</span
+							>
+						</div>
+					</div>
+				</div>
+
+				<div class="classified-banner">
+					<p class="classified-text">
+						LA JERARQUÍA SE BASA EN COMPETENCIA, NO EN ANTIGÜEDAD
+					</p>
+				</div>
+			</section>
+		</div>
+
+		<!-- PIE DE PÁGINA -->
+		<footer class="tactical-footer">
+			<div class="footer-container">
+				<div class="footer-grid">
+					<div class="footer-section">
+						<h4 class="footer-title">G.H.O.S.T.</h4>
+						<p class="footer-text">
+							Grupo de Hostigamiento y Operaciones de Sabotaje
+							Táctico. Unidad contratista de élite.
+						</p>
+					</div>
+
+					<div class="footer-section">
+						<h4 class="footer-title">NAVEGACIÓN</h4>
+						<ul class="footer-links">
+							<li><a href="index.html">Inicio</a></li>
+							<li><a href="operatives.html">Operativos</a></li>
+							<li><a href="operations.html">Operaciones</a></li>
+							<li><a href="equipment.html">Equipamiento</a></li>
+						</ul>
+					</div>
+
+					<div class="footer-section">
+						<h4 class="footer-title">RECURSOS</h4>
+						<ul class="footer-links">
+							<li><a href="protocols.html">Protocolos</a></li>
+							<li><a href="contact.html">Contacto</a></li>
+							<li><a href="https://discord.com/">Discord</a></li>
+						</ul>
+					</div>
+
+					<div class="footer-section">
+						<h4 class="footer-title">AVISO LEGAL</h4>
+						<p class="footer-text footer-disclaimer">
+							Esta es una comunidad de roleplay ficticia. Ninguna
+							operación o actividad es real.
+						</p>
+					</div>
+				</div>
+				<div class="footer-bottom">
+					<p class="footer-copyright">
+						© 2025 G.H.O.S.T. TACTICAL OPERATIONS | TODOS LOS
+						DERECHOS RESERVADOS
+					</p>
+
+					<div class="footer-badge">
+						<span class="badge-text">UNIDAD FICTICIA</span>
+						<span class="badge-icon">◆</span>
+					</div>
+				</div>
+			</div>
+		</footer>
+
+		<script src="assets/js/sound-effects.js"></script>
+		<script src="assets/js/music-player.js"></script>
+		<script src="assets/js/cursor-glow.js"></script>
+		<script src="assets/js/smart-nav.js"></script>
+		<script src="assets/js/discord-auth.js"></script>
+
+		<script>
+			window.si =
+				window.si ||
+				function () {
+					(window.siq = window.siq || []).push(arguments);
+				};
+		</script>
+		<script defer src="/_vercel/speed-insights/script.js"></script>
+		<script defer src="/_vercel/insights/script.js"></script>
+	</body>
 </html>
-
-

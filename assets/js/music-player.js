@@ -53,10 +53,28 @@
 
     // Crear icono de música en el header
     function createMusicIcon() {
+        // check for pre-rendered placeholder
+        const placeholder = document.getElementById('music-icon-placeholder');
+        if (placeholder) {
+            placeholder.style.display = 'flex';
+            placeholder.innerHTML = `
+                <button class="music-toggle-btn" aria-label="Control de música">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 18V5l12-2v13"></path>
+                        <circle cx="6" cy="18" r="3"></circle>
+                        <circle cx="18" cy="16" r="3"></circle>
+                    </svg>
+                </button>
+            `;
+            musicIcon = placeholder.querySelector('.music-toggle-btn');
+            musicIcon.addEventListener('click', toggleMusicPanel);
+            return;
+        }
+
         const navMenu = document.querySelector('.nav-menu');
         if (!navMenu) return;
 
-        // Contenedor del icono
+        // Contenedor del icono (fallback)
         const iconContainer = document.createElement('div');
         iconContainer.className = 'music-icon-container';
         iconContainer.innerHTML = `

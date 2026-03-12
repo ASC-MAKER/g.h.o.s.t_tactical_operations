@@ -1690,6 +1690,14 @@ body::after {
     margin-left: auto;
     display: flex;
     align-items: center;
+    /* reserve enough room for login or user panel to avoid shifts */
+    min-width: 210px;
+    height: 2.5rem;
+}
+
+/* child elements inherit height of the widget for consistency */
+.nav-auth-widget > * {
+    height: 100%;
 }
 
 .nav-login-btn {
@@ -1698,7 +1706,8 @@ body::after {
     gap: 0.5rem;
     background: rgba(0, 200, 168, 0.1);
     color: var(--color-cyan);
-    padding: 0.5rem 1rem;
+    /* vertical padding removed; fixed height handles sizing */
+    padding: 0 1rem;
     font-family: var(--font-display);
     font-size: 0.8rem;
     font-weight: 700;
@@ -1720,7 +1729,7 @@ body::after {
     gap: 0.8rem;
     background: rgba(0, 200, 168, 0.05);
     border: 1px solid rgba(0, 200, 168, 0.5);
-    padding: 0.3rem 0.8rem;
+    padding: 0 0.8rem;
     border-radius: 2px;
 }
 
@@ -1772,6 +1781,23 @@ body::after {
     transform: scale(1.1);
 }
 
+/* reserve vertical space for dynamic hero greeting text */
+.hero-greeting {
+    min-height: 2.4em; /* roughly two lines of text */
+    line-height: 1.2;
+}
+
+/* placeholder container for music icon; hidden until script activates */
+.music-icon-container {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Classified Intel System */
+
 /* Classified Intel System */
 .classified-intel {
     position: relative;
@@ -1779,6 +1805,8 @@ body::after {
     border: 1px solid var(--color-red);
     transition: var(--transition-tactical);
     margin: 2rem 0;
+    /* ensure height stays constant when blur is toggled */
+    min-height: 12rem;
 }
 
 .classified-intel.unlocked {

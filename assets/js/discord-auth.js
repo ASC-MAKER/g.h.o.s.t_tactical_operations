@@ -68,6 +68,12 @@
         // Classified Intel elements
         const classifiedSections = document.querySelectorAll('.classified-intel');
 
+        // lazy‑load equipment images to reduce initial shift
+        const equipImages = document.querySelectorAll('.equipment-img');
+        equipImages.forEach(img => {
+            img.setAttribute('loading', 'lazy');
+        });
+
         // Handle logout
         const doLogout = (e) => {
             e.preventDefault();
