@@ -8,19 +8,37 @@
 # OS files
 .DS_Store
 Thumbs.db
+desktop.ini
 
 # Logs
 *.log
+npm-debug.log*
 
 # Temporary files
 *.tmp
 *.bak
 .backup
 
-# Node modules (if you add any build tools later)
+# Node
 node_modules/
+package-lock.json
+
+# Python cache (inject_hero.py, etc.)
+__pycache__/
+*.pyc
+*.pyo
 
 # Environment variables (NEVER commit these)
 .env
 .env.local
 .env.*.local
+.env.production
+.env.development
+
+# Vercel
+.vercel/
+
+# Build output
+dist/
+build/
+.output/

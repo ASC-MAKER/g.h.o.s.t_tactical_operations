@@ -30,15 +30,15 @@ module.exports = async function handler(req, res) {
     try {
         const { discord_id, discord_username, action, payload } = req.body || {};
 
-        if (!action) {
-            return res.status(400).json({ error: 'Missing required field: action' });
+        if (!discord_id || !action) {
+            return res.status(400).json({ error: 'Missing required fields: discord_id, action' });
         }
 
         const { data, error } = await supabase
             .from('ghost_data')
             .insert([
                 {
-                    discord_id: discord_id || null,
+                    discord_id,
                     discord_username: discord_username || null,
                     action,
                     payload: payload || {},

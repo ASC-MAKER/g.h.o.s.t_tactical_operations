@@ -5,7 +5,7 @@ module.exports = async function handler(req, res) {
     if (req.method === 'OPTIONS') {
         res.setHeader('Access-Control-Allow-Origin', '*');
         res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-        res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+        res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
         return res.status(204).end();
     }
 
@@ -13,18 +13,32 @@ module.exports = async function handler(req, res) {
         return res.status(405).json({ error: 'Method not allowed. Use POST.' });
     }
 
+    // Require API_SECRET for authentication
+    const apiSecret = process.env.API_SECRET;
+    if (!apiSecret) {
+        console.error('API_SECRET not configured on server.');
+        return res.status(500).json({ error: 'Server misconfiguration' });
+    }
+
+    const authHeader = req.headers['authorization'] || '';
+    const token = authHeader.replace('Bearer ', '');
+
+    if (token !== apiSecret) {
+        return res.status(401).json({ error: 'Unauthorized — invalid or missing Bearer token' });
+    }
+
     try {
         const { discord_id, discord_username, action, payload } = req.body || {};
 
-        if (!action) {
-            return res.status(400).json({ error: 'Missing required field: action' });
+        if (!discord_id || !action) {
+            return res.status(400).json({ error: 'Missing required fields: discord_id, action' });
         }
 
         const { data, error } = await supabase
             .from('ghost_data')
             .insert([
                 {
-                    discord_id: discord_id || null,
+                    discord_id,
                     discord_username: discord_username || null,
                     action,
                     payload: payload || {},
