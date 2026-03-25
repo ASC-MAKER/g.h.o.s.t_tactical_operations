@@ -434,3 +434,60 @@
         font-size: 2rem;
     }
 }
+/* SECCIÓN DE LLAMADA A LA ACCIÓN (CTA) */
+
+.protocol-cta {
+    margin: 4rem auto;
+    max-width: 1000px;
+    padding: 3rem;
+    background: linear-gradient(135deg, rgba(0, 200, 168, 0.05) 0%, rgba(13, 13, 13, 0.8) 100%);
+    border: 1px solid var(--color-cyan);
+    position: relative;
+    text-align: center;
+    overflow: hidden;
+}
+
+.protocol-cta::after {
+    content: 'TOP SECRET';
+    position: absolute;
+    top: 10px;
+    right: -30px;
+    background: var(--color-red);
+    color: #fff;
+    padding: 0.2rem 3rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    transform: rotate(45deg);
+    opacity: 0.5;
+}
+
+.cta-content h3 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: #fff;
+    letter-spacing: 3px;
+    margin-bottom: 1rem;
+}
+
+.cta-content p {
+    color: var(--color-sand);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-actions {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+@media (max-width: 768px) {
+    .cta-actions {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}

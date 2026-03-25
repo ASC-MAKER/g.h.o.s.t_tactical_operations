@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+    <!-- Root Pages -->
+    <url>
+        <loc>https://ghost-tactical.vercel.app/</loc>
+        <image:image>
+            <image:loc>https://ghost-tactical.vercel.app/GHOST_Logo_v4.webp</image:loc>
+            <image:caption>Logo Oficial de la Comunidad G.H.O.S.T. - Unidad MilSim</image:caption>
+        </image:image>
+        <lastmod>2026-03-25</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+    </url>
+    <url>
+        <loc>https://ghost-tactical.vercel.app/about.html</loc>
+        <lastmod>2026-03-25</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://ghost-tactical.vercel.app/operatives.html</loc>
+        <lastmod>2026-03-25</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://ghost-tactical.vercel.app/equipment.html</loc>
+        <image:image>
+            <image:loc>https://ghost-tactical.vercel.app/assets/img/GPNVG-18_OPS.png</image:loc>
+            <image:caption>Visor nocturno panorámico GPNVG-18 - Comunidad G.H.O.S.T.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://ghost-tactical.vercel.app/assets/img/HK416_OPS.png</image:loc>
+            <image:caption>HK416 Táctico - Comunidad G.H.O.S.T.</image:caption>
+        </image:image>
+        <lastmod>2026-03-25</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://ghost-tactical.vercel.app/contact.html</loc>
+        <lastmod>2026-03-25</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+
+    <!-- Operaciones Hub -->
+    <url>
+        <loc>https://ghost-tactical.vercel.app/comunidad.html</loc>
+        <lastmod>2026-03-25</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://ghost-tactical.vercel.app/operaciones/</loc>
+        <lastmod>2026-03-25</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://ghost-tactical.vercel.app/operaciones/operacion-viento-helado.html</loc>
+        <image:image>
+            <image:loc>https://ghost-tactical.vercel.app/assets/img/MOUNTAINS_MAP.png</image:loc>
+            <image:caption>Mapa Táctico - Operación Viento Helado - Sierra Norte</image:caption>
+        </image:image>
+        <lastmod>2026-03-25</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://ghost-tactical.vercel.app/operaciones/operacion-noche-roja.html</loc>
+        <image:image>
+            <image:loc>https://ghost-tactical.vercel.app/assets/img/INDUSTRIAL_MAP.png</image:loc>
+            <image:caption>Mapa Táctico - Operación Noche Roja - Sector Urbano 7-Alpha</image:caption>
+        </image:image>
+        <lastmod>2026-03-25</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://ghost-tactical.vercel.app/operaciones/operacion-espectro-gris.html</loc>
+        <lastmod>2026-03-25</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+
+    <!-- Protocolos Hub -->
+    <url>
+        <loc>https://ghost-tactical.vercel.app/protocolos/</loc>
+        <lastmod>2026-03-25</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://ghost-tactical.vercel.app/protocolos/protocolo-combate.html</loc>
+        <lastmod>2026-03-25</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://ghost-tactical.vercel.app/protocolos/protocolo-comunicacion.html</loc>
+        <lastmod>2026-03-25</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://ghost-tactical.vercel.app/protocolos/protocolo-infiltracion.html</loc>
+        <lastmod>2026-03-25</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://ghost-tactical.vercel.app/protocolos/protocolo-reglas-enfrentamiento.html</loc>
+        <lastmod>2026-03-25</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://ghost-tactical.vercel.app/protocolos/protocolo-senalizacion.html</loc>
+        <lastmod>2026-03-25</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://ghost-tactical.vercel.app/protocolos/protocolo-codigos-radio.html</loc>
+        <lastmod>2026-03-25</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.6</priority>
+    </url>
+</urlset>
