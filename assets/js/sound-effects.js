@@ -17,9 +17,11 @@
 
     // Crear overlay para activar audio
     function createAudioPrompt() {
-        // Detectar si es una recarga (Ctrl+R/F5) o navegación
+        // Detectar tipo de navegación
         const navigation = performance.getEntriesByType('navigation')[0];
-        const isReload = navigation?.type === 'reload';
+        const navType = navigation?.type;
+        const isReload = navType === 'reload';
+        const isBackForward = navType === 'back_forward';
         const audioActivated = sessionStorage.getItem('audioActivated');
 
         // Si es una recarga, resetear el estado de la música para que se reinicie
@@ -28,7 +30,7 @@
         }
 
         // Mostrar solo si: es recarga O no está activado en esta sesión
-        if (!isReload && audioActivated === 'true') {
+        if (!isReload && (audioActivated === 'true' || isBackForward)) {
             audioUnlocked = true;
             // Asegurar que el evento se dispare para la música
             window.dispatchEvent(new Event('audioUnlocked'));
@@ -212,6 +214,14 @@
                         hasPlayed = false;
                     });
             });
+        });
+
+        // Manejar restauración desde BFCache
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted && sessionStorage.getItem('audioActivated') === 'true') {
+                audioUnlocked = true;
+                window.dispatchEvent(new Event('audioUnlocked'));
+            }
         });
     });
 })();

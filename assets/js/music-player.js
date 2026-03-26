@@ -442,25 +442,28 @@
     function init() {
         createMusicIcon();
 
-        // Detectar si es una recarga
+        // Detectar tipo de navegación
         const navigation = performance.getEntriesByType('navigation')[0];
-        const isReload = navigation?.type === 'reload';
+        const navType = navigation?.type;
+        const isReload = navType === 'reload';
+        const isBackForward = navType === 'back_forward';
 
         // Verificar si el audio ya fue activado previamente
         const audioActivated = sessionStorage.getItem('audioActivated');
 
-        // Si es recarga, esperar al evento audioUnlocked
+        // Manejar inicialización según el tipo de navegación
         if (isReload) {
+            // En recarga, esperar siempre a la interacción (vía evento audioUnlocked)
             window.addEventListener('audioUnlocked', function () {
                 if (!musicInitialized) {
                     initAudio();
                 }
             });
-        } else if (audioActivated === 'true') {
-            // No es recarga y el audio ya fue activado, inicializar inmediatamente
+        } else if (audioActivated === 'true' || isBackForward) {
+            // Si ya está activado o es navegación por historial, intentar iniciar
             initAudio();
         } else {
-            // Primera visita, esperar al evento audioUnlocked
+            // Primera visita, esperar a interacción
             window.addEventListener('audioUnlocked', function () {
                 if (!musicInitialized) {
                     initAudio();
@@ -468,7 +471,20 @@
             });
         }
 
-        // Guardar estado antes de salir de la página
+        // Eventos de persistencia (BFCache y cierre)
+        window.addEventListener('pageshow', (event) => {
+            // Si vuelve del BFCache y debería estar sonando
+            if (event.persisted && sessionStorage.getItem('isPlaying') === 'true') {
+                if (audio && audio.paused) {
+                    audio.play().catch(() => {});
+                    isPlaying = true;
+                    updatePlayButton();
+                    if (musicIcon) musicIcon.classList.add('playing');
+                }
+            }
+        });
+
+        window.addEventListener('pagehide', saveState);
         window.addEventListener('beforeunload', saveState);
     }
 })();
