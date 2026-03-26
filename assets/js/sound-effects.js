@@ -176,13 +176,10 @@
         document.addEventListener('click', playClickSound);
         document.addEventListener('contextmenu', playClickSound);
 
-        // Verificar si estamos en protocols.html
-        const isProtocolsPage = window.location.pathname.includes('protocols.html');
-
-        // Hover en tarjetas (excepto en protocols.html)
-        if (!isProtocolsPage) {
-            const cardSelectors = [
-                '.operation-card',
+        // Hover en tarjetas
+        const cardSelectors = [
+            '.protocol-card-link',
+            '.operation-card',
                 '.equipment-card',
                 '.operative-card',
                 '.protocol-section',
@@ -214,8 +211,7 @@
                     card.addEventListener('mouseleave', function () {
                         hasPlayed = false;
                     });
-                });
             });
-        }
+        });
     });
 })();

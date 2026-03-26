@@ -541,15 +541,22 @@
     transform: translateY(-8px);
 }
 
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
 .card-number {
     font-family: var(--font-display);
     font-size: 3.5rem;
     font-weight: 900;
     color: var(--color-cyan);
     opacity: 0.1;
-    position: absolute;
-    top: 1rem;
-    right: 1.5rem;
+    line-height: 1;
     transition: opacity 0.3s ease;
 }
 
@@ -561,8 +568,10 @@
     font-size: 0.7rem;
     color: var(--color-cyan);
     letter-spacing: 2px;
-    margin-bottom: 1.5rem;
     font-weight: 700;
+    border: 1px solid var(--color-cyan);
+    padding: 0.4rem 1rem;
+    background: rgba(0, 200, 168, 0.05);
 }
 
 .protocol-card-link h3 {
