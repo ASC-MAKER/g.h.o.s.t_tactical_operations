@@ -491,3 +491,114 @@
         gap: 1rem;
     }
 }
+
+/* ========================================
+   DASHBOARD DE PROTOCOLOS
+   ======================================== */
+
+.protocol-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+.protocol-card-link {
+    background: rgba(46, 50, 54, 0.4);
+    border: 1px solid var(--color-green);
+    padding: 3rem 2rem;
+    text-align: center;
+    transition: var(--transition-tactical);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+}
+
+.protocol-card-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--color-cyan);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.protocol-card-link:hover::before {
+    transform: scaleX(1);
+}
+
+.protocol-card-link:hover {
+    background: rgba(0, 200, 168, 0.05);
+    border-color: var(--color-cyan);
+    box-shadow: 0 0 30px rgba(0, 200, 168, 0.15);
+    transform: translateY(-8px);
+}
+
+.card-number {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--color-cyan);
+    opacity: 0.1;
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    transition: opacity 0.3s ease;
+}
+
+.protocol-card-link:hover .card-number {
+    opacity: 0.25;
+}
+
+.card-status {
+    font-size: 0.7rem;
+    color: var(--color-cyan);
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+.protocol-card-link h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+}
+
+.protocol-card-link p {
+    font-size: 0.95rem;
+    color: var(--color-sand);
+    line-height: 1.6;
+    max-width: 250px;
+    margin-bottom: 2rem;
+    opacity: 0.8;
+}
+
+.card-footer {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    color: var(--color-cyan);
+    letter-spacing: 1px;
+    font-weight: 600;
+    margin-top: auto;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+}
+
+.protocol-card-link:hover .card-footer {
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .protocol-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
