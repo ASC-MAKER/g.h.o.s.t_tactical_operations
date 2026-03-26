@@ -27,11 +27,11 @@
     <url>
         <loc>https://ghost-tactical.vercel.app/equipment.html</loc>
         <image:image>
-            <image:loc>https://ghost-tactical.vercel.app/assets/img/GPNVG-18_OPS.png</image:loc>
+            <image:loc>https://ghost-tactical.vercel.app/assets/img/GPNVG-18_OPS.webp</image:loc>
             <image:caption>Visor nocturno panorámico GPNVG-18 - Comunidad G.H.O.S.T.</image:caption>
         </image:image>
         <image:image>
-            <image:loc>https://ghost-tactical.vercel.app/assets/img/HK416_OPS.png</image:loc>
+            <image:loc>https://ghost-tactical.vercel.app/assets/img/HK416_OPS.webp</image:loc>
             <image:caption>HK416 Táctico - Comunidad G.H.O.S.T.</image:caption>
         </image:image>
         <lastmod>2026-03-25</lastmod>
@@ -61,7 +61,7 @@
     <url>
         <loc>https://ghost-tactical.vercel.app/operaciones/operacion-viento-helado.html</loc>
         <image:image>
-            <image:loc>https://ghost-tactical.vercel.app/assets/img/MOUNTAINS_MAP.png</image:loc>
+            <image:loc>https://ghost-tactical.vercel.app/assets/img/MOUNTAINS_MAP.webp</image:loc>
             <image:caption>Mapa Táctico - Operación Viento Helado - Sierra Norte</image:caption>
         </image:image>
         <lastmod>2026-03-25</lastmod>
@@ -71,7 +71,7 @@
     <url>
         <loc>https://ghost-tactical.vercel.app/operaciones/operacion-noche-roja.html</loc>
         <image:image>
-            <image:loc>https://ghost-tactical.vercel.app/assets/img/INDUSTRIAL_MAP.png</image:loc>
+            <image:loc>https://ghost-tactical.vercel.app/assets/img/INDUSTRIAL_MAP.webp</image:loc>
             <image:caption>Mapa Táctico - Operación Noche Roja - Sector Urbano 7-Alpha</image:caption>
         </image:image>
         <lastmod>2026-03-25</lastmod>
