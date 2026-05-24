@@ -129,7 +129,11 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // Default - network with cache fallback
+    // Default - network with cache fallback (GET only)
+    if (request.method !== 'GET') {
+        event.respondWith(fetch(request));
+        return;
+    }
     event.respondWith(
         fetch(request)
             .then((response) => {
