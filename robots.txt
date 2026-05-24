@@ -2,4 +2,17 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
+# AI crawlers - explicitly allowed
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://g-h-o-s-t-tactical-operations.vercel.app/sitemap.xml
