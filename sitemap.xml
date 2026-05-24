@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
     <!-- Root Pages -->
@@ -33,6 +33,62 @@
         <image:image>
             <image:loc>https://g-h-o-s-t-tactical-operations.vercel.app/assets/img/HK416_OPS.webp</image:loc>
             <image:caption>HK416 Táctico - Comunidad G.H.O.S.T.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://g-h-o-s-t-tactical-operations.vercel.app/assets/img/M40_OPS.webp</image:loc>
+            <image:caption>Rifle de francotirador M40A5 7.62x51mm con optica Schmidt and Bender - G.H.O.S.T.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://g-h-o-s-t-tactical-operations.vercel.app/assets/img/MP7A1.webp</image:loc>
+            <image:caption>Subfusil compacto MP7A1 PDW 4.6x30mm para operaciones CQB - G.H.O.S.T.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://g-h-o-s-t-tactical-operations.vercel.app/assets/img/G19_OPS.webp</image:loc>
+            <image:caption>Pistola Glock 19 9mm personalizada - Arma secundaria estandar G.H.O.S.T.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://g-h-o-s-t-tactical-operations.vercel.app/assets/img/VIPER_OPS_1.webp</image:loc>
+            <image:caption>Pistola tactica Viper 9mm de alto rendimiento con mira tritio - G.H.O.S.T.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://g-h-o-s-t-tactical-operations.vercel.app/assets/img/PLATECARRIER_OPS.webp</image:loc>
+            <image:caption>Chaleco tactico Plate Carrier con proteccion balistica nivel IV NIJ - G.H.O.S.T.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://g-h-o-s-t-tactical-operations.vercel.app/assets/img/FASTHELMET_OPS.webp</image:loc>
+            <image:caption>Casco balistico FAST Helmet con rieles ARC y proteccion NIJ IIIA - G.H.O.S.T.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://g-h-o-s-t-tactical-operations.vercel.app/assets/img/ANPRC-152_OPS.webp</image:loc>
+            <image:caption>Radio tactica multibanda AN/PRC-152 con encriptacion AES-256 - G.H.O.S.T.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://g-h-o-s-t-tactical-operations.vercel.app/assets/img/COMTACIV_OPS.webp</image:loc>
+            <image:caption>Auriculares tacticos COMTAC VI con cancelacion NRR 22dB - G.H.O.S.T.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://g-h-o-s-t-tactical-operations.vercel.app/assets/img/C4_OPS.webp</image:loc>
+            <image:caption>Explosivo plastico C4 moldeable RDX 91% para sabotaje - G.H.O.S.T.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://g-h-o-s-t-tactical-operations.vercel.app/assets/img/Lockpick-.webp</image:loc>
+            <image:caption>Kit avanzado de ganzuas y bypass para infiltracion silenciosa - G.H.O.S.T.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://g-h-o-s-t-tactical-operations.vercel.app/assets/img/JAMMERRF_OPS.webp</image:loc>
+            <image:caption>Inhibidor de radiofrecuencia portatil multibanda para contramedidas - G.H.O.S.T.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://g-h-o-s-t-tactical-operations.vercel.app/assets/img/SUV.webp</image:loc>
+            <image:caption>SUV todoterreno blindado nivel B6 para extraccion rapida - G.H.O.S.T.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://g-h-o-s-t-tactical-operations.vercel.app/assets/img/Tactical-Motorcycle_OPS_1.webp</image:loc>
+            <image:caption>Motocicleta deportiva 1000cc con escape silenciado para exfiltracion - G.H.O.S.T.</image:caption>
+        </image:image>
+        <image:image>
+            <image:loc>https://g-h-o-s-t-tactical-operations.vercel.app/assets/img/DRON_OPS.webp</image:loc>
+            <image:caption>UAV tactico de reconocimiento con camara 4K y termica 45min - G.H.O.S.T.</image:caption>
         </image:image>
         <lastmod>2026-05-24</lastmod>
         <changefreq>monthly</changefreq>
@@ -129,3 +185,4 @@
         <priority>0.6</priority>
     </url>
 </urlset>
+

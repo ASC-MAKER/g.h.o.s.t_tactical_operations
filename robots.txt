@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://g-h-o-s-t-tactical-operations.vercel.app/sitemap.xml
