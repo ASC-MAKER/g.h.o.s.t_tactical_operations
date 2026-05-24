@@ -1,27 +1,27 @@
 G.H.O.S.T. Tactical Operations - Intelligence Hub
 
-> Hub de Inteligencia y Base de Operaciones para la comunidad de simulación militar (Milsim) G.H.O.S.T.
+> Hub de Inteligencia y Base de Operaciones para la comunidad de simulaciÃ³n militar (Milsim) G.H.O.S.T.
 
-## Propósito
-Este sitio sirve como la terminal central para el Grupo de Hostigamiento y Operaciones de Sabotaje Táctico. Proporciona protocolos operativos, registro de operaciones clasificadas y gestión de equipamiento táctico para miembros de la comunidad.
+## PropÃ³sito
+Este sitio sirve como la terminal central para el Grupo de Hostigamiento y Operaciones de Sabotaje TÃ¡ctico. Proporciona protocolos operativos, registro de operaciones clasificadas y gestiÃ³n de equipamiento tÃ¡ctico para miembros de la comunidad.
 
 ## Estructura del Sitio
 - / : Terminal principal HUD e interfaz de acceso.
-- /protocolos/index.html : Directorio de Procedimientos Operativos Estándar (SOPs).
-- /operaciones/index.html : Registro de misiones tácticas ejecutadas y en curso.
-- /equipment.html : Catálogo detallado de armamento, herramientas y tecnología táctica.
-- /about.html : Información sobre la identidad y valores de la comunidad.
+- /protocolos/index.html : Directorio de Procedimientos Operativos EstÃ¡ndar (SOPs).
+- /operaciones/index.html : Registro de misiones tÃ¡cticas ejecutadas y en curso.
+- /equipment.html : CatÃ¡logo detallado de armamento, herramientas y tecnologÃ­a tÃ¡ctica.
+- /about.html : InformaciÃ³n sobre la identidad y valores de la comunidad.
 - /operatives/index.html : Base de datos de personal activo.
 
-## Mecánicas de Lore y Acceso
-- **Autenticación por Discord:** El sitio utiliza OAuth2 de Discord para validar identidades de operativos.
-- **Inteligencia Clasificada:** Ciertas secciones (ej. Directiva Omega) están censuradas visualmente para el público y se desencriptan dinámicamente tras el inicio de sesión del operativo.
-- **Terminal HUD:** La interfaz simula una terminal militar interactiva con "Zero-JS overhead" para máxima velocidad de respuesta.
+## MecÃ¡nicas de Lore y Acceso
+- **AutenticaciÃ³n por Discord:** El sitio utiliza OAuth2 de Discord para validar identidades de operativos.
+- **Inteligencia Clasificada:** Ciertas secciones (ej. Directiva Omega) estÃ¡n censuradas visualmente para el pÃºblico y se desencriptan dinÃ¡micamente tras el inicio de sesiÃ³n del operativo.
+- **Terminal HUD:** La interfaz simula una terminal militar interactiva con "Zero-JS overhead" para mÃ¡xima velocidad de respuesta.
 
-## Información de Entidad (JSON-LD)
+## InformaciÃ³n de Entidad (JSON-LD)
 - **Nombre:** G.H.O.S.T. Tactical Operations
 - **Tipo:** OnlineCommunity / Organization
-- **Categoría:** Roleplay táctico y simulación militar
+- **CategorÃ­a:** Roleplay tÃ¡ctico y simulaciÃ³n militar
 
 ## Avisos Legales
-G.H.O.S.T. es una comunidad ficticia de simulación en videojuegos. No tiene afiliación con organizaciones militares reales.
+G.H.O.S.T. es una comunidad ficticia de simulaciÃ³n en videojuegos. No tiene afiliaciÃ³n con organizaciones militares reales.
