@@ -50,6 +50,26 @@
         localStorage.removeItem('ghost_logout_alert');
     }
 
+    // Auth Caching System - 5 minute cache to reduce API calls
+    function getCachedAuth() {
+        const cached = sessionStorage.getItem('ghost_auth_cache');
+        if (cached) {
+            const {data, timestamp} = JSON.parse(cached);
+            const age = Date.now() - timestamp;
+            if (age < 300000) { // 5 minutes
+                return data;
+            }
+        }
+        return null;
+    }
+
+    function setCachedAuth(data) {
+        sessionStorage.setItem('ghost_auth_cache', JSON.stringify({
+            data,
+            timestamp: Date.now()
+        }));
+    }
+
     document.addEventListener('DOMContentLoaded', async () => {
         // Elements for global nav widget
         const navLoginBtn = document.getElementById('nav-login-btn');
@@ -77,13 +97,24 @@
         // Handle logout
         const doLogout = (e) => {
             e.preventDefault();
+            sessionStorage.removeItem('ghost_auth_cache'); // Clear cache on logout
             localStorage.setItem('ghost_logout_alert', 'true');
             window.location.href = LOGOUT_URL;
         };
 
         try {
-            const response = await fetch(AUTH_ME_URL, {credentials: 'include'});
-            const data = await response.json();
+            // Try to use cached auth first
+            let data = getCachedAuth();
+            
+            if (!data) {
+                // Only fetch if not cached
+                const response = await fetch(AUTH_ME_URL, {
+                    credentials: 'include',
+                    signal: AbortSignal.timeout(5000) // 5 second timeout
+                });
+                data = await response.json();
+                setCachedAuth(data);
+            }
 
             if (data.logged_in && data.user) {
                 const user = data.user;

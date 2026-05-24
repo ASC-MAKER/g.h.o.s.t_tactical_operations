@@ -348,14 +348,268 @@
     font-size: 0.95rem;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 375px) {
+    .equipment-hero {
+        padding: 4rem 1rem 3rem;
+        border-bottom: 2px solid var(--color-cyan);
+    }
+
+    .equipment-hero h1 {
+        font-size: 1.6rem;
+        letter-spacing: 2px;
+        margin-bottom: 0.5rem;
+    }
+
+    .equipment-hero-subtitle {
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+    }
+
+    .equipment-content {
+        padding: 2rem 1rem;
+    }
+
+    .category-section {
+        margin-bottom: 2.5rem;
+    }
+
+    .category-header {
+        flex-direction: column;
+        gap: 0.8rem;
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .category-icon {
+        font-size: 1.8rem;
+    }
+
+    .category-title {
+        font-size: 1.3rem;
+        letter-spacing: 2px;
+    }
+
+    .category-subtitle {
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+    }
+
+    .equipment-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .equipment-card {
+        font-size: 0.75rem;
+    }
+
+    .equipment-image {
+        height: 120px;
+    }
+
+    .equipment-placeholder {
+        font-size: 0.85rem;
+    }
+
+    .equipment-type-badge {
+        padding: 0.2rem 0.6rem;
+        font-size: 0.65rem;
+        top: 0.8rem;
+        right: 0.8rem;
+    }
+
+    .equipment-body {
+        padding: 1rem;
+    }
+
+    .equipment-header {
+        margin-bottom: 0.6rem;
+        padding-bottom: 0.6rem;
+    }
+
+    .equipment-name {
+        font-size: 0.95rem;
+        letter-spacing: 1px;
+        margin-bottom: 0.3rem;
+    }
+
+    .equipment-designation {
+        font-size: 0.7rem;
+        letter-spacing: 0.5px;
+    }
+
+    .equipment-description {
+        font-size: 0.8rem;
+        line-height: 1.5;
+        margin-bottom: 0.8rem;
+    }
+
+    .equipment-specs {
+        position: relative;
+        display: block;
+        padding: 0.6rem;
+        border: 1px solid rgba(0, 200, 168, 0.2);
+        margin-top: 0.8rem;
+    }
+
+    .specs-title {
+        font-size: 0.65rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .spec-item {
+        font-size: 0.7rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .equipment-features {
+        gap: 0.3rem;
+        margin-top: 0.6rem;
+    }
+
+    .feature-tag {
+        padding: 0.2rem 0.4rem;
+        font-size: 0.65rem;
+    }
+
+    .availability-status {
+        margin-top: 0.6rem;
+        padding: 0.4rem;
+        font-size: 0.75rem;
+    }
+
+    .status-label {
+        font-size: 0.7rem;
+    }
+
+    .status-indicator {
+        font-size: 0.7rem;
+    }
+
+    .loadout-note {
+        margin-top: 2rem;
+        padding: 1.5rem 1rem;
+    }
+
+    .loadout-note-title {
+        font-size: 1.2rem;
+        letter-spacing: 1px;
+        margin-bottom: 0.8rem;
+    }
+
+    .loadout-note-text {
+        font-size: 0.85rem;
+        line-height: 1.6;
+    }
+
+    .click-hint {
+        font-size: 0.7rem;
+        padding: 0.6rem 1rem;
+        margin-top: 1rem;
+    }
+}
+
+@media (min-width: 376px) and (max-width: 480px) {
+    .equipment-hero {
+        padding: 4.5rem 1.2rem 3rem;
+    }
+
+    .equipment-hero h1 {
+        font-size: 1.7rem;
+        letter-spacing: 2px;
+    }
+
+    .equipment-content {
+        padding: 2.5rem 1.2rem;
+    }
+
+    .category-header {
+        gap: 1rem;
+        padding: 1.2rem;
+    }
+
+    .category-title {
+        font-size: 1.4rem;
+    }
+
+    .equipment-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+
+    .equipment-image {
+        height: 130px;
+    }
+
+    .equipment-body {
+        padding: 1.1rem;
+        font-size: 0.78rem;
+    }
+
+    .equipment-name {
+        font-size: 0.98rem;
+    }
+
+    .equipment-description {
+        font-size: 0.82rem;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 600px) {
+    .equipment-hero {
+        padding: 5rem 1.5rem 3rem;
+    }
+
+    .equipment-hero h1 {
+        font-size: 1.9rem;
+        letter-spacing: 2px;
+    }
+
+    .equipment-content {
+        padding: 3rem 1.5rem;
+    }
+
+    .category-header {
+        gap: 1.2rem;
+        padding: 1.5rem;
+    }
+
+    .category-title {
+        font-size: 1.5rem;
+    }
+
+    .equipment-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .equipment-image {
+        height: 150px;
+    }
+
+    .equipment-body {
+        padding: 1.3rem;
+        font-size: 0.8rem;
+    }
+
+    .equipment-name {
+        font-size: 1rem;
+    }
+
+    .loadout-note {
+        padding: 2rem;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 768px) {
     .equipment-hero h1 {
         font-size: 2rem;
         letter-spacing: 3px;
     }
 
     .equipment-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 1.5rem;
     }
 
     .category-header {

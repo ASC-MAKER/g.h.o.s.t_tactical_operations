@@ -413,7 +413,270 @@
     box-shadow: 0 8px 25px rgba(0, 200, 168, 0.4);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 375px) {
+    .operatives-hero {
+        padding: 4rem 1rem 2rem;
+        margin-top: 60px;
+    }
+
+    .operatives-hero h1 {
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+        margin-bottom: 0.5rem;
+    }
+
+    .operatives-hero-subtitle {
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+    }
+
+    .operatives-content {
+        padding: 2rem 1rem;
+    }
+
+    .intro-section {
+        padding: 1.5rem 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .intro-section p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    .click-hint {
+        font-size: 0.75rem;
+        padding: 0.8rem 1rem;
+    }
+
+    .tier-header {
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+    }
+
+    .tier-header h2 {
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+        margin-top: 0.5rem;
+    }
+
+    .tier-badge {
+        font-size: 0.7rem;
+        padding: 0.3rem 0.6rem;
+    }
+
+    .tier-ranks {
+        margin-top: 1rem;
+    }
+
+    .ranks-indicator {
+        gap: 0.5rem;
+    }
+
+    .rank-item {
+        padding: 0.6rem 1rem;
+        font-size: 0.8rem;
+        height: 40px;
+    }
+
+    .roles-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .role-card {
+        border: 1px solid rgba(0, 200, 168, 0.2);
+    }
+
+    .role-header {
+        padding: 1rem;
+    }
+
+    .role-icon-container {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 0.8rem;
+    }
+
+    .role-icon {
+        font-size: 1.5rem;
+    }
+
+    .role-rank {
+        font-size: 0.65rem;
+        margin-bottom: 0.2rem;
+    }
+
+    .role-title {
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+        margin-bottom: 0.2rem;
+    }
+
+    .role-callsign {
+        font-size: 0.75rem;
+    }
+
+    .role-body {
+        padding: 1rem;
+        font-size: 0.85rem;
+    }
+
+    .role-classification {
+        padding: 0.25rem 0.6rem;
+        font-size: 0.65rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .role-description {
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin-bottom: 0.8rem;
+    }
+
+    .role-skills {
+        margin-top: 0.8rem;
+        padding-top: 0.8rem;
+    }
+
+    .skills-label {
+        font-size: 0.75rem;
+        margin-bottom: 0.6rem;
+    }
+
+    .skill-tag {
+        padding: 0.2rem 0.5rem;
+        font-size: 0.7rem;
+    }
+
+    .role-requirements {
+        margin-top: 0.8rem;
+        padding-top: 0.8rem;
+    }
+
+    .requirements-title {
+        font-size: 0.8rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .requirements-text {
+        font-size: 0.8rem;
+        line-height: 1.5;
+    }
+
+    .recruitment-banner {
+        padding: 1.5rem 1rem;
+        margin-top: 2rem;
+    }
+
+    .recruitment-title {
+        font-size: 1.3rem;
+        letter-spacing: 2px;
+        margin-bottom: 1rem;
+    }
+
+    .recruitment-text {
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .btn-recruit {
+        padding: 0.9rem 1.5rem;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+    }
+
+    .tier-header::before,
+    .tier-header::after {
+        height: 1px;
+    }
+}
+
+@media (min-width: 376px) and (max-width: 480px) {
+    .operatives-hero {
+        padding: 4.5rem 1rem 2.5rem;
+    }
+
+    .operatives-hero h1 {
+        font-size: 1.9rem;
+        letter-spacing: 2px;
+    }
+
+    .operatives-content {
+        padding: 2.5rem 1rem;
+    }
+
+    .intro-section {
+        padding: 1.5rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .intro-section p {
+        font-size: 0.95rem;
+    }
+
+    .tier-header h2 {
+        font-size: 1.2rem;
+    }
+
+    .roles-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+
+    .role-title {
+        font-size: 1.15rem;
+    }
+
+    .role-body {
+        padding: 1.2rem;
+        font-size: 0.85rem;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 600px) {
+    .operatives-hero {
+        padding: 5rem 1.5rem 3rem;
+    }
+
+    .operatives-hero h1 {
+        font-size: 2rem;
+        letter-spacing: 2px;
+    }
+
+    .operatives-content {
+        padding: 3rem 1.5rem;
+    }
+
+    .intro-section {
+        padding: 1.5rem;
+        margin-bottom: 3rem;
+    }
+
+    .tier-header h2 {
+        font-size: 1.3rem;
+    }
+
+    .roles-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .role-title {
+        font-size: 1.2rem;
+    }
+
+    .role-body {
+        padding: 1.5rem;
+        font-size: 0.88rem;
+    }
+
+    .recruitment-banner {
+        padding: 2rem;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 768px) {
     .operatives-hero h1 {
         font-size: 2rem;
         letter-spacing: 3px;
@@ -421,6 +684,7 @@
 
     .roles-grid {
         grid-template-columns: 1fr;
+        gap: 1.5rem;
     }
 
     .recruitment-banner {

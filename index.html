@@ -42,10 +42,11 @@
 
         <link rel="icon" type="image/png" href="/GHOST_Logo_v4.webp" />
 
-        <!-- Preload Fuentes Críticas -->
+        <!-- Preload Fuentes Críticas - Async loading -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+        <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;900&display=swap">
+        <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
         <link rel="stylesheet" href="/assets/css/style.css" />
         <link rel="stylesheet" href="/assets/css/index.css" />
@@ -479,5 +480,16 @@
         <script defer src="/_vercel/speed-insights/script.js"></script>
 
         <script defer src="/_vercel/insights/script.js"></script>
+
+        <!-- Service Worker Registration for offline support and caching -->
+        <script>
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('/sw.js').catch((err) => {
+                        console.log('Service Worker registration failed:', err);
+                    });
+                });
+            }
+        </script>
     </body>
 </html>

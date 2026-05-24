@@ -8,19 +8,19 @@
             <image:loc>https://g-h-o-s-t-tactical-operations.vercel.app/GHOST_Logo_v4.webp</image:loc>
             <image:caption>Logo Oficial de la Comunidad G.H.O.S.T. - Unidad MilSim</image:caption>
         </image:image>
-        <lastmod>2026-03-25</lastmod>
+        <lastmod>2026-05-24</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
     <url>
         <loc>https://g-h-o-s-t-tactical-operations.vercel.app/about.html</loc>
-        <lastmod>2026-03-25</lastmod>
+        <lastmod>2026-05-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://g-h-o-s-t-tactical-operations.vercel.app/operatives.html</loc>
-        <lastmod>2026-03-25</lastmod>
+        <lastmod>2026-05-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -34,13 +34,13 @@
             <image:loc>https://g-h-o-s-t-tactical-operations.vercel.app/assets/img/HK416_OPS.webp</image:loc>
             <image:caption>HK416 Táctico - Comunidad G.H.O.S.T.</image:caption>
         </image:image>
-        <lastmod>2026-03-25</lastmod>
+        <lastmod>2026-05-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://g-h-o-s-t-tactical-operations.vercel.app/contact.html</loc>
-        <lastmod>2026-03-25</lastmod>
+        <lastmod>2026-05-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -48,13 +48,13 @@
     <!-- Operaciones Hub -->
     <url>
         <loc>https://g-h-o-s-t-tactical-operations.vercel.app/comunidad.html</loc>
-        <lastmod>2026-03-25</lastmod>
+        <lastmod>2026-05-24</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
         <loc>https://g-h-o-s-t-tactical-operations.vercel.app/operaciones/</loc>
-        <lastmod>2026-03-25</lastmod>
+        <lastmod>2026-05-24</lastmod>
         <changefreq>daily</changefreq>
         <priority>0.9</priority>
     </url>
@@ -64,7 +64,7 @@
             <image:loc>https://g-h-o-s-t-tactical-operations.vercel.app/assets/img/MOUNTAINS_MAP.webp</image:loc>
             <image:caption>Mapa Táctico - Operación Viento Helado - Sierra Norte</image:caption>
         </image:image>
-        <lastmod>2026-03-25</lastmod>
+        <lastmod>2026-05-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -74,13 +74,13 @@
             <image:loc>https://g-h-o-s-t-tactical-operations.vercel.app/assets/img/INDUSTRIAL_MAP.webp</image:loc>
             <image:caption>Mapa Táctico - Operación Noche Roja - Sector Urbano 7-Alpha</image:caption>
         </image:image>
-        <lastmod>2026-03-25</lastmod>
+        <lastmod>2026-05-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://g-h-o-s-t-tactical-operations.vercel.app/operaciones/operacion-espectro-gris.html</loc>
-        <lastmod>2026-03-25</lastmod>
+        <lastmod>2026-05-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -88,43 +88,43 @@
     <!-- Protocolos Hub -->
     <url>
         <loc>https://g-h-o-s-t-tactical-operations.vercel.app/protocolos/</loc>
-        <lastmod>2026-03-25</lastmod>
+        <lastmod>2026-05-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.9</priority>
     </url>
     <url>
         <loc>https://g-h-o-s-t-tactical-operations.vercel.app/protocolos/protocolo-combate.html</loc>
-        <lastmod>2026-03-25</lastmod>
+        <lastmod>2026-05-24</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.6</priority>
     </url>
     <url>
         <loc>https://g-h-o-s-t-tactical-operations.vercel.app/protocolos/protocolo-comunicacion.html</loc>
-        <lastmod>2026-03-25</lastmod>
+        <lastmod>2026-05-24</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.6</priority>
     </url>
     <url>
         <loc>https://g-h-o-s-t-tactical-operations.vercel.app/protocolos/protocolo-infiltracion.html</loc>
-        <lastmod>2026-03-25</lastmod>
+        <lastmod>2026-05-24</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.6</priority>
     </url>
     <url>
         <loc>https://g-h-o-s-t-tactical-operations.vercel.app/protocolos/protocolo-reglas-enfrentamiento.html</loc>
-        <lastmod>2026-03-25</lastmod>
+        <lastmod>2026-05-24</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.6</priority>
     </url>
     <url>
         <loc>https://g-h-o-s-t-tactical-operations.vercel.app/protocolos/protocolo-senalizacion.html</loc>
-        <lastmod>2026-03-25</lastmod>
+        <lastmod>2026-05-24</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.6</priority>
     </url>
     <url>
         <loc>https://g-h-o-s-t-tactical-operations.vercel.app/protocolos/protocolo-codigos-radio.html</loc>
-        <lastmod>2026-03-25</lastmod>
+        <lastmod>2026-05-24</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.6</priority>
     </url>

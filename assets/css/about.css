@@ -316,3 +316,77 @@
         grid-template-columns: 1fr;
     }
 }
+
+@media (max-width: 600px) {
+    .about-hero {
+        min-height: 40vh;
+        padding: 6rem 1.5rem 3rem;
+    }
+
+    .about-hero h1 {
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+    }
+
+    .about-hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .about-content {
+        padding: 3rem 1.5rem;
+    }
+
+    .content-section {
+        padding: 1.5rem;
+    }
+
+    .content-section h2 {
+        font-size: 1.5rem;
+        padding-left: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-hero h1 {
+        font-size: 1.5rem;
+    }
+
+    .about-hero-subtitle {
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+    }
+
+    .content-section h2 {
+        font-size: 1.3rem;
+    }
+
+    .content-section p {
+        font-size: 1rem;
+    }
+
+    .specialty-card {
+        padding: 1.5rem;
+    }
+
+    .philosophy-list li {
+        padding: 1rem 1rem 1rem 4rem;
+    }
+
+    .rule-item {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 375px) {
+    .about-hero {
+        padding: 5rem 1rem 2rem;
+    }
+
+    .about-hero h1 {
+        font-size: 1.3rem;
+    }
+
+    .content-section {
+        padding: 1rem;
+    }
+}

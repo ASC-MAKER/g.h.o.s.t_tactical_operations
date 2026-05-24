@@ -527,7 +527,385 @@
     box-shadow: 0 0 10px rgba(179, 0, 0, 0.3);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 375px) {
+    .contact-hero {
+        padding: 4rem 1rem 2.5rem;
+        margin-top: 60px;
+    }
+
+    .contact-hero h1 {
+        font-size: 1.6rem;
+        letter-spacing: 2px;
+        margin-bottom: 0.5rem;
+    }
+
+    .contact-hero-subtitle {
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+    }
+
+    .contact-content {
+        padding: 2rem 1rem;
+    }
+
+    .discord-section {
+        margin-bottom: 2rem;
+    }
+
+    .discord-card {
+        padding: 1.5rem 1rem;
+        border: 1px solid var(--color-cyan);
+    }
+
+    .discord-icon {
+        margin-bottom: 1rem;
+        font-size: 3rem;
+    }
+
+    .discord-title {
+        font-size: 1.3rem;
+        letter-spacing: 1px;
+        margin-bottom: 1rem;
+    }
+
+    .discord-description {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+    }
+
+    .discord-button {
+        flex-direction: column;
+        padding: 0.9rem 1.5rem;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+    }
+
+    .discord-button .button-icon {
+        font-size: 1rem;
+    }
+
+    .discord-note {
+        font-size: 0.8rem;
+        margin-top: 0.8rem;
+    }
+
+    .section-title-contact {
+        font-size: 1.3rem;
+        letter-spacing: 1px;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.8rem;
+    }
+
+    .recruitment-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .recruitment-step {
+        padding: 1.2rem;
+        border: 1px solid var(--color-green);
+    }
+
+    .recruitment-step::before {
+        height: 2px;
+    }
+
+    .step-number {
+        font-size: 2rem;
+        margin-bottom: 0.6rem;
+    }
+
+    .step-title {
+        font-size: 1rem;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.6rem;
+    }
+
+    .step-description {
+        font-size: 0.85rem;
+        line-height: 1.6;
+    }
+
+    .legal-disclaimer {
+        margin-bottom: 2rem;
+        border: 2px solid var(--color-red);
+    }
+
+    .disclaimer-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+        padding: 1rem;
+    }
+
+    .disclaimer-icon {
+        font-size: 1.8rem;
+    }
+
+    .disclaimer-title {
+        font-size: 1.2rem;
+        letter-spacing: 1px;
+    }
+
+    .disclaimer-content {
+        padding: 1rem;
+    }
+
+    .disclaimer-subtitle {
+        font-size: 1rem;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.6rem;
+    }
+
+    .disclaimer-text {
+        font-size: 0.85rem;
+        line-height: 1.6;
+    }
+
+    .fictional-notice {
+        margin-bottom: 2rem;
+    }
+
+    .fictional-card {
+        padding: 1.5rem 1rem;
+        border: 2px solid var(--color-cyan);
+    }
+
+    .fictional-badge {
+        gap: 0.6rem;
+        padding: 0.6rem 1rem;
+    }
+
+    .fictional-title {
+        font-size: 1.2rem;
+        letter-spacing: 1px;
+        margin-bottom: 0.8rem;
+    }
+
+    .fictional-text {
+        font-size: 0.85rem;
+        line-height: 1.6;
+        margin-bottom: 0.8rem;
+    }
+
+    .fictional-footer p {
+        font-size: 0.8rem;
+        margin: 0.4rem 0;
+    }
+
+    .faq-section {
+        margin-bottom: 2rem;
+    }
+
+    .faq-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .faq-item {
+        padding: 1rem;
+    }
+
+    .faq-question {
+        font-size: 0.95rem;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.6rem;
+    }
+
+    .faq-answer {
+        font-size: 0.85rem;
+        line-height: 1.6;
+    }
+
+    .discord-login-btn {
+        padding: 0.8rem 1.2rem;
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+    }
+
+    .discord-user-panel {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.8rem;
+    }
+
+    .user-avatar {
+        width: 40px;
+        height: 40px;
+    }
+
+    .user-info {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .user-label {
+        font-size: 0.7rem;
+    }
+
+    .user-name {
+        font-size: 0.9rem;
+    }
+
+    .user-status {
+        font-size: 0.75rem;
+    }
+
+    .logout-btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+    }
+
+    .click-hint {
+        font-size: 0.7rem;
+        padding: 0.6rem 1rem;
+        margin-top: 0.8rem;
+    }
+}
+
+@media (min-width: 376px) and (max-width: 480px) {
+    .contact-hero {
+        padding: 4.5rem 1.2rem 2.5rem;
+    }
+
+    .contact-hero h1 {
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+    }
+
+    .contact-content {
+        padding: 2.5rem 1.2rem;
+    }
+
+    .discord-card {
+        padding: 1.8rem 1.2rem;
+    }
+
+    .discord-title {
+        font-size: 1.4rem;
+        margin-bottom: 1.1rem;
+    }
+
+    .discord-button {
+        padding: 1rem 1.5rem;
+        font-size: 0.88rem;
+    }
+
+    .section-title-contact {
+        font-size: 1.4rem;
+        margin-bottom: 1.8rem;
+    }
+
+    .recruitment-grid {
+        gap: 1.1rem;
+    }
+
+    .recruitment-step {
+        padding: 1.3rem;
+    }
+
+    .legal-disclaimer {
+        border: 2px solid var(--color-red);
+    }
+
+    .disclaimer-header {
+        gap: 0.9rem;
+        padding: 1.1rem;
+    }
+
+    .disclaimer-title {
+        font-size: 1.3rem;
+    }
+
+    .fictional-card {
+        padding: 1.8rem 1.2rem;
+    }
+
+    .fictional-title {
+        font-size: 1.3rem;
+    }
+
+    .faq-grid {
+        gap: 1.1rem;
+    }
+
+    .discord-login-btn {
+        padding: 0.85rem 1.3rem;
+        font-size: 0.82rem;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 600px) {
+    .contact-hero {
+        padding: 5rem 1.5rem 3rem;
+    }
+
+    .contact-hero h1 {
+        font-size: 2rem;
+        letter-spacing: 2px;
+    }
+
+    .contact-content {
+        padding: 3rem 1.5rem;
+    }
+
+    .discord-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .discord-title {
+        font-size: 1.5rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .discord-button {
+        padding: 1.1rem 1.8rem;
+        font-size: 0.9rem;
+    }
+
+    .section-title-contact {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .recruitment-grid {
+        gap: 1.3rem;
+    }
+
+    .recruitment-step {
+        padding: 1.5rem;
+    }
+
+    .disclaimer-header {
+        gap: 1rem;
+        padding: 1.3rem;
+    }
+
+    .disclaimer-title {
+        font-size: 1.4rem;
+    }
+
+    .fictional-card {
+        padding: 2rem 1.5rem;
+    }
+
+    .fictional-title {
+        font-size: 1.4rem;
+    }
+
+    .faq-grid {
+        gap: 1.3rem;
+    }
+
+    .discord-login-btn {
+        padding: 0.9rem 1.5rem;
+        font-size: 0.85rem;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 768px) {
     .contact-hero h1 {
         font-size: 2rem;
         letter-spacing: 3px;

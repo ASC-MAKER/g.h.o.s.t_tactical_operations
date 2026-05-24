@@ -388,7 +388,316 @@
     font-size: 0.9rem;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 375px) {
+    .protocols-hero {
+        padding: 4rem 1rem 2.5rem;
+        margin-top: 60px;
+    }
+
+    .protocols-hero h1 {
+        font-size: 1.6rem;
+        letter-spacing: 2px;
+        margin-bottom: 0.5rem;
+    }
+
+    .protocols-hero-subtitle {
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+    }
+
+    .protocols-content {
+        padding: 2rem 1rem;
+    }
+
+    .protocol-section {
+        margin-bottom: 2rem;
+        border-left: 3px solid var(--color-cyan);
+    }
+
+    .protocol-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+        padding: 1rem;
+    }
+
+    .protocol-number {
+        font-size: 2rem;
+        opacity: 0.2;
+    }
+
+    .protocol-title {
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+    }
+
+    .protocol-subtitle {
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+    }
+
+    .protocol-body {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .protocol-rule {
+        padding: 0.8rem;
+        border-left: 2px solid var(--color-cyan);
+        font-size: 0.8rem;
+    }
+
+    .rule-number {
+        font-size: 1rem;
+        padding-bottom: 0.3rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .rule-content .rule-title {
+        font-size: 0.95rem;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.5rem;
+    }
+
+    .rule-text {
+        font-size: 0.8rem;
+        line-height: 1.5;
+    }
+
+    .roe-classification {
+        padding: 1rem;
+        gap: 0.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .classification-badge {
+        padding: 0.3rem 0.8rem;
+        font-size: 0.7rem;
+    }
+
+    .classification-text {
+        font-size: 0.8rem;
+        line-height: 1.5;
+    }
+
+    .signals-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .signal-card {
+        padding: 1rem;
+    }
+
+    .signal-name {
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .signal-description {
+        font-size: 0.8rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .signal-visual {
+        font-size: 1.5rem;
+    }
+
+    .signal-note {
+        padding: 1rem;
+        margin-top: 1rem;
+    }
+
+    .signal-note h4 {
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .signal-note p {
+        font-size: 0.8rem;
+    }
+
+    .codes-section {
+        margin-bottom: 2rem;
+    }
+
+    .codes-category {
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+        margin-bottom: 1rem;
+    }
+
+    .codes-grid {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+
+    .code-item {
+        padding: 0.8rem;
+        font-size: 0.8rem;
+    }
+
+    .code-term {
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.3rem;
+    }
+
+    .code-meaning {
+        font-size: 0.8rem;
+    }
+
+    .phonetic-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.6rem;
+    }
+
+    .phonetic-item {
+        padding: 0.6rem;
+        font-size: 0.75rem;
+    }
+
+    .phonetic-item span {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+
+    .protocols-footer-note {
+        padding: 1.5rem 1rem;
+    }
+
+    .protocols-footer-note > div {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+
+    .footer-note-icon {
+        font-size: 1.5rem;
+    }
+
+    .footer-note-content h3 {
+        font-size: 1rem;
+        letter-spacing: 1px;
+        margin-bottom: 0.5rem;
+    }
+
+    .footer-note-content p {
+        font-size: 0.8rem;
+        line-height: 1.5;
+    }
+
+    .click-hint {
+        font-size: 0.7rem;
+        padding: 0.6rem 1rem;
+    }
+}
+
+@media (min-width: 376px) and (max-width: 480px) {
+    .protocols-hero {
+        padding: 4.5rem 1.2rem 2.5rem;
+    }
+
+    .protocols-hero h1 {
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+    }
+
+    .protocols-content {
+        padding: 2.5rem 1.2rem;
+    }
+
+    .protocol-header {
+        gap: 1rem;
+        padding: 1.2rem;
+    }
+
+    .protocol-title {
+        font-size: 1.2rem;
+    }
+
+    .protocol-body {
+        gap: 1.2rem;
+        padding: 1.2rem;
+    }
+
+    .protocol-rule {
+        padding: 0.9rem;
+        font-size: 0.82rem;
+    }
+
+    .signals-grid {
+        grid-template-columns: 1fr;
+        gap: 1.1rem;
+    }
+
+    .codes-grid {
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+    }
+
+    .phonetic-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.7rem;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 600px) {
+    .protocols-hero {
+        padding: 5rem 1.5rem 3rem;
+    }
+
+    .protocols-hero h1 {
+        font-size: 2rem;
+        letter-spacing: 2px;
+    }
+
+    .protocols-content {
+        padding: 3rem 1.5rem;
+    }
+
+    .protocol-header {
+        gap: 1.2rem;
+        padding: 1.5rem;
+    }
+
+    .protocol-title {
+        font-size: 1.3rem;
+    }
+
+    .protocol-body {
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+
+    .protocol-rule {
+        padding: 1rem;
+        font-size: 0.85rem;
+    }
+
+    .signals-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+
+    .codes-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .phonetic-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+    }
+
+    .protocols-footer-note {
+        padding: 2rem;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 768px) {
     .protocols-hero h1 {
         font-size: 2rem;
         letter-spacing: 3px;

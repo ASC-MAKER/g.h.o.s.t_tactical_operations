@@ -112,7 +112,10 @@
     line-height: 1.8;
 }
 
-/* DISEÑO MÓVIL RESPONSIVO */
+/* ========================================
+   DISEÑO MÓVIL RESPONSIVO
+   ======================================== */
+
 @media (max-width: 768px) {
     .banner-content {
         flex-direction: column;
@@ -128,5 +131,59 @@
     .stats-grid,
     .values-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .stats-section {
+        padding: var(--spacing-md) var(--spacing-sm);
+    }
+
+    .stat-card {
+        padding: 1.5rem;
+    }
+
+    .stat-value {
+        font-size: 2.5rem;
+    }
+
+    .values-section {
+        padding: 3rem 1.5rem;
+    }
+
+    .value-card {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .stat-value {
+        font-size: 2rem;
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+    }
+
+    .value-title {
+        font-size: 1.1rem;
+    }
+
+    .value-description {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 375px) {
+    .stats-section {
+        padding: var(--spacing-sm);
+    }
+
+    .stat-value {
+        font-size: 1.8rem;
+    }
+
+    .values-section {
+        padding: 2rem 1rem;
     }
 }

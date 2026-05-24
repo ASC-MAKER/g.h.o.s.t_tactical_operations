@@ -1,4 +1,5 @@
 const {supabase} = require('./lib/supabase');
+const {checkRateLimit, getClientIP} = require('./lib/rate-limit');
 
 module.exports = async function handler(req, res) {
     // CORS preflight
@@ -11,6 +12,19 @@ module.exports = async function handler(req, res) {
 
     if (req.method !== 'POST') {
         return res.status(405).json({error: 'Method not allowed. Use POST.'});
+    }
+
+    const ip = getClientIP(req);
+    const rateLimitResult = checkRateLimit(ip, 'data');
+    res.setHeader('X-RateLimit-Limit', rateLimitResult.limit.toString());
+    res.setHeader('X-RateLimit-Remaining', rateLimitResult.remaining.toString());
+    res.setHeader('X-RateLimit-Reset', (Date.now() + rateLimitResult.resetIn * 1000).toString());
+    if (rateLimitResult.limited) {
+        return res.status(429).json({
+            error: 'Too Many Requests',
+            message: `Rate limit exceeded. Maximum ${rateLimitResult.limit} requests per ${rateLimitResult.window} seconds.`,
+            retryAfter: rateLimitResult.resetIn,
+        });
     }
 
     // Require API_SECRET for authentication
