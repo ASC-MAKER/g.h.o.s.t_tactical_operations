@@ -36,8 +36,8 @@
     --color-gray-dark: #1a1c1e;
 
     /* Tipografías */
-    --font-primary: 'Rajdhani', sans-serif;
-    --font-display: 'Orbitron', sans-serif;
+    --font-primary: 'Rajdhani', 'Segoe UI Symbol', 'Arial Unicode MS', sans-serif;
+    --font-display: 'Orbitron', 'Segoe UI Symbol', 'Arial Unicode MS', sans-serif;
 
     /* Espaciado HUD */
     --spacing-xs: 0.5rem;
