@@ -1,4 +1,4 @@
-// GET /api/auth/callback
+﻿// GET /api/auth/callback
 // Discord redirects here after user authorizes. Exchanges code for token,
 // fetches user profile, saves to Supabase, sets secure session cookie.
 

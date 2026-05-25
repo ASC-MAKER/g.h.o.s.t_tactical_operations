@@ -1,4 +1,4 @@
-// GET /api/auth/me
+﻿// GET /api/auth/me
 // Returns the currently logged-in user's profile, or { logged_in: false }
 
 const {supabase} = require('../lib/supabase');

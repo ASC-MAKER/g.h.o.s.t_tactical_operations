@@ -1,4 +1,4 @@
-// Discord Auth & UI Integration
+﻿// Discord Auth & UI Integration
 // Checks login state and updates global nav widget + classified intel.
 
 (function () {

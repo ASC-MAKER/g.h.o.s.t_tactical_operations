@@ -1,4 +1,4 @@
-// G.H.O.S.T. Sound Effects System
+﻿// G.H.O.S.T. Sound Effects System
 // Efectos de sonido UI para toda la web
 
 (function () {

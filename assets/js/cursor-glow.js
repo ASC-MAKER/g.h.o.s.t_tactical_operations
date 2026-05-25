@@ -1,4 +1,4 @@
-/**
+﻿/**
  * G.H.O.S.T. Tactical Cursor Glow
  * Efecto Cyberpunk Avanzado
  *
