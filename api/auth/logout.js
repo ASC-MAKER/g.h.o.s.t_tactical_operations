@@ -1,4 +1,4 @@
-// GET /api/auth/logout
+﻿// GET /api/auth/logout
 // Clears the session cookie and redirects to contact page
 
 const {checkRateLimit, getClientIP} = require('../lib/rate-limit');

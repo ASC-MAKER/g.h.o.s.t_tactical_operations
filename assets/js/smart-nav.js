@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => {
+﻿document.addEventListener('DOMContentLoaded', () => {
     const nav = document.querySelector('.tactical-nav');
     const navMenu = document.querySelector('.nav-menu');
     const navToggle = document.createElement('button');

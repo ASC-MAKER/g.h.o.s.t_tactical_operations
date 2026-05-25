@@ -1,4 +1,4 @@
-// G.H.O.S.T Service Worker - Performance & Caching Strategy
+﻿// G.H.O.S.T Service Worker - Performance & Caching Strategy
 // Handles offline capability, asset caching, and network optimization
 
 const CACHE_VERSION = 'ghost-v1';

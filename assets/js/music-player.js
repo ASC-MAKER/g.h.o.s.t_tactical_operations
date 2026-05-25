@@ -1,4 +1,4 @@
-// G.H.O.S.T. Background Music Player
+﻿// G.H.O.S.T. Background Music Player
 // Sistema de música de fondo táctica
 
 (function () {

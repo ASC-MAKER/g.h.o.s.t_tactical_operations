@@ -1,4 +1,4 @@
-const {supabase} = require('./lib/supabase');
+﻿const {supabase} = require('./lib/supabase');
 const {checkRateLimit, getClientIP} = require('./lib/rate-limit');
 
 module.exports = async function handler(req, res) {

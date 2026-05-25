@@ -1,4 +1,4 @@
-// G.H.O.S.T Security Configuration
+﻿// G.H.O.S.T Security Configuration
 // Comprehensive protection against common web attacks
 
 module.exports = {

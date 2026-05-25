@@ -1,4 +1,4 @@
-// GET /api/auth/login
+﻿// GET /api/auth/login
 // Redirects user to Discord's OAuth2 authorization page
 
 const {checkRateLimit, getClientIP} = require('../lib/rate-limit');

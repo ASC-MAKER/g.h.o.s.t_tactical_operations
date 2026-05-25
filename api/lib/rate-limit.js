@@ -1,4 +1,4 @@
-// Rate Limiting Utility for Node.js API Endpoints
+﻿// Rate Limiting Utility for Node.js API Endpoints
 // Use this in your API routes for backend rate limiting
 
 const rateLimitStore = new Map();
