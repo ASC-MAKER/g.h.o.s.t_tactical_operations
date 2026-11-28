@@ -1,9 +1,9 @@
 ﻿// G.H.O.S.T Service Worker - Performance & Caching Strategy
 // Handles offline capability, asset caching, and network optimization
 
-const CACHE_VERSION = 'ghost-v1';
-const ASSET_CACHE = 'ghost-assets-v1';
-const API_CACHE = 'ghost-api-v1';
+const CACHE_VERSION = 'ghost-v2';
+const ASSET_CACHE = 'ghost-assets-v2';
+const API_CACHE = 'ghost-api-v2';
 
 // Static assets to cache on install
 const STATIC_ASSETS = [
@@ -54,6 +54,11 @@ self.addEventListener('fetch', (event) => {
 
     // Skip CORS requests and external URLs
     if (!url.origin.includes(self.location.origin)) {
+        return;
+    }
+
+    // Authentication responses are session-specific and must never be cached.
+    if (url.pathname.startsWith('/api/auth/')) {
         return;
     }
 

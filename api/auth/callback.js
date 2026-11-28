@@ -4,18 +4,11 @@
 
 const {supabase} = require('../lib/supabase');
 const {checkRateLimit, getClientIP} = require('../lib/rate-limit');
-
-function parseCookies(cookieHeader) {
-    const cookies = {};
-    if (!cookieHeader) return cookies;
-    cookieHeader.split(';').forEach((cookie) => {
-        const [name, ...rest] = cookie.trim().split('=');
-        cookies[name] = rest.join('=');
-    });
-    return cookies;
-}
+const {createSessionToken, parseCookies} = require('../lib/auth-session');
 
 module.exports = async function handler(req, res) {
+    res.setHeader('Cache-Control', 'no-store');
+
     if (req.method !== 'GET') {
         return res.status(405).json({error: 'Method not allowed'});
     }
@@ -156,13 +149,25 @@ module.exports = async function handler(req, res) {
             /* best-effort revoke */
         });
 
-        // 7. Create a signed session token (HMAC with client secret)
+        // 7. Persist a revocable session and create its signed cookie token
         const crypto = require('crypto');
-        const sessionPayload = `${userData.id}:${Date.now()}`;
-        const signature = crypto.createHmac('sha256', clientSecret).update(sessionPayload).digest('hex');
-        const sessionToken = `${sessionPayload}:${signature}`;
+        const sessionId = crypto.randomBytes(16).toString('hex');
+        const sessionTimestamp = Date.now();
+        const expiresAt = new Date(sessionTimestamp + 7 * 24 * 60 * 60 * 1000).toISOString();
+        const {error: sessionError} = await supabase.from('ghost_sessions').insert({
+            session_id: sessionId,
+            discord_id: userData.id,
+            expires_at: expiresAt,
+        });
 
-        // 7. Set secure HTTP-only session cookie + clear OAuth state cookie
+        if (sessionError) {
+            console.error('Supabase session insert error:', sessionError);
+            return res.status(500).json({error: 'Failed to create login session'});
+        }
+
+        const sessionToken = createSessionToken(userData.id, sessionId, sessionTimestamp);
+
+        // 8. Set secure HTTP-only session cookie + clear OAuth state cookie
         const isProduction = host && !host.includes('localhost');
         const cookieFlags = `HttpOnly; ${isProduction ? 'Secure;' : ''} SameSite=Lax; Path=/; Max-Age=604800`; // 7 days
 
@@ -171,7 +176,7 @@ module.exports = async function handler(req, res) {
             `ghost_oauth_state=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0`,
         ]);
 
-        // 8. Redirect user back to contact page
+        // 9. Redirect user back to contact page
         res.writeHead(302, {Location: '/contact.html'});
         res.end();
     } catch (err) {

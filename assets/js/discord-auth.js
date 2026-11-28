@@ -50,25 +50,8 @@
         localStorage.removeItem('ghost_logout_alert');
     }
 
-    // Auth Caching System - 5 minute cache to reduce API calls
-    function getCachedAuth() {
-        const cached = sessionStorage.getItem('ghost_auth_cache');
-        if (cached) {
-            const {data, timestamp} = JSON.parse(cached);
-            const age = Date.now() - timestamp;
-            if (age < 300000) { // 5 minutes
-                return data;
-            }
-        }
-        return null;
-    }
-
-    function setCachedAuth(data) {
-        sessionStorage.setItem('ghost_auth_cache', JSON.stringify({
-            data,
-            timestamp: Date.now()
-        }));
-    }
+    // Discard any auth state cached by older versions of this script.
+    sessionStorage.removeItem('ghost_auth_cache');
 
     document.addEventListener('DOMContentLoaded', async () => {
         // Elements for global nav widget
@@ -95,26 +78,40 @@
         });
 
         // Handle logout
-        const doLogout = (e) => {
+        const doLogout = async (e) => {
             e.preventDefault();
-            sessionStorage.removeItem('ghost_auth_cache'); // Clear cache on logout
-            localStorage.setItem('ghost_logout_alert', 'true');
-            window.location.href = LOGOUT_URL;
+            const logoutButton = e.currentTarget;
+            if (logoutButton) logoutButton.disabled = true;
+
+            try {
+                const response = await fetch(LOGOUT_URL, {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    cache: 'no-store'
+                });
+                if (!response.ok) {
+                    throw new Error(`Logout failed with status ${response.status}`);
+                }
+
+                localStorage.setItem('ghost_logout_alert', 'true');
+                window.location.href = '/contact.html';
+            } catch (err) {
+                console.error('Logout request failed:', err);
+                if (logoutButton) logoutButton.disabled = false;
+                showToast('NO SE PUDO CERRAR LA SESIÓN. INTÉNTALO DE NUEVO.', 'error');
+            }
         };
 
         try {
-            // Try to use cached auth first
-            let data = getCachedAuth();
-            
-            if (!data) {
-                // Only fetch if not cached
-                const response = await fetch(AUTH_ME_URL, {
-                    credentials: 'include',
-                    signal: AbortSignal.timeout(5000) // 5 second timeout
-                });
-                data = await response.json();
-                setCachedAuth(data);
+            const response = await fetch(AUTH_ME_URL, {
+                credentials: 'include',
+                cache: 'no-store',
+                signal: AbortSignal.timeout(5000)
+            });
+            if (!response.ok) {
+                throw new Error(`Auth check failed with status ${response.status}`);
             }
+            const data = await response.json();
 
             if (data.logged_in && data.user) {
                 const user = data.user;

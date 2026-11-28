@@ -19,15 +19,18 @@ module.exports = async function handler(req, res) {
         });
     }
 
-    // Optional: protect with API_SECRET header
+    // Require API_SECRET for authentication
     const apiSecret = process.env.API_SECRET;
-    if (apiSecret) {
-        const authHeader = req.headers['authorization'] || '';
-        const token = authHeader.replace('Bearer ', '');
+    if (!apiSecret) {
+        console.error('API_SECRET not configured on server.');
+        return res.status(500).json({error: 'Server misconfiguration'});
+    }
 
-        if (token !== apiSecret) {
-            return res.status(401).json({error: 'Unauthorized'});
-        }
+    const authHeader = req.headers['authorization'] || '';
+    const token = authHeader.replace('Bearer ', '');
+
+    if (token !== apiSecret) {
+        return res.status(401).json({error: 'Unauthorized — invalid or missing Bearer token'});
     }
 
     try {

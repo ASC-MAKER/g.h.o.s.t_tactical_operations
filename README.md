@@ -19,7 +19,8 @@ project_ghost/
 │   │   ├── callback.js    # Intercambio de token y cookies seguras
 │   │   ├── me.js          # Verificador de sesión activa
 │   │   └── logout.js      # Destrucción de sesión
-│   ├── lib/               # Librerías compartidas (Supabase Client)
+│   ├── lib/               # Librerías compartidas (Supabase y sesiones)
+│   ├── schema-sessions.sql # Migración de sesiones revocables
 │   ├── save-data.js       # Hook de guardado genérico
 │   ├── get-all.js         # Endpoint de lectura restringido
 │   └── discord-webhook.js # Endpoint protegido para bots
@@ -47,7 +48,8 @@ El sitio está desarrollado en Vanilla HTML, CSS y JS, diseñado para simular un
 Mediante rutas _Serverless_ (`/api/auth/*`), los operativos pueden identificarse usando su cuenta de Discord.
 
 - **Incentivo de Lore:** Al iniciar sesión, la web desencripta dinámicamente "Inteligencia Clasificada" (ej. Directiva Omega en Protocolos) ocultando las barreras visuales de censura.
-- **Seguridad:** Utiliza estado CSRF, cookies HttpOnly/Secure y firmas HMAC-SHA256. El token de Discord es revocado inmediatamente tras leer el perfil para proteger el acceso del usuario.
+- **Seguridad:** Utiliza estado CSRF, cookies HttpOnly/Secure y sesiones firmadas HMAC-SHA256 con revocación por sesión. El token de Discord es revocado inmediatamente tras leer el perfil.
+- **Configuración de sesiones:** Ejecuta `api/schema-sessions.sql` en Supabase después de `api/schema-users.sql` antes de desplegar cambios de autenticación; sin esa tabla, no se pueden crear ni validar sesiones.
 
 ### 3. Base de Datos Oculta (Supabase)
 
