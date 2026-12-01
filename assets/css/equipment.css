@@ -5,14 +5,14 @@
 
 .equipment-hero {
     background: linear-gradient(135deg, var(--color-black) 0%, #1a1d1f 100%);
-    padding: 8rem 2rem 5rem;
+    padding: 7rem 1.5rem 3.5rem;
     text-align: center;
     border-bottom: 2px solid var(--color-cyan);
 }
 
 .equipment-hero h1 {
     font-family: var(--font-display);
-    font-size: 4rem;
+    font-size: 3rem;
     font-weight: 900;
     color: #fff;
     letter-spacing: 8px;
@@ -25,8 +25,8 @@
 }
 
 .equipment-content {
-    padding: 5rem 2rem;
-    max-width: 1400px;
+    padding: 3.5rem 1.5rem;
+    max-width: 1240px;
     margin: 0 auto;
 }
 

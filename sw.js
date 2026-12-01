@@ -1,8 +1,8 @@
 ﻿// G.H.O.S.T Service Worker - Performance & Caching Strategy
 // Handles offline capability, asset caching, and network optimization
 
-const CACHE_VERSION = 'ghost-v2';
-const ASSET_CACHE = 'ghost-assets-v2';
+const CACHE_VERSION = 'ghost-v3';
+const ASSET_CACHE = 'ghost-assets-v3';
 const API_CACHE = 'ghost-api-v2';
 
 // Static assets to cache on install

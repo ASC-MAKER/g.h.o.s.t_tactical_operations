@@ -4,13 +4,13 @@
    ======================================== */
 
 .operatives-hero {
-    min-height: 50vh;
+    min-height: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     background: linear-gradient(135deg, var(--color-black) 0%, var(--color-gray) 100%);
     border-bottom: 2px solid var(--color-cyan);
-    padding: 8rem 2rem 4rem;
+    padding: 7rem 1.5rem 3rem;
     position: relative;
 }
 
@@ -40,7 +40,7 @@
 
 .operatives-hero h1 {
     font-family: var(--font-display);
-    font-size: 3rem;
+    font-size: 2.5rem;
     font-weight: 700;
     color: #fff;
     letter-spacing: 6px;
@@ -54,15 +54,15 @@
 }
 
 .operatives-content {
-    max-width: 1400px;
+    max-width: 1240px;
     margin: 0 auto;
-    padding: 5rem 2rem;
+    padding: 3.5rem 1.5rem;
 }
 
 .intro-section {
     text-align: center;
-    margin-bottom: 4rem;
-    padding: 2rem;
+    margin-bottom: 2.5rem;
+    padding: 1.5rem;
     background: var(--color-gray);
     border: 1px solid rgba(0, 200, 168, 0.3);
     position: relative;
@@ -81,17 +81,17 @@
 
 .intro-section p {
     color: var(--color-sand);
-    font-size: 1.1rem;
-    line-height: 1.8;
+    font-size: 1rem;
+    line-height: 1.7;
     max-width: 900px;
     margin: 0 auto;
 }
 
 .roles-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 2.5rem;
-    align-items: start;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
 }
 
 .role-card {
@@ -101,7 +101,10 @@
     overflow: hidden;
     transition: all 0.4s ease;
     cursor: pointer;
-    /* Importante para el sistema de capas */
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    align-self: start;
     z-index: 1;
 }
 
@@ -112,9 +115,8 @@
 }
 
 .role-card.active {
+    align-self: stretch;
     z-index: 10;
-    margin-bottom: 2rem;
-    /* Espacio adicional al expandir */
     overflow: visible;
 }
 
@@ -156,7 +158,7 @@
 .role-card.active::after {
     content: '▲';
     animation: none;
-    bottom: -25px;
+    bottom: -1.25rem;
     /* Desplazar indicador hacia abajo */
     opacity: 0.5;
 }
@@ -249,11 +251,11 @@
 
 /* CUERPO OCULTO POR DEFECTO */
 .role-body {
-    padding: 1.5rem;
+    padding: 1.25rem;
     display: none;
     background: rgba(10, 10, 10, 0.95);
-    /* Estilos compactos según solicitud */
     font-size: 0.9rem;
+    flex: 1;
 }
 
 .role-card.active .role-body {

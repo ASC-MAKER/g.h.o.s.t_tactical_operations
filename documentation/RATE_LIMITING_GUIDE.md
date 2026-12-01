@@ -1,248 +1,46 @@
-// Rate Limiting Integration Guide
-// How to implement rate limiting in your API endpoints
+# Rate Limiting: Current Behavior
 
-/**
- * INTEGRATION EXAMPLES
- * =====================
- * 
- * In your API route files, add rate limiting like this:
- */
+Two independent in-memory rate limiters exist: the Vercel middleware in `middleware.js` and the API helper in `api/lib/rate-limit.js`. Both use fixed windows and process-local `Map` storage. They are not a shared or durable counter across serverless instances.
 
-// Example 1: Using middleware in Express app
-/*
-const express = require('express');
-const { createRateLimitMiddleware } = require('./lib/rate-limit');
+## Vercel middleware
 
-const app = express();
+The middleware counts requests by client IP and endpoint category. It skips common static file extensions and all paths under `/assets/`.
 
-// Apply rate limiting to auth routes
-app.use('/api/auth', createRateLimitMiddleware('auth'));
-app.use('/api/auth/callback', createRateLimitMiddleware('authCallback'));
+| Request path | Limit |
+| --- | ---: |
+| `/api/auth/*` | 20 requests per 60 seconds |
+| `/api/*` containing `webhook` | 50 requests per 60 seconds |
+| `/api/*` containing `save-data` | 10 requests per 300 seconds |
+| Other `/api/*` | 100 requests per 60 seconds |
+| Other non-static paths | 300 requests per 60 seconds |
 
-// Apply to other endpoints
-app.use('/api/webhook/discord', createRateLimitMiddleware('webhook'));
-app.use('/api/data', createRateLimitMiddleware('data'));
-*/
+When blocked, middleware returns HTTP 429 with `Retry-After`, `X-RateLimit-Limit`, and `X-RateLimit-Window` headers and a JSON error body. Its `static` limit entry is not used: static resources are returned from the middleware before limit classification. The middleware also does not apply the API helper's separate `authCallback` limit.
 
-// Example 2: Per-route rate limiting
-/*
-const { rateLimitHandler, getClientIP } = require('./lib/rate-limit');
-const authLimiter = rateLimitHandler('auth');
+## API route limits
 
-exports.handler = (req, res) => {
-  const ip = getClientIP(req);
-  const limit = authLimiter.check(ip);
-  
-  if (limit.limited) {
-    return res.status(429).json({
-      error: 'Too Many Requests',
-      retryAfter: limit.resetIn
-    });
-  }
-  
-  // Route handler logic here
-  res.json({ success: true });
-};
-*/
+API handlers call `checkRateLimit` directly before their main processing:
 
-// Example 3: Using as Express middleware
-/*
-const { createRateLimitMiddleware } = require('./lib/rate-limit');
+| API route(s) | Helper category | Limit |
+| --- | --- | ---: |
+| `/api/auth/login`, `/api/auth/me`, `/api/auth/logout` | `auth` | 20 requests per 60 seconds |
+| `/api/auth/callback` | `authCallback` | 5 requests per 300 seconds |
+| `/api/discord-webhook` | `webhook` | 50 requests per 60 seconds |
+| `/api/get-all`, `/api/save-data` | `data` | 100 requests per 60 seconds |
 
-// In your route file:
-router.post(
-  '/login',
-  createRateLimitMiddleware('auth'),
-  (req, res) => {
-    // Your login handler
-  }
-);
-*/
+The helper also defines `discord` (50/min) and `general` (300/min) categories, but the listed API handlers do not use them. The generic `createRateLimitMiddleware` is exported for explicit use, but the current API routes use direct checks.
 
-/**
- * RATE LIMIT TIERS
- * ================
- * 
- * - Global: 300 req/min (normal browsing)
- * - API General: 100 req/min (API calls)
- * - Auth: 20 req/min (login attempts)
- * - Auth Callback: 5 req/5min (Discord callback)
- * - Webhooks: 50 req/min (Discord webhooks)
- * - Contact Form: 10 req/5min (contact submissions)
- * - Static Assets: 1000 req/min (CSS, JS, images)
- * 
- * These limits are protective but allow normal user activity
- */
+The API handlers set `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and `X-RateLimit-Reset`. Their 429 JSON responses include `retryAfter`; the handlers do not set a `Retry-After` header or `X-RateLimit-Window`. Requests to API paths can be counted by both the Vercel middleware and an API handler, using separate stores and categories.
 
-/**
- * HEADERS IN RESPONSES
- * ====================
- * 
- * Every rate-limited response includes:
- * 
- * - X-RateLimit-Limit: Maximum requests allowed
- * - X-RateLimit-Remaining: Requests remaining in window
- * - X-RateLimit-Reset: Unix timestamp when limit resets
- * - X-RateLimit-Window: Duration of limit window in seconds
- * - Retry-After: Seconds to wait before retrying (on 429)
- */
+The helper starts a one-minute cleanup interval and removes records more than ten minutes past their reset time. `getStats`, `resetLimit`, and `clearAllLimits` are library functions; no admin monitoring or reset route is implemented in this repository.
 
-/**
- * ERROR RESPONSE (429 Too Many Requests)
- * ======================================
- */
-const exampleError429 = {
-  error: 'Too Many Requests',
-  message: 'Rate limit exceeded. Maximum 20 requests per 60 seconds.',
-  retryAfter: 45,
-  remainingTime: 45,
-};
+## Configuration and deployment notes
 
-/**
- * SUCCESS RESPONSE (with rate limit headers)
- * ==========================================
- * 
- * HTTP/1.1 200 OK
- * X-RateLimit-Limit: 20
- * X-RateLimit-Remaining: 18
- * X-RateLimit-Reset: 1716547200000
- * X-RateLimit-Window: 60
- * 
- * {
- *   "success": true,
- *   "data": { ... }
- * }
- */
+- The numeric limits are constants in `middleware.js` and `api/lib/rate-limit.js`.
+- The `RATE_LIMIT_*` environment values in `vercel.json` are not read by these implementations.
+- Both stores are in memory. Counts can be independent across serverless instances or middleware isolates and may reset when an instance is replaced; they are not a distributed enforcement mechanism.
+- `api/lib/rate-limit.js` accepts `x-forwarded-for` and `x-real-ip` before the socket address. Deploy only behind infrastructure that supplies trusted forwarding headers.
+- `api/lib/security-config.js` contains additional proposed rate-limit values but is not imported by the middleware or API handlers.
 
-/**
- * MONITORING & ADMIN
- * ==================
- */
+For code changes, update the constants in the implementation and verify the corresponding request path, window, response headers, and 429 body. Do not treat example limits in this guide as runtime configuration.
 
-// Get rate limiting statistics
-/*
-const { getStats } = require('./lib/rate-limit');
-
-app.get('/admin/rate-limit-stats', (req, res) => {
-  // Protected route - verify admin auth
-  if (!isAdmin(req)) return res.status(403).json({ error: 'Forbidden' });
-  
-  res.json(getStats());
-  // Returns: {
-  //   totalTracked: 1234,
-  //   storeSize: 98304,
-  //   timestamp: "2026-05-24T12:00:00Z"
-  // }
-});
-*/
-
-// Reset a specific IP limit (admin use)
-/*
-const { resetLimit } = require('./lib/rate-limit');
-
-app.post('/admin/reset-limit/:ip/:type', (req, res) => {
-  if (!isAdmin(req)) return res.status(403).json({ error: 'Forbidden' });
-  
-  resetLimit(req.params.ip, req.params.type);
-  res.json({ success: true, message: `Reset ${req.params.type} limit for ${req.params.ip}` });
-});
-*/
-
-// Clear all rate limits (emergency use)
-/*
-const { clearAllLimits } = require('./lib/rate-limit');
-
-app.post('/admin/clear-all-limits', (req, res) => {
-  if (!isAdmin(req)) return res.status(403).json({ error: 'Forbidden' });
-  
-  const count = clearAllLimits();
-  res.json({ success: true, message: `Cleared ${count} rate limit records` });
-});
-*/
-
-/**
- * PROTECTING AGAINST DDoS
- * =======================
- * 
- * This implementation protects against:
- * 
- * 1. Brute Force Attacks
- *    - Auth endpoint limited to 20 req/min
- *    - Callback endpoint limited to 5 req/5min
- * 
- * 2. Botnet Attacks
- *    - Global 300 req/min limit per IP
- *    - Endpoint-specific limits
- * 
- * 3. Volumetric Attacks
- *    - Edge middleware catches massive volumes
- *    - Vercel's infrastructure handles network-level attacks
- * 
- * 4. Application-Layer Attacks
- *    - API-specific rate limiting
- *    - Webhook protection
- * 
- * For production, consider:
- * - Using Redis for distributed rate limiting
- * - Implementing CAPTCHA challenges on repeated failures
- * - Setting up alerts for suspicious patterns
- * - Using Vercel's DDoS protection and WAF
- * - Implementing IP whitelisting for trusted services
- */
-
-/**
- * TESTING RATE LIMITS
- * ===================
- * 
- * Test with curl:
- * 
- * # Normal request (should succeed)
- * for i in {1..20}; do
- *   curl -H "X-Forwarded-For: 1.2.3.4" https://your-domain.com/api/auth/me
- * done
- * 
- * # This should return 429 (21st request)
- * curl -H "X-Forwarded-For: 1.2.3.4" https://your-domain.com/api/auth/me
- * 
- * # Different IP should work fine
- * curl -H "X-Forwarded-For: 5.6.7.8" https://your-domain.com/api/auth/me
- */
-
-/**
- * DEPLOYMENT NOTES
- * ================
- * 
- * Vercel Edge:
- * - Middleware.js runs on Vercel's edge network
- * - Provides global DDoS protection
- * - Automatically scales with traffic
- * 
- * Node.js API:
- * - Rate limit utility runs in your Node.js functions
- * - In-memory storage (for single-region deployment)
- * - Use Redis for multi-region deployments
- * 
- * For production:
- * 1. Deploy middleware.js to Vercel
- * 2. Add rate-limit.js to your API lib folder
- * 3. Update API endpoints to use rate limiting
- * 4. Monitor with getStats() endpoint
- * 5. Consider adding Redis for distributed caching
- * 6. Set up alerts for rate limit patterns
- */
-
-/**
- * REDIS UPGRADE (Optional for production)
- * ========================================
- * 
- * For distributed rate limiting:
- * 
- * npm install ioredis
- * 
- * Then update rate-limit.js to use Redis instead of Map
- */
-
-module.exports = {
-  integrationGuide: true,
-  version: '1.0.0',
-};
+**Last updated:** 2026-12-01

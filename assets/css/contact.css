@@ -4,7 +4,7 @@
    ======================================== */
 
 .contact-hero {
-    min-height: 50vh;
+    min-height: 40vh;
     background: linear-gradient(135deg, var(--color-black) 0%, var(--color-gray) 100%);
     display: flex;
     align-items: center;
@@ -55,9 +55,9 @@
 }
 
 .contact-content {
-    max-width: 1200px;
+    max-width: 1120px;
     margin: 0 auto;
-    padding: 4rem 2rem;
+    padding: 3rem 1.5rem;
 }
 
 .discord-section {
@@ -67,7 +67,7 @@
 .discord-card {
     background: var(--color-gray);
     border: 2px solid var(--color-cyan);
-    padding: 3rem;
+    padding: 2rem;
     text-align: center;
     position: relative;
     overflow: hidden;

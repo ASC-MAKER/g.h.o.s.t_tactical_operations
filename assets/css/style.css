@@ -54,6 +54,7 @@
 
 html {
     scroll-behavior: smooth;
+    font-size: 15px;
 }
 
 body {
@@ -98,7 +99,7 @@ ul {
 }
 
 .nav-container {
-    max-width: 1400px;
+    max-width: 1240px;
     margin: 0 auto;
     padding: 0.8rem 1.5rem;
     display: flex;
@@ -590,7 +591,7 @@ ul {
    ======================================== */
 
 .hero-section {
-    min-height: 100vh;
+    min-height: 78vh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -604,7 +605,7 @@ ul {
             rgba(0, 200, 168, 0.03) 2px,
             rgba(0, 200, 168, 0.03) 4px
         );
-    padding: 8rem 2rem 4rem;
+    padding: 5.5rem 1.5rem 2rem;
 }
 
 .hero-overlay {
@@ -620,7 +621,7 @@ ul {
 }
 
 .hero-content {
-    max-width: 1200px;
+    max-width: 1120px;
     margin: 0 auto;
     text-align: center;
     position: relative;
@@ -631,7 +632,7 @@ ul {
 
 .tactical-frame {
     position: relative;
-    padding: 4rem 3rem;
+    padding: 2rem 1.75rem;
     border: 1px solid var(--color-cyan);
     background: rgba(46, 50, 54, 0.3);
     -webkit-backdrop-filter: blur(5px);
@@ -692,12 +693,12 @@ ul {
 /* LOGO */
 
 .logo-container {
-    margin-bottom: 2rem;
+    margin-bottom: 1.25rem;
 }
 
 .logo-badge {
     display: inline-block;
-    padding: 1rem;
+    padding: 0.75rem;
     border: 2px solid var(--color-cyan);
     background: var(--color-black);
     clip-path: polygon(10% 0%, 90% 0%, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0% 90%, 0% 10%);
@@ -705,14 +706,14 @@ ul {
 }
 
 .logo-inner {
-    padding: 1.5rem 2.5rem;
+    padding: 1rem 2rem;
     background: linear-gradient(135deg, var(--color-gray) 0%, var(--color-green) 100%);
     clip-path: polygon(5% 0%, 95% 0%, 100% 5%, 100% 95%, 95% 100%, 5% 100%, 0% 95%, 0% 5%);
 }
 
 .logo-text {
     font-family: var(--font-display);
-    font-size: 3rem;
+    font-size: 2.2rem;
     font-weight: 900;
     color: var(--color-cyan);
     letter-spacing: 8px;
@@ -729,12 +730,12 @@ ul {
 
 .tactical-title {
     font-family: var(--font-display);
-    font-size: 1.8rem;
+    font-size: 1.65rem;
     font-weight: 700;
     color: #fff;
     letter-spacing: 4px;
-    margin-bottom: 3rem;
-    line-height: 1.4;
+    margin-bottom: 1.5rem;
+    line-height: 1.35;
     position: relative;
 }
 
@@ -749,9 +750,9 @@ ul {
 /* LEMA OPERATIVO */
 
 .mission-statement {
-    margin-bottom: 2rem;
+    margin-bottom: 1.25rem;
     position: relative;
-    padding: 1.5rem;
+    padding: 1rem;
     background: linear-gradient(90deg, transparent 0%, rgba(0, 200, 168, 0.1) 50%, transparent 100%);
 }
 
@@ -764,7 +765,7 @@ ul {
 
 .statement-text {
     font-family: var(--font-display);
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     font-weight: 700;
     color: var(--color-cyan);
     letter-spacing: 3px;
@@ -798,9 +799,9 @@ ul {
 /* DESCRIPCIÓN DE LA UNIDAD */
 
 .unit-description {
-    max-width: 800px;
-    margin: 0 auto 3rem;
-    padding: 2rem;
+    max-width: 720px;
+    margin: 0 auto 1.25rem;
+    padding: 1rem;
     background: rgba(46, 50, 54, 0.5);
     border-left: 3px solid var(--color-cyan);
 }
@@ -826,16 +827,23 @@ ul {
 
 .unit-description p {
     color: var(--color-sand);
-    line-height: 1.8;
+    line-height: 1.65;
     text-align: left;
-    font-size: 1.1rem;
+    font-size: 1rem;
+}
+
+.unit-description .sub-branded-heading {
+    margin: 1rem 0 0;
+    font-size: 1.15rem;
+    line-height: 1.35;
+    letter-spacing: 1px;
 }
 
 /* BOTONES */
 
 .btn-discord {
     display: inline-block;
-    padding: 1rem 2.5rem;
+    padding: 0.85rem 2rem;
     background: linear-gradient(135deg, var(--color-cyan) 0%, var(--color-green) 100%);
     color: var(--color-black);
     font-weight: 700;
@@ -988,9 +996,9 @@ body::after {
 }
 
 .banner-container {
-    max-width: 1400px;
+    max-width: 1240px;
     margin: 0 auto;
-    padding: 2rem;
+    padding: 1.5rem;
     position: relative;
 }
 
@@ -1071,23 +1079,23 @@ body::after {
    ======================================== */
 
 .operations-section {
-    padding: 5rem 2rem;
+    padding: 3.5rem 1.5rem;
     background: var(--color-black);
 }
 
 .section-container {
-    max-width: 1400px;
+    max-width: 1240px;
     margin: 0 auto;
 }
 
 .section-header {
     text-align: center;
-    margin-bottom: 4rem;
+    margin-bottom: 3rem;
 }
 
 .section-title {
     font-family: var(--font-display);
-    font-size: 2.5rem;
+    font-size: 2rem;
     font-weight: 700;
     color: #fff;
     letter-spacing: 4px;
@@ -1115,15 +1123,15 @@ body::after {
 
 .operations-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 2rem;
-    margin-bottom: 3rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
 }
 
 .operation-card {
     background: var(--color-gray);
     border: 1px solid rgba(0, 200, 168, 0.3);
-    padding: 2rem;
+    padding: 1.5rem;
     position: relative;
     transition: all 0.3s ease;
     display: block;
@@ -1320,11 +1328,11 @@ body::after {
 .tactical-footer {
     background: var(--color-gray);
     border-top: 2px solid var(--color-cyan);
-    padding: 3rem 2rem 1rem;
+    padding: 2.5rem 1.5rem 1rem;
 }
 
 .footer-container {
-    max-width: 1400px;
+    max-width: 1240px;
     margin: 0 auto;
 }
 
@@ -1462,11 +1470,11 @@ body::after {
     }
 
     .hero-section {
-        padding: 5rem 1rem 2rem;
+        padding: 4.5rem 0.75rem 1.5rem;
     }
 
     .tactical-frame {
-        padding: 1.5rem 1rem;
+        padding: 1.1rem 0.75rem;
         border: 1px solid rgba(0, 200, 168, 0.2);
     }
 
@@ -1549,11 +1557,11 @@ body::after {
     }
 
     .hero-section {
-        padding: 5.5rem 1.2rem 2.5rem;
+        padding: 4.75rem 1rem 1.5rem;
     }
 
     .tactical-frame {
-        padding: 1.7rem 1.2rem;
+        padding: 1.25rem 1rem;
     }
 
     .tactical-frame h2 {
@@ -1598,11 +1606,11 @@ body::after {
     }
 
     .hero-section {
-        padding: 6rem 1.5rem 3rem;
+        padding: 5rem 1rem 1.5rem;
     }
 
     .tactical-frame {
-        padding: 2rem 1.5rem;
+        padding: 1.4rem 1.1rem;
     }
 
     .tactical-frame h2 {
@@ -1649,11 +1657,11 @@ body::after {
     }
 
     .hero-section {
-        padding: 6rem 1rem 2rem;
+        padding: 5rem 1rem 1.5rem;
     }
 
     .tactical-frame {
-        padding: 2rem 1.5rem;
+        padding: 1.4rem 1.1rem;
     }
 }
 
